@@ -13,7 +13,7 @@ export default function RegisterAiSchoolParentPage() {
     <RegisterShell
       eyebrow="School Parent"
       title="Register for Parenting in the Age of AI"
-      description="This registration is for parents at a school that already has annual PATI access. Complete your details below, including your school name, then pay €14.95 securely with Stripe. Zoom registration and access information will be sent separately before the programme begins."
+      description="This registration is for parents at a participating PATI school. Complete your details below, including your school name, then pay €14.95 securely with Stripe. Zoom registration and access information will be sent separately before the programme begins."
     >
       <SchoolParentForm offering={OFFERING_AGE_OF_AI} />
     </RegisterShell>
