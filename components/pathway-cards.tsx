@@ -17,6 +17,9 @@ type ShareTarget = "school" | "workplace"
 const cardActionClass =
   "h-auto min-h-11 w-full min-w-0 max-w-full whitespace-normal break-words text-center text-[15px] leading-snug"
 
+const inviteActionClass =
+  "inline-flex h-11 w-full min-w-0 items-center justify-center rounded-md px-2 text-center text-[15px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 aria-expanded:text-foreground aria-expanded:underline"
+
 const sectionActionClass =
   "mt-4 h-auto min-h-11 max-w-full min-w-0 whitespace-normal break-words text-center text-[15px] leading-snug"
 
@@ -82,76 +85,67 @@ export function PathwayCards() {
               €79.95
             </p>
             <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-              Register directly for Parenting in the Age of AI. Your registration includes the
-              Autumn Parenting the Tech-Savvy Child recordings, the live January programme, its
-              recordings, and access until 30 June 2027.
+              Register directly for Parenting in the Age of AI. Registration also includes the
+              Autumn Parenting the Tech-Savvy Child recordings.
             </p>
             <Button asChild className={`mt-8 ${cardActionClass}`}>
-              <Link href="/register/ai/parent">Register now</Link>
+              <Link href="/register/ai/parent">Register independently</Link>
             </Button>
+            <div className="mt-1 hidden h-11 lg:block" aria-hidden="true" />
           </article>
 
           <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground">
-              Through your school
-            </h3>
+            <h3 className="text-xl font-semibold tracking-tight text-foreground">School parent</h3>
             <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
-              €14.95 once
+              €14.95
             </p>
             <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-              This price is for a parent whose school participates in PATI. It includes the Autumn
-              recordings, the live January programme, its recordings, and access until 30 June
-              2027.
+              This price is for a parent whose school participates in PATI. Registration also
+              includes the Autumn Parenting the Tech-Savvy Child recordings.
             </p>
-            <div className="mt-8 flex min-w-0 flex-col gap-3">
-              <Button asChild className={cardActionClass}>
-                <Link href="/register/ai/school-parent">Register through my school</Link>
-              </Button>
-              <Button
+            <Button asChild className={`mt-8 ${cardActionClass}`}>
+              <Link href="/register/ai/school-parent">Register through my school</Link>
+            </Button>
+            <div className="mt-1 flex h-11 min-w-0 items-center">
+              <button
                 ref={schoolButtonRef}
                 type="button"
-                variant="outline"
-                className={cardActionClass}
+                className={inviteActionClass}
                 aria-expanded={openPanel === "school"}
                 aria-controls={panelId}
                 onClick={() => togglePanel("school")}
               >
                 Ask my school to join
-              </Button>
+              </button>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Already paid €14.95 through an Annual Partner school in Autumn? You’re already
-              covered for January—do not register or pay again.
-            </p>
           </article>
 
           <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
             <h3 className="text-xl font-semibold tracking-tight text-foreground">
-              Through your workplace
+              Workplace parent
             </h3>
             <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
-              €24.95 once
+              €24.95
             </p>
             <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-              This price is for a parent or participant whose workplace or organisation
-              participates in PATI. It includes the Autumn recordings, the live January programme,
-              its recordings, and access until 30 June 2027.
+              This price is for a parent or participant whose workplace or organisation participates
+              in PATI. Registration also includes the Autumn Parenting the Tech-Savvy Child
+              recordings.
             </p>
-            <div className="mt-8 flex min-w-0 flex-col gap-3">
-              <Button asChild className={cardActionClass}>
-                <Link href="/register/ai/organisation-user">Register through my organisation</Link>
-              </Button>
-              <Button
+            <Button asChild className={`mt-8 ${cardActionClass}`}>
+              <Link href="/register/ai/organisation-user">Register through my work</Link>
+            </Button>
+            <div className="mt-1 flex h-11 min-w-0 items-center">
+              <button
                 ref={workplaceButtonRef}
                 type="button"
-                variant="outline"
-                className={cardActionClass}
+                className={inviteActionClass}
                 aria-expanded={openPanel === "workplace"}
                 aria-controls={panelId}
                 onClick={() => togglePanel("workplace")}
               >
-                Ask my workplace or organisation to join
-              </Button>
+                Ask my work to join
+              </button>
             </div>
           </article>
         </div>
