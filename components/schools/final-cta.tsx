@@ -17,7 +17,7 @@ export function SchoolsFinalCta() {
         <div className="mt-10 flex flex-col items-center justify-center gap-4">
           <Button size="lg" asChild className="h-auto min-h-14 min-w-0 max-w-full whitespace-normal px-5 py-3 text-center text-[15px] font-medium leading-snug sm:px-8">
             <Link href="/register/school">
-              Register Your School <span className="whitespace-nowrap">· €499.95</span>
+              Annual School Partnership <span className="whitespace-nowrap">· €499.95</span>
             </Link>
           </Button>
           <p className="text-[15px] text-muted-foreground">

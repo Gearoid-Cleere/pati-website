@@ -16,17 +16,17 @@ const faqs = [
   {
     question: "Are the sessions live and what if I miss one?",
     answer:
-      "Yes. The programme is delivered live online. You join from home at the scheduled times. Recordings are available afterwards if you cannot attend live.",
+      "Yes. The programme is delivered live online. You join from home at the scheduled times. Programme recordings included with your registration remain available until 30 June 2027.",
   },
   {
     question: "What is included in the €79.95 independent registration?",
     answer:
-      "Independent registration of €79.95 includes access to the structured 8-module programme, 4 live online sessions, recordings, programme resources, and joining information after registration.",
+      "Independent parent registration is €79.95. It includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, its recordings, and access until 30 June 2027.",
   },
   {
     question: "Who can join through their school for €14.95?",
     answer:
-      "The €14.95 access price is available to parents whose school is already registered with PATI. Parents whose school is not participating can join independently for €79.95.",
+      "Parents at an Annual Partner school register once for €14.95. That registration covers both programme series during the relevant school year. A parent joining in January receives the Autumn recordings, the live January programme, and its recordings. Independent registration is €79.95. January parent options are explained on the Parenting in the Age of AI page.",
   },
   {
     question: "What happens after I register?",

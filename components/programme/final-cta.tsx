@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { AI_PROGRAMME_ACCESS_PATH } from "@/lib/programmes"
 
 export function ProgrammeFinalCta() {
   return (
@@ -10,7 +11,7 @@ export function ProgrammeFinalCta() {
         </h2>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Join independently, or choose the school or organisation route that fits your situation.
+          Independent parent registration is €79.95. It includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, its recordings, and access until 30 June 2027.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4">
@@ -19,8 +20,8 @@ export function ProgrammeFinalCta() {
             asChild
             className="h-auto min-h-14 min-w-0 max-w-full whitespace-normal px-5 py-3 text-center text-[15px] font-medium leading-snug sm:px-8"
           >
-            <Link href="/register/parent">
-              Join Independently <span className="whitespace-nowrap">· €79.95</span>
+            <Link href={AI_PROGRAMME_ACCESS_PATH}>
+              View parent access options
             </Link>
           </Button>
 

@@ -28,19 +28,21 @@ export function SchoolsHero() {
             <Button size="lg" asChild className="h-auto min-h-14 min-w-0 max-w-full whitespace-normal px-5 py-3 text-center text-[15px] font-medium leading-snug sm:px-8">
               <Link href="/register/school">
                 <span className="min-w-0">
-                  Register Your School <span className="whitespace-nowrap">· €499.95</span>
+                  Annual School Partnership <span className="whitespace-nowrap">· €499.95</span>
                 </span>
                 <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="h-14 px-8 text-[15px] font-medium">
-              <Link href="/programme">Explore the Programme</Link>
+              <Link href="/programme/parenting-in-the-age-of-ai#access">View school access options</Link>
             </Button>
           </div>
 
           <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Annual School Registration €499.95. Parents from registered schools join individually
-            for €14.95.
+            The Annual School Partnership is €499.95 and covers both live programme series. Parents
+            register once for €14.95. January School Programme Access, at €199.95, is a separate
+            option on the January programme page. A school that already holds the Annual School
+            Partnership should not purchase it separately.
           </p>
         </div>
       </div>

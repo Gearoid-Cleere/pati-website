@@ -20,12 +20,13 @@ const faqs = [
   },
   {
     question: "How do parents register?",
-    answer: "Parents register individually for €14.95.",
+    answer:
+      "Parents at an Annual Partner school register once for €14.95. That registration covers both programme series during the relevant school year.",
   },
   {
     question: "Does the school pay the €14.95 parent fee?",
     answer:
-      "No. Annual School Registration is €499.95. Parents register and pay €14.95 individually.",
+      "No. The Annual School Partnership is €499.95. Parents register once and pay €14.95 individually for both programme series.",
   },
   {
     question: "How does communication with parents work?",
@@ -39,7 +40,8 @@ const faqs = [
   },
   {
     question: "Are recordings available?",
-    answer: "Yes. Recordings are available after each session.",
+    answer:
+      "Yes. Programme recordings included with your registration remain available until 30 June 2027.",
   },
   {
     question: "Is the programme suitable for primary and secondary schools?",
@@ -52,9 +54,9 @@ const faqs = [
       "The programme is delivered by Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).",
   },
   {
-    question: "What does annual school registration mean?",
+    question: "What does the Annual School Partnership mean?",
     answer:
-      "Annual School Registration is €499.95. It is your school's registration with PATI for the year, covering the PATI–school relationship, ready-to-share communications, and programme delivery for your parent community. Payment is made as a single checkout. Renewal is arranged with PATI when the year concludes.",
+      "The Annual School Partnership is €499.95. It covers both live programme series, Parenting the Tech-Savvy Child and Parenting in the Age of AI, and the school’s relationship with PATI for the year. The school is already entitled to the January programme and should not purchase January School Programme Access separately. Parents register once for €14.95. Eligible teachers and staff receive both programmes and the relevant recordings.",
   },
 ]
 

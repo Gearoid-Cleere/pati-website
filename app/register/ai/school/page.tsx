@@ -4,7 +4,7 @@ import { SchoolForm } from "@/components/register/school-form"
 import { OFFERING_AGE_OF_AI } from "@/lib/programme-id"
 
 export const metadata: Metadata = {
-  title: "January Programme School Access | PATI",
+  title: "January School Programme Access | PATI",
   robots: { index: false, follow: false },
 }
 
@@ -12,9 +12,9 @@ export default function RegisterAiSchoolPage() {
   return (
     <RegisterShell
       eyebrow="Parenting in the Age of AI"
-      title="January Programme School Access"
+      title="January School Programme Access"
       price="€199.95"
-      description="This registration enables your school to offer Parenting in the Age of AI, beginning Tuesday, 19 January 2027, to its parent community. Parents register individually for €14.95, and eligible teachers receive free access. Payment of €199.95 is completed securely with Stripe."
+      description="January School Programme Access, at €199.95, provides the school with the live January Parenting in the Age of AI programme. It does not provide retrospective live Autumn participation. Individually registered paying parents also receive the Autumn Parenting the Tech-Savvy Child recordings. Eligible teachers and staff receive the January programme and its recordings only. Programme recordings included with your registration remain available until 30 June 2027. A school holding the €499.95 Annual School Partnership is already entitled to the January programme and must not purchase this access separately. Payment is completed securely with Stripe."
     >
       <SchoolForm offering={OFFERING_AGE_OF_AI} />
     </RegisterShell>

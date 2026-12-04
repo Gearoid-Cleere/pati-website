@@ -1,18 +1,19 @@
 import Link from "next/link"
 import { GraduationCap, Users, Building2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AI_PROGRAMME_ACCESS_PATH } from "@/lib/programmes"
 
 const pathways = [
   {
     icon: GraduationCap,
     label: "School",
-    title: "Bring PATI to Your School.",
+    title: "School access",
     prices: [
-      { label: "School registration", value: "€499.95" },
-      { label: "Parent access", value: "€14.95 per parent" },
+      { label: "Annual School Partnership", value: "€499.95" },
+      { label: "January School Programme Access", value: "€199.95" },
     ],
-    primaryHref: "/register/school",
-    primaryCta: "Register Your School",
+    primaryHref: AI_PROGRAMME_ACCESS_PATH,
+    primaryCta: "View school access options",
     secondaryHref: "/schools",
     secondaryCta: "Learn More",
   },
@@ -32,12 +33,15 @@ const pathways = [
   {
     icon: Users,
     label: "Parent",
-    title: "Join PATI Independently.",
-    prices: [{ label: "Complete programme", value: "€79.95" }],
-    primaryHref: "/register/parent",
-    primaryCta: "Join as a Parent",
-    secondaryHref: "/programme",
-    secondaryCta: "View the Programme",
+    title: "Parent access",
+    prices: [
+      { label: "Independent parent registration", value: "€79.95" },
+      { label: "Participating-school parent registration", value: "€14.95" },
+    ],
+    primaryHref: AI_PROGRAMME_ACCESS_PATH,
+    primaryCta: "View parent access options",
+    secondaryHref: "/parents",
+    secondaryCta: "Learn More",
   },
 ]
 
@@ -60,15 +64,9 @@ export function PathwayCards() {
             Current programme access
           </p>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            The registration options below currently provide access to Parenting the Tech-Savvy
-            Child. Registration for Parenting in the Age of AI is now open.{" "}
-            <Link
-              href="/programme/parenting-in-the-age-of-ai"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              Explore the programme
-            </Link>{" "}
-            to choose the appropriate registration option.
+            School and parent actions open the January programme page, where the right access
+            option can be chosen. They do not start checkout. The organisation action remains the
+            existing organisation registration.
           </p>
         </div>
 

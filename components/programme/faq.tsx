@@ -11,11 +11,12 @@ const faqs = [
   {
     question: "How is the programme structured?",
     answer:
-      "The programme runs over 4 weeks, with 4 live online sessions covering 8 modules — two modules in each session. Recordings are available afterwards.",
+      "The programme runs over 4 weeks, with 4 live online sessions covering 8 modules — two modules in each session. Programme recordings included with your registration remain available until 30 June 2027.",
   },
   {
     question: "When does the next programme begin?",
-    answer: "The next programme starts on 29 September 2026.",
+    answer:
+      "The next live programme is Parenting in the Age of AI, beginning Tuesday, 19 January 2027.",
   },
   {
     question: "Are the sessions live and online?",
@@ -25,7 +26,7 @@ const faqs = [
   {
     question: "What if I miss a live session?",
     answer:
-      "Recordings are available afterwards, so you can still follow the programme if you cannot attend live.",
+      "Programme recordings included with your registration remain available until 30 June 2027, so you can still follow the programme if you cannot attend live.",
   },
   {
     question: "Who delivers the programme?",
@@ -45,7 +46,7 @@ const faqs = [
   {
     question: "Which access option should I choose?",
     answer:
-      "Independent Parent registration is €79.95 and is open to all parents. If your school is already registered with PATI, you can join for €14.95. Schools register annually for €499.95. Organisations register for €999.95; associated participants then join through the organisation’s private link for €24.95. There is no public organisation-user registration page.",
+      "For Parenting in the Age of AI, independent parent registration is €79.95 and participating-school parent registration is €14.95, paid once. The Annual School Partnership is €499.95 and covers both live programme series. January School Programme Access is €199.95 for the live January programme. A school that already holds the Annual School Partnership should not purchase January School Programme Access separately. The existing organisation registration is €999.95. A January organisation participant registers for €24.95 and receives the Autumn recordings, the live January programme, and its recordings until 30 June 2027.",
   },
 ]
 

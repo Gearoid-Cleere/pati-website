@@ -13,7 +13,7 @@ export default function RegisterAiParentPage() {
     <RegisterShell
       eyebrow="Independent Parent"
       title="Register for Parenting in the Age of AI"
-      description="Complete your details below to register for Parenting in the Age of AI, beginning Tuesday, 19 January 2027. Payment of €79.95 is completed securely with Stripe. Zoom registration and access information will be sent separately before the programme begins."
+      description="Independent parent registration is €79.95. It includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme beginning Tuesday, 19 January 2027, and its recordings. Programme recordings included with your registration remain available until 30 June 2027. Participating-school parents register separately for €14.95. Payment is completed securely with Stripe."
     >
       <ParentForm offering={OFFERING_AGE_OF_AI} />
     </RegisterShell>

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Menu, X, ChevronDown, ChevronRight } from "lucide-react"
 import { useState, useEffect } from "react"
-import { programmeNavLinks } from "@/lib/programmes"
+import { AI_PROGRAMME_PATH, programmeNavLinks } from "@/lib/programmes"
 
 const navLinks = [
   { href: "/schools", label: "Schools" },
@@ -103,7 +103,7 @@ export function HomeHeader() {
 
           <div className="hidden items-center gap-6 lg:flex">
             <Button asChild className="h-11 px-6 text-[15px]">
-              <a href="#access">Join PATI</a>
+              <Link href={AI_PROGRAMME_PATH}>Join PATI</Link>
             </Button>
           </div>
 
@@ -172,9 +172,9 @@ export function HomeHeader() {
 
           <div className="pt-8">
             <Button className="h-12 w-full text-[15px]" asChild>
-              <a href="#access" onClick={() => setMobileOpen(false)}>
+              <Link href={AI_PROGRAMME_PATH} onClick={() => setMobileOpen(false)}>
                 Join PATI
-              </a>
+              </Link>
             </Button>
           </div>
         </nav>

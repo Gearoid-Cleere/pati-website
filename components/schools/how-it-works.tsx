@@ -5,8 +5,9 @@ const steps = [
     title: "Your school joins PATI",
     description: (
       <>
-        Annual School Registration:{" "}
-        <span className="font-medium text-foreground">€499.95</span>.
+        Annual School Partnership:{" "}
+        <span className="font-medium text-foreground">€499.95</span>, covering both live
+        programme series.
       </>
     ),
   },
@@ -23,9 +24,9 @@ const steps = [
     title: "Your school shares. Parents register.",
     description: (
       <>
-        Parents register individually for{" "}
-        <span className="font-medium text-foreground">€14.95</span>. Your school can continue to
-        share the opportunity with parents throughout the programme.
+        Parents at an Annual Partner school register once for{" "}
+        <span className="font-medium text-foreground">€14.95</span>, covering both programme
+        series during the relevant school year.
       </>
     ),
   },
@@ -34,7 +35,7 @@ const steps = [
     stage: "Programme Delivery",
     title: "PATI delivers the programme",
     description:
-      "PATI provides the live sessions, recordings and programme resources, and communicates directly with registered parents about their participation.",
+      "PATI provides the live sessions and recordings. Programme recordings included with your registration remain available until 30 June 2027. PATI communicates directly with registered parents about their participation.",
   },
 ]
 

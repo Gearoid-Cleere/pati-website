@@ -191,7 +191,7 @@ export default function ContactPage() {
                 asChild
                 className="w-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto"
               >
-                <Link href="/register/parent">Join as a Parent</Link>
+                <Link href="/programme/parenting-in-the-age-of-ai#access">View parent access options</Link>
               </Button>
               <Button
                 size="lg"

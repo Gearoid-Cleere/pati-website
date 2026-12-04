@@ -256,8 +256,8 @@ export default function ResourcesPage() {
                   asChild
                   className="w-full sm:w-auto"
                 >
-                  <Link href="/register/parent">
-                    Join as a Parent
+                  <Link href="/programme/parenting-in-the-age-of-ai#access">
+                    View parent access options
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>

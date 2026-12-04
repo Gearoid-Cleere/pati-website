@@ -100,16 +100,16 @@ export function ParentsProgramme() {
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                  Upcoming Programme
+                  Next live programme
                 </p>
                 <p className="mt-1.5 font-serif text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-                  Next Programme Starts 29 September 2026
+                  Parenting in the Age of AI
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  4 live online sessions over 4 weeks
+                  Begins Tuesday, 19 January 2027
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  8 modules • Recordings available
+                  Programme recordings included with your registration remain available until 30 June 2027.
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   Led by Dr Richard Hogan, Family Psychotherapist

@@ -13,7 +13,7 @@ export default function RegisterAiOrganisationUserPage() {
     <RegisterShell
       eyebrow="Organisation Participant"
       title="Register for Parenting in the Age of AI"
-      description="This registration is for employees and parents associated with an organisation that already has annual PATI access. Complete your details below, then pay €24.95 securely with Stripe. Zoom registration and access information will be sent separately before the programme begins."
+      description="This €24.95 January organisation-participant registration includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, the January programme recordings, and recording access until 30 June 2027. It is for employees and parents associated with an organisation that already has annual PATI access. Payment is completed securely with Stripe."
     >
       <OrganisationUserForm offering={OFFERING_AGE_OF_AI} />
     </RegisterShell>

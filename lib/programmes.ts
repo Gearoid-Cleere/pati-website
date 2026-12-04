@@ -1,4 +1,5 @@
 export const AI_PROGRAMME_PATH = "/programme/parenting-in-the-age-of-ai"
+export const AI_PROGRAMME_ACCESS_PATH = `${AI_PROGRAMME_PATH}#access`
 export const TECH_SAVVY_PROGRAMME_PATH = "/programme"
 
 export const programmeNavLinks = [

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { AI_PROGRAMME_ACCESS_PATH } from "@/lib/programmes"
 
 export function ProgrammeAccess() {
   return (
@@ -24,17 +25,17 @@ export function ProgrammeAccess() {
               €79.95
             </p>
             <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-              For parents joining PATI directly. This is the open public route into the programme.
+              Independent parent registration is €79.95. It includes the Autumn Parenting the
+              Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, its
+              recordings, and access until 30 June 2027.
             </p>
             <Button
               size="lg"
               asChild
               className="mt-8 h-auto min-h-14 w-full min-w-0 whitespace-normal px-4 py-3 text-center text-[15px] font-medium leading-snug"
             >
-              <Link href="/register/parent">
-                <span className="min-w-0">
-                  Join Independently <span className="whitespace-nowrap">· €79.95</span>
-                </span>
+              <Link href={AI_PROGRAMME_ACCESS_PATH}>
+                <span className="min-w-0">View parent access options</span>
               </Link>
             </Button>
           </div>
@@ -46,10 +47,11 @@ export function ProgrammeAccess() {
             <p className="mt-5 font-serif text-4xl font-normal tracking-tight text-foreground lg:text-5xl">
               €499.95
             </p>
-            <p className="mt-2 text-sm text-muted-foreground">Annual School Registration</p>
+            <p className="mt-2 text-sm text-muted-foreground">Annual School Partnership</p>
             <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-              Your school&apos;s registration with PATI for the year. Payment is made as a single
-              checkout.
+              Covers both live programme series. Parents register once for €14.95. Eligible
+              teachers and staff receive both programmes and the relevant recordings. This already
+              includes the January programme.
             </p>
             <Button
               size="lg"
@@ -59,7 +61,7 @@ export function ProgrammeAccess() {
             >
               <Link href="/register/school">
                 <span className="min-w-0">
-                  Register Your School <span className="whitespace-nowrap">· €499.95</span>
+                  Annual School Partnership <span className="whitespace-nowrap">· €499.95</span>
                 </span>
               </Link>
             </Button>
@@ -69,7 +71,8 @@ export function ProgrammeAccess() {
                 €14.95
               </p>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                For parents whose school is already registered with PATI.
+                One registration for parents at an Annual Partner school. It covers both programme
+                series during the relevant school year.
               </p>
               <Button
                 size="lg"
@@ -95,9 +98,9 @@ export function ProgrammeAccess() {
             </p>
             <p className="mt-2 text-sm text-muted-foreground">Organisation Registration</p>
             <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-              After an organisation registers, PATI provides it with a private participant access
-              link. Associated participants then register through that organisation for €24.95
-              each.
+              This organisation registration is unchanged. A January organisation participant
+              registers for €24.95 and receives the Autumn recordings, the live January programme,
+              and its recordings until 30 June 2027.
             </p>
             <Button
               size="lg"
@@ -112,8 +115,14 @@ export function ProgrammeAccess() {
               </Link>
             </Button>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-              Participant access is arranged through the organisation&apos;s private link. There is
-              no public organisation-user registration page.
+              <Link
+                href="/programme/parenting-in-the-age-of-ai#access"
+                className="font-medium text-foreground underline-offset-4 hover:underline"
+              >
+                View January access options
+              </Link>
+              , including January organisation participant registration. The detailed structure of
+              the annual organisation offer is unchanged.
             </p>
           </div>
         </div>

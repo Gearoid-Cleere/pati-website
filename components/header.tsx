@@ -157,7 +157,7 @@ export function Header({ hideRegister = false }: { hideRegister?: boolean }) {
               </Button>
             ) : showAutumnRegister ? (
               <Button asChild className="h-11 px-6 text-[15px]">
-                <Link href="/register/parent">Register</Link>
+                <Link href={AI_PROGRAMME_PATH}>Explore the AI programme</Link>
               </Button>
             ) : null}
           </div>
@@ -281,8 +281,8 @@ export function Header({ hideRegister = false }: { hideRegister?: boolean }) {
                 </Button>
               ) : (
                 <Button className="h-12 w-full text-[15px]" asChild>
-                  <Link href="/register/parent" onClick={() => setMobileOpen(false)}>
-                    Register
+                  <Link href={AI_PROGRAMME_PATH} onClick={() => setMobileOpen(false)}>
+                    Explore the AI programme
                   </Link>
                 </Button>
               )}

@@ -5,8 +5,8 @@ export default function RegisterSchoolPage() {
   return (
     <RegisterShell
       eyebrow="For Schools"
-      title="Register Your School"
-      description="Complete your school details below to register. Payment of €499.95 is completed securely with Stripe. After payment, you will receive the registration/payment link for parents associated with your registered school, which you can forward to your parents."
+      title="Annual School Partnership"
+      description="This is the €499.95 Annual School Partnership. It covers both Parenting the Tech-Savvy Child and Parenting in the Age of AI. Parents at your school register once for €14.95 for both programme series during the relevant school year. Eligible teachers and staff receive both programmes and the relevant recordings. Programme recordings included with your registration remain available until 30 June 2027. This partnership already includes the January programme. Payment is completed securely with Stripe."
     >
       <SchoolForm />
     </RegisterShell>

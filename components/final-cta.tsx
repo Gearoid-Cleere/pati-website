@@ -1,11 +1,12 @@
 import Link from "next/link"
 import { GraduationCap, Building2, Users } from "lucide-react"
+import { AI_PROGRAMME_ACCESS_PATH } from "@/lib/programmes"
 
 const routes = [
   {
     icon: GraduationCap,
-    label: "I’m a School",
-    href: "/register/school",
+    label: "View school access options",
+    href: AI_PROGRAMME_ACCESS_PATH,
   },
   {
     icon: Building2,
@@ -14,8 +15,8 @@ const routes = [
   },
   {
     icon: Users,
-    label: "I’m a Parent",
-    href: "/register/parent",
+    label: "View parent access options",
+    href: AI_PROGRAMME_ACCESS_PATH,
   },
 ]
 
@@ -27,7 +28,7 @@ export function FinalCta() {
           Ready to Get Started?
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          These registration options currently provide access to Parenting the Tech-Savvy Child.
+          School and parent access options are explained on the January programme page. Organisation registration uses the existing organisation route.
         </p>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-14">

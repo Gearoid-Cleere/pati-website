@@ -6,7 +6,7 @@ const included = [
   "Ready-to-share parent communications and registration information",
   "Access to the PATI parent programme for your school community",
   "Live online programme delivery",
-  "Programme recordings and resources",
+  "Programme recordings included with your registration remain available until 30 June 2027",
   "Direct PATI communication with registered parents",
   "Ongoing collaboration with your school around parent participation",
 ]
@@ -23,7 +23,7 @@ export function SchoolsPricing() {
 
         <div className="mx-auto max-w-xl rounded-2xl border border-border/60 bg-card p-8 shadow-sm lg:p-10">
           <p className="text-sm font-medium uppercase tracking-[0.22em] text-accent">
-            Annual School Registration
+            Annual School Partnership
           </p>
 
           <p className="mt-5 font-serif text-5xl font-normal tracking-tight text-foreground">
@@ -31,16 +31,18 @@ export function SchoolsPricing() {
           </p>
 
           <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-            Your school&apos;s annual registration with PATI. PATI provides the programme,
-            ready-to-share communications and delivery; your school provides the connection to
-            parents.
+            The Annual School Partnership covers both Parenting the Tech-Savvy Child and
+            Parenting in the Age of AI. It already includes the January programme, so the school
+            should not also purchase January School Programme Access.
           </p>
 
           <div className="mt-8 border-t border-border/60 pt-6">
-            <p className="font-medium text-foreground">Parents from registered schools: €14.95 each</p>
+            <p className="font-medium text-foreground">Parents at an Annual Partner school: €14.95 once</p>
             <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-              Parents register individually for €14.95. Once registered, PATI communicates directly
-              with those parents about their participation.
+              That one registration covers both programme series during the relevant school year.
+              A parent who joins in January receives the Autumn recordings, the live January
+              programme, and its recordings. Eligible teachers and staff receive both programmes
+              and the relevant recordings. Programme recordings included with your registration remain available until 30 June 2027.
             </p>
           </div>
 
@@ -56,7 +58,7 @@ export function SchoolsPricing() {
 
           <Button size="lg" asChild className="mt-10 h-auto min-h-14 w-full min-w-0 whitespace-normal px-5 py-3 text-center text-[15px] font-medium leading-snug sm:px-8">
             <Link href="/register/school">
-              Register Your School <span className="whitespace-nowrap">· €499.95</span>
+              Annual School Partnership <span className="whitespace-nowrap">· €499.95</span>
             </Link>
           </Button>
 

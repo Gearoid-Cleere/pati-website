@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { AI_PROGRAMME_ACCESS_PATH } from "@/lib/programmes"
 
 const included = [
   "4 live online sessions",
   "Structured 8-module programme",
-  "Recordings available",
+  "Programme recordings included with your registration remain available until 30 June 2027",
   "Programme resources and materials",
   "Expert-led delivery",
   "Programme and joining information sent after registration",
@@ -33,15 +34,17 @@ export function ParentsAccess() {
               €79.95
             </p>
             <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-              For parents joining PATI directly.
+              Independent parent registration is €79.95. It includes the Autumn Parenting the
+              Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, its
+              recordings, and access until 30 June 2027.
             </p>
             <Button
               size="lg"
               asChild
               className="mt-8 h-auto min-h-14 w-full min-w-0 whitespace-normal px-5 py-3 text-center text-[15px] font-medium leading-snug"
             >
-              <Link href="/register/parent">
-                Join Independently <span className="whitespace-nowrap">· €79.95</span>
+              <Link href={AI_PROGRAMME_ACCESS_PATH}>
+                View parent access options
               </Link>
             </Button>
           </div>
@@ -54,7 +57,8 @@ export function ParentsAccess() {
               €14.95
             </p>
             <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-              For parents whose school is already registered with PATI.
+              For parents at an Annual Partner school. €14.95 is paid once and covers both
+              programme series during the relevant school year.
             </p>
             <Button
               size="lg"

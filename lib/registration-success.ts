@@ -38,10 +38,10 @@ export function confirmationCopy(session: Stripe.Checkout.Session) {
 
   if (offering === OFFERING_ANNUAL_ACCESS && journey === "school") {
     return {
-      title: "Annual school registration received",
+      title: "Annual School Partnership received",
       body: [
-        "Thank you. Your €499.95 annual school registration with PATI has been received. It includes Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
-        "PATI will send the relevant school-parent and teacher registration links separately. Parents register individually for €14.95, and eligible teachers at your school can participate free of charge.",
+        "Thank you. Your €499.95 Annual School Partnership with PATI has been received. It includes Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
+        "Parents at your school register once for €14.95 for both programme series during the relevant school year. Eligible teachers and staff receive both programmes and the relevant recordings. Programme recordings included with your registration remain available until 30 June 2027. PATI will send the relevant school-parent and teacher registration links separately. This partnership already includes the January programme, so the school should not purchase January School Programme Access separately.",
         `We will email confirmation to ${email}.`,
       ].join("\n\n"),
     }
