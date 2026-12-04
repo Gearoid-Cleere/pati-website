@@ -18,7 +18,7 @@ const cardActionClass =
   "h-auto min-h-11 w-full min-w-0 max-w-full whitespace-normal break-words text-center text-[15px] leading-snug"
 
 const inviteActionClass =
-  "inline-flex h-11 w-full min-w-0 items-center justify-center rounded-md px-2 text-center text-[15px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 aria-expanded:text-foreground aria-expanded:underline"
+  "inline-flex h-11 w-full min-w-0 items-center justify-center rounded-md bg-transparent px-2 text-center text-[15px] font-medium text-[oklch(0.48_0.12_248)] underline-offset-4 transition-colors hover:text-[oklch(0.40_0.12_252)] hover:underline focus-visible:text-[oklch(0.40_0.12_252)] focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.48_0.12_248)] aria-expanded:underline"
 
 const sectionActionClass =
   "mt-4 h-auto min-h-11 max-w-full min-w-0 whitespace-normal break-words text-center text-[15px] leading-snug"
@@ -155,7 +155,16 @@ export function PathwayCards() {
               key={openPanel}
               open
               panelId={panelId}
-              title={openPanel === "school" ? "Invite your school" : "Invite your workplace"}
+              title={
+                openPanel === "school"
+                  ? "Help bring PATI to your school"
+                  : "Help bring PATI to your workplace"
+              }
+              introduction={
+                openPanel === "school"
+                  ? "Share this ready-written message with your school principal or Parents’ Association."
+                  : "Share this ready-written message with your manager or HR team."
+              }
               subject={
                 openPanel === "school" ? SCHOOL_INVITATION_SUBJECT : WORKPLACE_INVITATION_SUBJECT
               }

@@ -11,27 +11,39 @@ export function programmeInformationUrl(origin: string): string {
 
 export function schoolInvitationMessage(origin: string): string {
   return [
-    "Hello,",
+    "Dear Principal / Parents’ Association Chair,",
     "",
-    "I would like our school to take part in Parenting in the Age of AI from the Parenting and Technology Institute. The programme begins on Tuesday 19 January 2027 and is for parents.",
+    "I would like to suggest that our school take part in Parenting in the Age of AI, a parent programme from the Parenting and Technology Institute (PATI).",
     "",
-    `You can find information about the programme here: ${programmeInformationUrl(origin)}`,
+    "The programme offers practical, expert-led guidance to help parents understand artificial intelligence and support their children as technology continues to change. Making it available through our school would give parents a shared source of information and support.",
     "",
-    "Thank you",
+    "The programme begins on Tuesday 19 January 2027.",
+    "",
+    `Further information: ${programmeInformationUrl(origin)}`,
+    "",
+    "Would you consider making this available to our parent community?",
+    "",
+    "Kind regards,",
   ].join("\n")
 }
 
 export function workplaceInvitationMessage(origin: string): string {
   return [
-    "Hello,",
+    "Dear Manager / HR Team,",
     "",
-    "I would like our workplace to take part in Parenting in the Age of AI from the Parenting and Technology Institute. The programme begins on Tuesday 19 January 2027 and supports parents in the workplace.",
+    "I would like to suggest that our workplace take part in Parenting in the Age of AI, a parent programme from the Parenting and Technology Institute (PATI).",
     "",
-    `You can find information about the programme here: ${programmeInformationUrl(origin)}`,
+    "The programme offers practical, expert-led guidance to help parents understand artificial intelligence and support their children as technology continues to change. It could be a valuable support for working parents balancing the demands of work and family life.",
+    "",
+    "The programme begins on Tuesday 19 January 2027.",
+    "",
+    `Further information: ${programmeInformationUrl(origin)}`,
     "",
     "To discuss workplace access with PATI, please contact info@parentingandtechnologyinstitute.com.",
     "",
-    "Thank you",
+    "Would you consider making this available to parents in our workplace?",
+    "",
+    "Kind regards,",
   ].join("\n")
 }
 
