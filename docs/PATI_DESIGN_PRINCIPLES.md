@@ -110,6 +110,16 @@ The Annual School Partnership carries communications, materials, and guidance ac
 
 Two separate single-programme school registrations would total €399.90. That comparison is an internal commercial consideration. It explains why the partnership must show full-year value. It does not belong on the public website unless management later approves it. Do not change the €499.95 price.
 
+**Internal commercial planning for the school price.** This is for planning only. Do not publish it on the website, and do not change any current price, checkout, Stripe setting, payment identifier, registration route, or public entitlement.
+
+- PATI will retain the €499.95 Annual School Partnership for the remainder of the current 2026/27 academic year.
+- January School Programme Access remains €199.95 and will be used as a commercial test of school demand and conversion.
+- The €499.95 annual price is not confirmed as the pricing model for 2027/28.
+- Before the 2027/28 academic year, PATI will review the annual school price using January evidence, including school enquiries, registrations, objections, conversion rate, parent registrations per school, and total revenue per participating school.
+- Historical context, for this planning document only: approximately 20–30 schools registered when school access was priced at €199.95, compared with approximately five schools at €499.95. These figures require verification before any use beyond internal commercial planning. Do not publish the comparison.
+- If the Annual School Partnership price is reduced for 2027/28, PATI should consider an appropriate renewal credit, complimentary renewal, or equivalent recognition for the schools that paid €499.95. The working figure is approximately five schools, and that count requires verification before it is treated as exact.
+- Do not publish these historical comparisons or possible future pricing changes.
+
 ## 6. January School Programme Access
 
 The €199.95 school offer is **January School Programme Access**.
@@ -329,4 +339,5 @@ Before implementation, and again before deployment, confirm:
 - [ ] Accessibility and mobile usability were checked on the affected journey.
 - [ ] The change does not imitate another organisation’s branding, layout, or wording.
 - [ ] The affected route was tested before deployment.
+- [ ] Historical school-count comparisons, and any possible change to the annual school price for 2027/28, stay in internal planning. They are not published. Current public prices are unchanged.
 - [ ] The change was separately approved. This principles document is not that approval.

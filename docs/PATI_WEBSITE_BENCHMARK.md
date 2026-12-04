@@ -370,6 +370,16 @@ The parent fee is not a smaller version of the school fee. The school fee create
 
 **Internal commercial consideration.** This paragraph is for planning. It does not need to appear on the public website. Two separate €199.95 programme registrations would total €399.90. The €499.95 Annual School Partnership therefore has to show value beyond two programme checkouts: full-year support, both live series, one parent registration covering both, staff access across both programmes, a full-year communications plan, coordination guidance, programme materials, and the continuing school relationship. Communications assets that have not been confirmed should still not be itemised publicly. The participant entitlements in the table above are confirmed. Programme recordings remain available until 30 June of the relevant academic year. For the 2026/27 programme year, the expiry date is 30 June 2027, for both the Autumn 2026 recordings and the January/February 2027 programme recordings. This applies to parents registered through an Annual Partner school, parents registered through January School Programme Access, independent January parents, January organisation participants, and eligible teachers and staff, subject to the programme entitlement attached to their school’s offer. Do not describe this as the end of the school year without the 30 June date. Open questions in section 26 do not change these entitlements and do not prevent adoption of this document.
 
+**Internal commercial planning for the school price.** Do not publish this on the website. Do not change any current price, checkout, Stripe setting, payment identifier, registration route, or public entitlement.
+
+- PATI will retain the €499.95 Annual School Partnership for the remainder of the current 2026/27 academic year.
+- January School Programme Access remains €199.95 and will be used as a commercial test of school demand and conversion.
+- The €499.95 annual price is not confirmed as the pricing model for 2027/28.
+- Before the 2027/28 academic year, PATI will review the annual school price using January evidence, including school enquiries, registrations, objections, conversion rate, parent registrations per school, and total revenue per participating school.
+- Historical context, for this planning document only: approximately 20–30 schools registered when school access was priced at €199.95, compared with approximately five schools at €499.95. These figures require verification before any use beyond internal commercial planning. Do not publish the comparison.
+- If the Annual School Partnership price is reduced for 2027/28, PATI should consider an appropriate renewal credit, complimentary renewal, or equivalent recognition for the schools that paid €499.95. The working figure is approximately five schools, and that count requires verification before it is treated as exact.
+- Do not publish these historical comparisons or possible future pricing changes.
+
 ## 22. Annual School Partnership value assessment
 
 The school offers derive their value from a combination of access, communications, and the ongoing relationship. Each item below is labelled so the website does not get ahead of operations.
@@ -544,7 +554,7 @@ Recommendations below replace any earlier suggestion that conflicts with the agr
 - The public wording for appointed and in-development advisory roles.
 - Any privacy, data-handling, programme-governance, research-standards, content-review, or safeguarding statement.
 - Any statement that PATI awards a qualification, credit, or formal accreditation.
-- Any price change. None is recommended.
+- Any change to a current public price. None is recommended. The €499.95 Annual School Partnership remains the price for the rest of 2026/27. It is not confirmed as the 2027/28 pricing model. That review, the January demand test at €199.95, the unverified historical school counts, and any possible renewal recognition stay in internal planning and must not be published.
 
 ## 26. Open questions for clarification during development
 
