@@ -128,9 +128,8 @@ export function PathwayCards() {
               €24.95
             </p>
             <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-              This price is for a parent or participant whose workplace or organisation participates
-              in PATI. Registration also includes the Autumn Parenting the Tech-Savvy Child
-              recordings.
+              This price is for a parent whose workplace participates in PATI. Registration also
+              includes the Autumn Parenting the Tech-Savvy Child recordings.
             </p>
             <Button asChild className={`mt-8 ${cardActionClass}`}>
               <Link href="/register/ai/organisation-user">Register through my work</Link>
