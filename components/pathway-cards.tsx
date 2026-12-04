@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { HomeSharePanel } from "@/components/home-share-panel"
@@ -14,15 +14,32 @@ import {
 
 type ShareTarget = "school" | "workplace"
 
+const cardActionClass =
+  "h-auto min-h-11 w-full min-w-0 max-w-full whitespace-normal break-words text-center text-[15px] leading-snug"
+
+const sectionActionClass =
+  "mt-4 h-auto min-h-11 max-w-full min-w-0 whitespace-normal break-words text-center text-[15px] leading-snug"
+
 export function PathwayCards() {
-  const schoolPanelId = useId()
-  const workplacePanelId = useId()
+  const panelId = useId()
+  const schoolButtonRef = useRef<HTMLButtonElement>(null)
+  const workplaceButtonRef = useRef<HTMLButtonElement>(null)
+  const openPanelRef = useRef<ShareTarget | null>(null)
   const [origin, setOrigin] = useState("")
   const [openPanel, setOpenPanel] = useState<ShareTarget | null>(null)
 
   useEffect(() => {
     setOrigin(window.location.origin)
   }, [])
+
+  useEffect(() => {
+    const previous = openPanelRef.current
+    openPanelRef.current = openPanel
+    if (previous && openPanel === null) {
+      const button = previous === "school" ? schoolButtonRef.current : workplaceButtonRef.current
+      button?.focus()
+    }
+  }, [openPanel])
 
   function togglePanel(target: ShareTarget) {
     setOpenPanel((current) => (current === target ? null : target))
@@ -37,7 +54,7 @@ export function PathwayCards() {
 
   return (
     <section id="access" className="scroll-mt-24 bg-background py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto min-w-0 max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.22em] text-accent">
             How you can join
@@ -56,8 +73,8 @@ export function PathwayCards() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-3 lg:gap-10">
-          <article className="flex flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
+        <div className="mt-14 grid min-w-0 grid-cols-1 items-stretch gap-8 lg:mt-16 lg:grid-cols-3 lg:gap-10">
+          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
             <h3 className="text-xl font-semibold tracking-tight text-foreground">
               Independent parent
             </h3>
@@ -69,12 +86,12 @@ export function PathwayCards() {
               Autumn Parenting the Tech-Savvy Child recordings, the live January programme, its
               recordings, and access until 30 June 2027.
             </p>
-            <Button asChild className="mt-8 h-11 w-full text-[15px]">
+            <Button asChild className={`mt-8 ${cardActionClass}`}>
               <Link href="/register/ai/parent">Register now</Link>
             </Button>
           </article>
 
-          <article className="flex flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
+          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
             <h3 className="text-xl font-semibold tracking-tight text-foreground">
               Through your school
             </h3>
@@ -86,16 +103,17 @@ export function PathwayCards() {
               recordings, the live January programme, its recordings, and access until 30 June
               2027.
             </p>
-            <div className="mt-8 flex flex-col gap-3">
-              <Button asChild className="h-11 w-full text-[15px]">
+            <div className="mt-8 flex min-w-0 flex-col gap-3">
+              <Button asChild className={cardActionClass}>
                 <Link href="/register/ai/school-parent">Register through my school</Link>
               </Button>
               <Button
+                ref={schoolButtonRef}
                 type="button"
                 variant="outline"
-                className="h-11 w-full text-[15px]"
+                className={cardActionClass}
                 aria-expanded={openPanel === "school"}
-                aria-controls={schoolPanelId}
+                aria-controls={panelId}
                 onClick={() => togglePanel("school")}
               >
                 Ask my school to join
@@ -105,17 +123,9 @@ export function PathwayCards() {
               Already paid €14.95 through an Annual Partner school in Autumn? You’re already
               covered for January—do not register or pay again.
             </p>
-            <HomeSharePanel
-              open={openPanel === "school"}
-              panelId={schoolPanelId}
-              title="Invite your school"
-              subject={SCHOOL_INVITATION_SUBJECT}
-              message={schoolMessage}
-              onClose={closePanel}
-            />
           </article>
 
-          <article className="flex flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
+          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
             <h3 className="text-xl font-semibold tracking-tight text-foreground">
               Through your workplace
             </h3>
@@ -127,31 +137,40 @@ export function PathwayCards() {
               participates in PATI. It includes the Autumn recordings, the live January programme,
               its recordings, and access until 30 June 2027.
             </p>
-            <div className="mt-8 flex flex-col gap-3">
-              <Button asChild className="h-11 w-full text-[15px]">
+            <div className="mt-8 flex min-w-0 flex-col gap-3">
+              <Button asChild className={cardActionClass}>
                 <Link href="/register/ai/organisation-user">Register through my organisation</Link>
               </Button>
               <Button
+                ref={workplaceButtonRef}
                 type="button"
                 variant="outline"
-                className="h-11 w-full whitespace-normal text-[15px]"
+                className={cardActionClass}
                 aria-expanded={openPanel === "workplace"}
-                aria-controls={workplacePanelId}
+                aria-controls={panelId}
                 onClick={() => togglePanel("workplace")}
               >
                 Ask my workplace or organisation to join
               </Button>
             </div>
-            <HomeSharePanel
-              open={openPanel === "workplace"}
-              panelId={workplacePanelId}
-              title="Invite your workplace"
-              subject={WORKPLACE_INVITATION_SUBJECT}
-              message={workplaceMessage}
-              onClose={closePanel}
-            />
           </article>
         </div>
+
+        {openPanel ? (
+          <div className="mx-auto mt-8 w-full min-w-0 max-w-3xl lg:mt-10">
+            <HomeSharePanel
+              key={openPanel}
+              open
+              panelId={panelId}
+              title={openPanel === "school" ? "Invite your school" : "Invite your workplace"}
+              subject={
+                openPanel === "school" ? SCHOOL_INVITATION_SUBJECT : WORKPLACE_INVITATION_SUBJECT
+              }
+              message={openPanel === "school" ? schoolMessage : workplaceMessage}
+              onClose={closePanel}
+            />
+          </div>
+        ) : null}
 
         <div className="mx-auto mt-16 max-w-3xl border-t border-border/60 pt-12 text-center lg:mt-20">
           <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
@@ -161,12 +180,12 @@ export function PathwayCards() {
             Schools and employers can arrange access for the parents in their community or
             workplace.
           </p>
-          <div className="mt-8 grid gap-8 text-left sm:grid-cols-2">
-            <div>
+          <div className="mt-8 grid min-w-0 grid-cols-1 gap-8 text-left sm:grid-cols-2">
+            <div className="min-w-0">
               <p className="font-medium text-foreground">
                 January School Programme Access — €199.95
               </p>
-              <Button asChild variant="outline" className="mt-4 h-11 text-[15px]">
+              <Button asChild variant="outline" className={sectionActionClass}>
                 <Link href="/register/ai/school">Register your school</Link>
               </Button>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -174,9 +193,9 @@ export function PathwayCards() {
                 again.
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-medium text-foreground">Organisation access</p>
-              <Button asChild variant="outline" className="mt-4 h-11 text-[15px]">
+              <Button asChild variant="outline" className={sectionActionClass}>
                 <a href={organisationContactMailto()}>Contact PATI</a>
               </Button>
             </div>

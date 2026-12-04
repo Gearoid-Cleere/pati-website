@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { invitationMailto } from "@/lib/home-invitations"
 
@@ -22,8 +22,14 @@ export function HomeSharePanel({
   onClose,
 }: HomeSharePanelProps) {
   const titleId = useId()
+  const headingRef = useRef<HTMLHeadingElement>(null)
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    headingRef.current?.focus()
+  }, [open, title])
 
   useEffect(() => {
     if (!open) {
@@ -58,10 +64,15 @@ export function HomeSharePanel({
       id={panelId}
       role="region"
       aria-labelledby={titleId}
-      className="mt-5 rounded-xl border border-border/70 bg-background p-4 text-left"
+      className="min-w-0 max-w-full scroll-mt-28 rounded-xl border border-border/50 bg-muted/40 p-5 text-left sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
-        <h4 id={titleId} className="text-sm font-medium text-foreground">
+        <h4
+          ref={headingRef}
+          id={titleId}
+          tabIndex={-1}
+          className="rounded-sm text-base font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50"
+        >
           {title}
         </h4>
         <button
@@ -73,14 +84,22 @@ export function HomeSharePanel({
           Close
         </button>
       </div>
-      <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-4 whitespace-pre-wrap break-words text-[15px] leading-relaxed text-foreground">
         {message}
       </p>
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <Button type="button" onClick={copyMessage} className="h-11 text-[15px]">
+      <div className="mt-4 flex min-w-0 flex-col gap-2 sm:flex-row">
+        <Button
+          type="button"
+          onClick={copyMessage}
+          className="h-auto min-h-11 max-w-full min-w-0 whitespace-normal break-words text-center text-[15px] leading-snug"
+        >
           {copied ? "Message copied" : "Copy message"}
         </Button>
-        <Button asChild variant="outline" className="h-11 text-[15px]">
+        <Button
+          asChild
+          variant="outline"
+          className="h-auto min-h-11 max-w-full min-w-0 whitespace-normal break-words text-center text-[15px] leading-snug"
+        >
           <a href={invitationMailto(subject, message)}>Email message</a>
         </Button>
       </div>
