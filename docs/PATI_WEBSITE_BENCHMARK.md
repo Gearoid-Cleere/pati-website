@@ -584,6 +584,12 @@ The commercial architecture is a programme family:
 
 Parents do not pay €14.95 separately for each programme. Annual Partner parents pay €14.95 once for access across both programme series during the relevant school year. A January joiner receives the Autumn recordings plus the live January programme and its recordings. The detailed structure of the €999.95 annual organisation offer remains open and does not block these rules.
 
+Parent-centred access: parents are PATI’s primary participation engine. Homepage access choices should be organised around how a parent participates, while institutional purchase decisions remain on the separate school and organisation pages.
+
+Families do not navigate technology in isolation. PATI works directly with parents and through the schools and workplaces around them.
+
+The proposed €499.95 organisation institutional price and its Stripe journey remain separate future work. They are not published by the parent-centred homepage.
+
 The design direction is:
 
 > PATI should combine ICDL’s institutional and international discipline, UX Design Institute and Digital Learning Institute’s programme clarity, Digital Marketing Institute’s commercial precision, CyberSafeKids’ family and school trust, and AICertified’s contemporary AI positioning—while remaining warmer, more parent-focused and distinctly PATI.
