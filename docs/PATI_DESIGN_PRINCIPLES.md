@@ -1,0 +1,332 @@
+# PATI design principles
+
+Practical standard for future PATI website work. It guides developers and Cursor Agents. It does not replace `docs/PATI_WEBSITE_BENCHMARK.md`, and it is not permission to change the site.
+
+> PATI should combine ICDL’s institutional and international discipline, UX Design Institute and Digital Learning Institute’s programme clarity, Digital Marketing Institute’s commercial precision, CyberSafeKids’ family and school trust, and AICertified’s contemporary AI positioning—while remaining warmer, more parent-focused and distinctly PATI.
+
+Credibility should come from accuracy, evidence, consistency, structure, and trust. It should not come from making PATI look like a corporate certification provider.
+
+## 1. PATI’s intended institutional character
+
+PATI is a research-informed educational institute with Irish roots and international potential. It helps parents, schools, and organisations navigate childhood, technology, and AI.
+
+The public character stays:
+
+- warm
+- parent-focused
+- research-informed
+- clinically credible
+- accessible
+- calm rather than alarmist
+- distinctly Irish
+- relevant to real family life
+- professional without becoming impersonal
+- commercially clear without becoming aggressively sales-driven
+
+Write as an institute that educates adults. Do not write as a children’s charity, a webinar shop, or a global certification brand.
+
+## 2. Primary audiences
+
+Every material page should be assignable to at least one of these audiences:
+
+- Parents
+- Schools and school leaders
+- Teachers and school staff
+- Organisations and employers
+- Funders and potential strategic partners
+
+Do not blur employers with community groups unless the page defines both. Do not make teachers share an unnamed parent form.
+
+## 3. Audience pathways
+
+A visitor should be able to tell, before entering payment details:
+
+- which audience the page serves
+- which programme it concerns
+- whether the offer is individual, school, organisation, or staff access
+- what happens after registration
+
+Parent, school, teacher, and organisation journeys must not depend on knowing an unlisted URL. Funder and partner journeys should be added only when PATI can describe a real model. Until then, use contact, research, and appointed leadership rather than an empty partnership page.
+
+## 4. Programme-family architecture
+
+PATI’s current family has two programmes:
+
+- Parenting the Tech-Savvy Child
+- Parenting in the Age of AI
+
+Present them as one family. Name the programme in full on first use. Do not replace either name with “the PATI programme” where the visitor needs to choose.
+
+Each programme page should make plain:
+
+- who it is for
+- the live dates, once verified
+- the module structure
+- what a parent can do afterwards
+- how an individual, a school, and a member of staff takes part
+- what PATI does not award
+
+Do not imply a qualification, university credit, or formal accreditation.
+
+## 5. Annual School Partnership architecture
+
+The €499.95 school offer is the **Annual School Partnership**, not “annual registration.”
+
+It covers the school’s full-year institutional relationship and both live programme series: Autumn and Spring. Its value is that relationship, both live series, one parent registration covering both, staff access across both programmes, communications support, and the continuing school relationship.
+
+Confirmed parent and staff entitlements:
+
+- Parents at an Annual Partner school register individually for €14.95 once. That registration covers both programme series during the relevant school year.
+- A parent registered during Autumn can attend both programmes live.
+- A parent joining in January receives the Autumn programme recordings, the live January Parenting in the Age of AI programme, and its recordings.
+- Eligible teachers and staff receive free access across both programmes, including the relevant recordings.
+
+Parents do not pay €14.95 separately for each programme, and they do not register twice.
+
+A school holding the Annual School Partnership is already entitled to the January programme and must not be directed or invited to purchase January School Programme Access separately.
+
+The public explanation may also include communications benefits PATI already provides and can verify, plus existing benefits that have been packaged and approved for publication. A proposed communications benefit needs operational approval before it is promised.
+
+**Confirmed recording access period.** Programme recordings remain available until 30 June of the relevant academic year. For the 2026/27 programme year, the expiry date is 30 June 2027. Both the Autumn 2026 recordings and the January/February 2027 programme recordings remain available until that date. This applies to all participants entitled to receive the relevant recordings:
+
+- Parents registered through an Annual Partner school
+- Parents registered through January School Programme Access
+- Independent January parents
+- January organisation participants
+- Eligible teachers and staff, subject to the programme entitlement attached to their school’s offer
+
+Use that date. Do not write “available until the end of the school year” without also specifying 30 June. The same date applies to every entitled group. Do not invent a different expiry date for one of them.
+
+Do not promise:
+
+- a communications channel that is not already supported
+- coordinator guidance whose contents have not been confirmed
+- weekly reminders unless they are already delivered for that offer
+- the precise recording delivery mechanism
+
+The participant groups, programme entitlements, and recording access period above are confirmed. The delivery mechanism is not.
+
+The Annual School Partnership carries communications, materials, and guidance across both series and the full school year. If a communications asset exists for only one programme, say so. Do not use that limit to narrow the confirmed parent or staff entitlements.
+
+Two separate single-programme school registrations would total €399.90. That comparison is an internal commercial consideration. It explains why the partnership must show full-year value. It does not belong on the public website unless management later approves it. Do not change the €499.95 price.
+
+## 6. January School Programme Access
+
+The €199.95 school offer is **January School Programme Access**.
+
+January School Programme Access at €199.95 provides the school with participation in the live January Parenting in the Age of AI programme. Individually registered paying parents and organisation participants also receive the Autumn Parenting the Tech-Savvy Child recordings.
+
+The school does not receive retrospective live Autumn participation. Eligible staff at a January-only school receive the January programme and its recordings only. They do not automatically receive the Autumn recording library.
+
+Paying participants register as follows:
+
+- Parents register individually for €14.95 once. That registration includes the Autumn recordings, the live January AI programme, and its recordings.
+- The same Autumn-recording inclusion applies to an independent January parent at €79.95 and a January organisation participant at €24.95.
+
+Its communications package supports the January programme, not the full school year. The page and form must say that this is not the Annual School Partnership. Do not use the same heading, button, or form introduction for both offers.
+
+## 7. Parent registration relationship
+
+Independent parent registration and participating-school parent registration are different routes. Where both are shown, name the price and the confirmed entitlement beside each route.
+
+The school fee and the parent fee should be explained together:
+
+> The school fee establishes the programme partnership, communications support and school eligibility. Parents register individually at the participating-school rate, allowing PATI to manage their programme access, Zoom registration, recordings and participant communications directly.
+
+The participating-school parent price is €14.95, paid once.
+
+- At an Annual Partner school, that registration covers both programme series for the school year.
+- At a January-only school, it includes the Autumn recordings, the live January programme, and its recordings.
+- An independent January parent pays €79.95 and receives the Autumn recordings, the live January programme, and its recordings.
+
+Do not describe a January paying parent as receiving only the AI programme. Annual Partner parents pay €14.95 once for access across both programme series during the relevant school year. A January joiner receives the Autumn recordings plus the live January programme and its recordings. Where recordings are mentioned, state that they remain available until 30 June of the relevant academic year. For the 2026/27 programme year, the expiry date is 30 June 2027. Do not invent the delivery mechanism. How an Autumn parent is carried into the January programme operationally is an open development question and does not change this entitlement.
+
+## 8. Teacher and staff eligibility
+
+Free teacher and staff access is limited to eligible teachers and staff at participating PATI schools.
+
+The entitlement depends on the school’s offer:
+
+- Teachers and staff at an Annual Partner school receive access across both programmes, including the relevant recordings.
+- Teachers and staff at a January-only school receive free access to the January AI programme and its recordings. They do not automatically receive the Autumn recording library.
+
+Any visible route must:
+
+- name the school offer and the resulting entitlement
+- state the participating-school requirement before the form
+- collect appropriate school details
+- avoid implying that any adult, or any school, qualifies
+
+Do not widen eligibility in copy or in a form without approval.
+
+## 9. Content and tone
+
+Prefer specific sentences over “expert-led,” “high impact,” and “tailored.” When those ideas are true, point to the person, the report, the module, or the school example that makes them true.
+
+Use calm, practical language about family life. Name difficult subjects plainly when they are part of a programme. Do not use alarm, countdown pressure, or corporate-training slogans.
+
+Use one public title for each person. Use “Dr” consistently. Use the agreed offer names exactly.
+
+Remove a stale date as soon as it is no longer the next live start. Do not leave “next programme” attached to a date that has passed.
+
+## 10. Research and evidence
+
+The interim research report and named parent testimonials are existing strengths. Give verified evidence a higher place than generic benefit lines.
+
+You may quote figures and findings that are already published on the approved report page, including its methodology limit.
+
+Do not publish a new participation total, school count, outcome, funder relationship, or impact figure until it has been verified, approved, appropriately sourced, and cleared for public use.
+
+Do not let a research index say a study “will inform” future work when the relevant report is already published. Unlinked topic cards should not look like publications.
+
+## 11. Leadership and contributor presentation
+
+Show people who have been appointed. Dr Richard Hogan’s clinical role is central and should stay visible.
+
+The International Advisory Council remains part of PATI’s public story while it is being developed. Presentation must:
+
+- identify appointed members
+- distinguish roles still in development from completed appointments
+- avoid a display of numerous empty positions
+- retain the international ambition
+- remain findable rather than hidden
+
+Confirm a person’s title before publishing it in more than one place.
+
+## 12. Trust, privacy and programme governance
+
+PATI primarily educates parents and adult participants. It does not directly deliver programmes to children. Trust content should be proportionate to that work.
+
+A future public framework may cover:
+
+- privacy
+- participant data handling
+- programme governance
+- research standards
+- content review
+- school reassurance
+- appropriate safeguarding considerations
+
+Do not copy a children’s-charity safeguarding model. Do not make a legal, compliance, or safeguarding claim that has not been independently approved. Privacy and terms links should remain available while that framework is prepared.
+
+## 13. Pricing and registration clarity
+
+Approved public prices must stay as approved. This standard does not authorise a price change.
+
+When a price is shown, show with it:
+
+- the audience
+- the programme or partnership name
+- the entitlement
+- what the fee does not include, where confusion is likely
+- the next step, including invoice where that option already exists
+
+€199.95 and €499.95 must never appear as two labels for the same school action. €14.95 is one participating-school parent registration, not a fee for each programme. €79.95 for an independent January parent includes the Autumn recordings, the live January AI programme, and its recordings. €24.95 for a January organisation participant includes that same bundle. Free staff access follows the school offer: both programmes at an Annual Partner school, and the January programme and its recordings only at a January-only school.
+
+Say that card details are collected by the payment provider when that remains true. Do not place private participant, school-parent, or teacher links on a public success or marketing page.
+
+## 14. Navigation and information architecture
+
+Use one navigation pattern across the homepage and interior pages. Audience routes should include parents, schools, organisations, and a teacher or staff route once that page exists. Contact and Research should remain available.
+
+The homepage may lead with one programme, but the navigation and the partnership explanation must still reveal the programme family.
+
+Do not create a public page for a funder, country, or partner network until there is approved content to put on it.
+
+## 15. Calls to action
+
+A button should name the audience and the offer. “Register,” “Join PATI,” and “View the programme” are acceptable only when the surrounding heading already makes the destination unambiguous.
+
+Match these patterns:
+
+- an Annual Partner parent action says one €14.95 registration for both programme series
+- a January school-parent or independent January parent action names €14.95 or €79.95 and includes the Autumn recordings with the live January programme
+- a January organisation participant action names €24.95 and includes the Autumn recordings with the live January programme
+- a January school action says January School Programme Access and €199.95, states live January participation for the school, and states that individually registered paying parents and organisation participants also receive the Autumn recordings. It does not promise the school retrospective live Autumn participation
+- an annual school action says Annual School Partnership and €499.95, and does not direct or invite that school to purchase January School Programme Access separately
+- a staff action says free access for eligible teachers and staff, and states whether that is both programmes or the January programme only
+- an organisation action names the organisation offer rather than a school form
+
+Do not send a visitor from an AI headline into a Tech-Savvy checkout. Do not describe a January paying participant as receiving only the AI programme.
+
+## 16. Visual character
+
+Keep the calm, consistent, parent-facing presentation: clear hierarchy, readable type, restrained colour, and enough space for the content to be followed.
+
+Photography or illustration should support families, schools, and the institute’s Irish context. Do not adopt the visual system, course-card grid, sale banner, or corporate palette of a reference site.
+
+Sparse pages are acceptable. Vague pages are not. Hierarchy should put the offer, the evidence, and the next step ahead of repeated generalities.
+
+## 17. Accessibility and mobile experience
+
+Material changes must work on a phone-width layout and a desktop layout. Check the affected journey, not only a single screenshot.
+
+Forms need visible labels. Buttons need understandable names. The menu must reach the same core destinations as the desktop header. Do not introduce horizontal overflow.
+
+A skip link and visible focus are the expected baseline for new or revised templates. A visual review is not a formal accessibility audit. Do not claim WCAG conformance unless a separate review has established it.
+
+## 18. International development
+
+Irish roots stay visible: place, schools, research context, and local time where a live session depends on it.
+
+International potential should be described as potential, a pilot, or a named relationship. It should not be implied by empty advisory posts or by language about a global network.
+
+A partner, funder, or country page comes after the model is approved. ICDL is the reference for institutional discipline, not a layout to reproduce.
+
+## 19. Principles PATI should adopt from the reference websites
+
+- **ICDL:** one institutional explanation, a programme family, and partner language only when the relationship exists.
+- **UX Design Institute:** each offering states the audience, the structure, the outcome, and the evidence.
+- **Digital Learning Institute:** a small ladder of routes, so a school can see how one programme relates to the year.
+- **Digital Marketing Institute:** one price, one entitlement, and a source for any statistic.
+- **CyberSafeKids:** family and school routes, plus trust information a school can find.
+- **AICertified:** current AI language, with a clear statement of what the programme is and what it does not certify.
+
+Adopt the principle. Do not copy the words, pages, or graphics.
+
+## 20. Practices PATI should not imitate
+
+- Discount countdowns, “missed offer” banners, and urgency that is not a real date.
+- Salary, promotion, or career-transformation claims.
+- Membership totals or global-network claims PATI cannot source.
+- A large catalogue of courses, badges, or qualifications PATI does not offer.
+- Workforce-certification or staff-compliance positioning.
+- A children’s-charity safeguarding presentation.
+- A grid of vacant advisory roles presented as an established international body.
+- Another organisation’s name, colours, layout, photography, or phrasing.
+
+## 21. Open questions that do not block these principles
+
+Clarify these during development. Do not treat them as a reason to delay use of this document, and do not invent answers for them:
+
+- How school-parent, teacher and staff eligibility is verified
+- The recording delivery mechanism
+- The exact contents of the communications plan and supporting resources
+- How an Autumn parent is carried into the January programme operationally
+- Whether the organisations audience covers employers, community organisations or both
+- The detailed structure of the annual organisation offer
+- The future public status and dates of the Autumn programme
+
+These are confirmed and are not open: recordings remain available until 30 June of the relevant academic year, and for the 2026/27 programme year the expiry date is 30 June 2027. A school holding the €499.95 Annual School Partnership must not be directed or invited to purchase the €199.95 January School Programme Access separately. Annual Partner parents pay €14.95 once for both series. Annual Partner staff receive both programmes and the relevant recordings. January-only staff receive the January programme and its recordings only.
+
+## 22. Checklist for future material website changes
+
+Before implementation, and again before deployment, confirm:
+
+- [ ] The change supports a defined PATI audience: parent, school leader, teacher or staff, organisation or employer, or funder or strategic partner.
+- [ ] The correct programme is named: Parenting the Tech-Savvy Child, Parenting in the Age of AI, or both where the Annual School Partnership is the subject.
+- [ ] The correct price and entitlement are used, and no approved price has been changed.
+- [ ] January School Programme Access (€199.95: live January AI programme, with Autumn recordings included for paying participants) is distinguished from the Annual School Partnership (€499.95: the full-year relationship and both live programme series).
+- [ ] A school holding the Annual School Partnership is not directed or invited to purchase January School Programme Access separately.
+- [ ] A participating-school parent is described as registering once at €14.95. An Annual Partner parent is not asked to register separately for each programme.
+- [ ] An independent January parent at €79.95, and a January organisation participant at €24.95, are described as receiving the Autumn recordings together with the live January programme and its recordings.
+- [ ] Teacher or staff access, if mentioned, is limited to eligible staff at participating schools. Annual Partner staff receive both programmes. January-only staff receive the January programme and its recordings only.
+- [ ] If recordings are mentioned, they remain available until 30 June of the relevant academic year. For the 2026/27 programme year, the expiry date is 30 June 2027. The date is not replaced by “the end of the school year” alone, and no group is given a different expiry date.
+- [ ] The change does not promise a communications asset or a recording delivery mechanism that PATI has not confirmed. The confirmed participant entitlements and the 30 June access period may be stated.
+- [ ] Parent-facing warmth, clinical credibility, and a calm tone are preserved.
+- [ ] Evidence is already published and verified, or has been approved, sourced, and cleared.
+- [ ] Appointed contributors are distinguished from roles still in development.
+- [ ] Accessibility and mobile usability were checked on the affected journey.
+- [ ] The change does not imitate another organisation’s branding, layout, or wording.
+- [ ] The affected route was tested before deployment.
+- [ ] The change was separately approved. This principles document is not that approval.
