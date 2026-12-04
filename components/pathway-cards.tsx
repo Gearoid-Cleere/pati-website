@@ -7,7 +7,6 @@ import { HomeSharePanel } from "@/components/home-share-panel"
 import {
   SCHOOL_INVITATION_SUBJECT,
   WORKPLACE_INVITATION_SUBJECT,
-  organisationContactMailto,
   schoolInvitationMessage,
   workplaceInvitationMessage,
 } from "@/lib/home-invitations"
@@ -20,8 +19,15 @@ const cardActionClass =
 const inviteActionClass =
   "inline-flex h-11 w-full min-w-0 items-center justify-center rounded-md bg-transparent px-2 text-center text-[15px] font-medium text-[oklch(0.48_0.12_248)] underline-offset-4 transition-colors hover:text-[oklch(0.40_0.12_252)] hover:underline focus-visible:text-[oklch(0.40_0.12_252)] focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.48_0.12_248)] aria-expanded:underline"
 
-const sectionActionClass =
-  "mt-4 h-auto min-h-11 max-w-full min-w-0 whitespace-normal break-words text-center text-[15px] leading-snug"
+function ParentCardDescription({ participation }: { participation: string }) {
+  return (
+    <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
+      Register as {participation} for{" "}
+      <span className="font-medium text-foreground">Parenting in the Age of AI</span>. Registration
+      also includes the Autumn Parenting the Tech-Savvy Child recordings.
+    </p>
+  )
+}
 
 export function PathwayCards() {
   const panelId = useId()
@@ -84,10 +90,7 @@ export function PathwayCards() {
             <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
               €79.95
             </p>
-            <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-              Register directly for Parenting in the Age of AI. Registration also includes the
-              Autumn Parenting the Tech-Savvy Child recordings.
-            </p>
+            <ParentCardDescription participation="an independent parent" />
             <Button asChild className={`mt-8 ${cardActionClass}`}>
               <Link href="/register/ai/parent">Register independently</Link>
             </Button>
@@ -99,10 +102,7 @@ export function PathwayCards() {
             <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
               €14.95
             </p>
-            <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-              This price is for a parent whose school participates in PATI. Registration also
-              includes the Autumn Parenting the Tech-Savvy Child recordings.
-            </p>
+            <ParentCardDescription participation="a school parent" />
             <Button asChild className={`mt-8 ${cardActionClass}`}>
               <Link href="/register/ai/school-parent">Register through my school</Link>
             </Button>
@@ -127,10 +127,7 @@ export function PathwayCards() {
             <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
               €24.95
             </p>
-            <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-              This price is for a parent whose workplace participates in PATI. Registration also
-              includes the Autumn Parenting the Tech-Savvy Child recordings.
-            </p>
+            <ParentCardDescription participation="a workplace parent" />
             <Button asChild className={`mt-8 ${cardActionClass}`}>
               <Link href="/register/ai/organisation-user">Register through my work</Link>
             </Button>
@@ -173,36 +170,6 @@ export function PathwayCards() {
             />
           </div>
         ) : null}
-
-        <div className="mx-auto mt-16 max-w-3xl border-t border-border/60 pt-12 text-center lg:mt-20">
-          <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
-            Representing a school or organisation?
-          </h3>
-          <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-            Schools and employers can arrange access for the parents in their community or
-            workplace.
-          </p>
-          <div className="mt-8 grid min-w-0 grid-cols-1 gap-8 text-left sm:grid-cols-2">
-            <div className="min-w-0">
-              <p className="font-medium text-foreground">
-                January School Programme Access — €199.95
-              </p>
-              <Button asChild variant="outline" className={sectionActionClass}>
-                <Link href="/register/ai/school">Register your school</Link>
-              </Button>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Already an Annual Partner school? Your January access is included—do not register
-                again.
-              </p>
-            </div>
-            <div className="min-w-0">
-              <p className="font-medium text-foreground">Organisation access</p>
-              <Button asChild variant="outline" className={sectionActionClass}>
-                <a href={organisationContactMailto()}>Contact PATI</a>
-              </Button>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   )

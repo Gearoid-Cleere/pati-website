@@ -584,7 +584,9 @@ The commercial architecture is a programme family:
 
 Parents do not pay €14.95 separately for each programme. Annual Partner parents pay €14.95 once for access across both programme series during the relevant school year. A January joiner receives the Autumn recordings plus the live January programme and its recordings. The detailed structure of the €999.95 annual organisation offer remains open and does not block these rules.
 
-Parent-centred access: parents are PATI’s primary participation engine. Homepage access choices should be organised around how a parent participates, while institutional purchase decisions remain on the separate school and organisation pages.
+Parent-centred access: parents are PATI’s primary participation engine. Homepage access choices should be organised around how a parent participates, while institutional information and purchase decisions remain on the separate Schools and Organisations pages available through the main navigation.
+
+The homepage should not repeat institutional purchase options beneath the parent-access cards.
 
 Families do not navigate technology in isolation. PATI works directly with parents and through the schools and workplaces around them.
 

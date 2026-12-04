@@ -1,11 +1,9 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import {
-  ORGANISATION_CONTACT_SUBJECT,
   SCHOOL_INVITATION_SUBJECT,
   WORKPLACE_INVITATION_SUBJECT,
   invitationMailto,
-  organisationContactMailto,
   programmeInformationUrl,
   schoolInvitationMessage,
   workplaceInvitationMessage,
@@ -113,16 +111,5 @@ describe("homepage invitation messages", () => {
       programmeInformationUrl("https://www.parentingandtechnologyinstitute.com/"),
       "https://www.parentingandtechnologyinstitute.com/programme/parenting-in-the-age-of-ai",
     )
-  })
-
-  it("contacts PATI about organisation access without stating a price", () => {
-    const href = organisationContactMailto()
-    assert.equal(
-      href,
-      `mailto:info@parentingandtechnologyinstitute.com?subject=${encodeURIComponent(ORGANISATION_CONTACT_SUBJECT)}`,
-    )
-    assert.equal(href.includes("499.95"), false)
-    assert.equal(href.includes("999.95"), false)
-    assert.equal(href.includes("/register/organisation"), false)
   })
 })

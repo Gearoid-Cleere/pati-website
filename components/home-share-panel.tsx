@@ -79,7 +79,7 @@ export function HomeSharePanel({
           ref={headingRef}
           id={titleId}
           tabIndex={-1}
-          className="rounded-sm text-lg font-semibold tracking-tight text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          className="text-lg font-semibold tracking-tight text-foreground focus:outline-none"
         >
           {title}
         </h4>

@@ -48,7 +48,9 @@ A visitor should be able to tell, before entering payment details:
 
 Parent, school, teacher, and organisation journeys must not depend on knowing an unlisted URL. Funder and partner journeys should be added only when PATI can describe a real model. Until then, use contact, research, and appointed leadership rather than an empty partnership page.
 
-Parent-centred access: parents are PATI’s primary participation engine. Homepage access choices should be organised around how a parent participates, while institutional purchase decisions remain on the separate school and organisation pages.
+Parent-centred access: parents are PATI’s primary participation engine. Homepage access choices should be organised around how a parent participates, while institutional information and purchase decisions remain on the separate Schools and Organisations pages available through the main navigation.
+
+The homepage should not repeat institutional purchase options beneath the parent-access cards.
 
 Families do not navigate technology in isolation. PATI works directly with parents and through the schools and workplaces around them.
 
@@ -345,7 +347,7 @@ Before implementation, and again before deployment, confirm:
 - [ ] Accessibility and mobile usability were checked on the affected journey.
 - [ ] The change does not imitate another organisation’s branding, layout, or wording.
 - [ ] The affected route was tested before deployment.
-- [ ] Homepage access is organised around how a parent participates. Institutional purchase stays on the school and organisation pages.
+- [ ] Homepage access is organised around how a parent participates. Institutional information and purchase decisions remain on the Schools and Organisations pages. The homepage does not repeat institutional purchase options beneath the parent-access cards.
 - [ ] Historical school-count comparisons, and any possible change to the annual school price for 2027/28, stay in internal planning. They are not published. Current public prices are unchanged.
 - [ ] The proposed €499.95 organisation institutional price and its Stripe journey stay unpublished until separately approved.
 - [ ] The change was separately approved. This principles document is not that approval.

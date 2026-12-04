@@ -2,8 +2,6 @@ export const PROGRAMME_INFORMATION_PATH = "/programme/parenting-in-the-age-of-ai
 
 export const SCHOOL_INVITATION_SUBJECT = "Parenting in the Age of AI for our school"
 export const WORKPLACE_INVITATION_SUBJECT = "Parenting in the Age of AI for our workplace"
-export const ORGANISATION_CONTACT_EMAIL = "info@parentingandtechnologyinstitute.com"
-export const ORGANISATION_CONTACT_SUBJECT = "Parenting in the Age of AI — organisation access"
 
 export function programmeInformationUrl(origin: string): string {
   return `${origin.replace(/\/$/, "")}${PROGRAMME_INFORMATION_PATH}`
@@ -49,8 +47,4 @@ export function workplaceInvitationMessage(origin: string): string {
 
 export function invitationMailto(subject: string, body: string): string {
   return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-}
-
-export function organisationContactMailto(): string {
-  return `mailto:${ORGANISATION_CONTACT_EMAIL}?subject=${encodeURIComponent(ORGANISATION_CONTACT_SUBJECT)}`
 }
