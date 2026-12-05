@@ -175,7 +175,13 @@ function knownPriceCatalog(): PriceCatalogEntry[] {
       process.env.STRIPE_PRICE_AI_SCHOOL,
       OFFERING_AGE_OF_AI,
       "school",
-      "januarySchoolPrice"
+      "midYearSchoolPrice"
+    ),
+    catalogEntry(
+      process.env.STRIPE_PRICE_AI_SCHOOL_PREVIOUS,
+      OFFERING_AGE_OF_AI,
+      "school",
+      "previousMidYearSchoolPrice"
     ),
     catalogEntry(
       process.env.STRIPE_PRICE_PARENT,

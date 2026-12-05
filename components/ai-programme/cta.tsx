@@ -23,17 +23,17 @@ const registrationOptions = [
     title: "Annual School Partnership",
     price: "€499.95",
     description:
-      "The Annual School Partnership covers both live programme series. Parents register once for €14.95. Eligible teachers and staff receive both programmes and the relevant recordings. A school holding this partnership is already entitled to the January programme and must not purchase January School Programme Access separately.",
+      "The Annual School Partnership covers both live programme series. Parents register once for €14.95. Eligible teachers and staff receive both programmes and the relevant recordings. A school holding this partnership already has Spring series access and must not purchase the Mid-Year School Partnership separately.",
     href: "/register/school",
     cta: "Start the Annual School Partnership · €499.95",
   },
   {
-    title: "January School Programme Access",
-    price: "€199.95",
+    title: "Mid-Year School Partnership",
+    price: "€249.95",
     description:
-      "January School Programme Access provides the school with the live January Parenting in the Age of AI programme. It does not provide retrospective live Autumn participation. Individually registered paying parents also receive the Autumn recordings. Eligible staff receive the January programme and its recordings only. Programme recordings included with your registration remain available until 30 June 2027. Schools that already hold the Annual School Partnership should not choose this option.",
+      "For schools joining for the Spring series during the second half of Academic Year 2026/27. Spring series: Parenting in the Age of AI. The school does not receive live Autumn participation. Individually registered paying parents receive the Autumn recordings together with the live Spring series and its recordings. Eligible staff receive the Spring series and its recordings only. Access continues until 30 June 2027 and does not extend into 2027/28. A Full Academic Year Partner school should not choose this option.",
     href: "/register/ai/school",
-    cta: "Start January School Programme Access · €199.95",
+    cta: "Start the Mid-Year School Partnership · €249.95",
   },
 ] as const
 
@@ -84,16 +84,16 @@ export function AiProgrammeCta() {
             >
               January organisation participant registration
             </Link>{" "}
-            is €24.95 and includes the Autumn recordings, the live January programme, and its recordings until 30 June 2027. Eligible teachers and staff at an Annual Partner school receive both programmes. Eligible staff at a January-only school receive the January programme and its recordings only.
+            is €24.95 and includes the Autumn recordings, the live January programme, and its recordings until 30 June 2027. Eligible teachers and staff at a Full Academic Year Partner school receive both series. Eligible staff at a Mid-Year School Partnership receive the Spring series and its recordings only.
           </p>
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border/60 bg-background px-6 py-8 text-center sm:px-10">
           <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
-            Already holding the Annual School Partnership
+            Already a Full Academic Year Partner school
           </h3>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            A school holding the €499.95 Annual School Partnership is already entitled to the January programme and must not purchase the €199.95 January School Programme Access separately. Parents who already registered and paid €14.95 through that school during the Autumn programme do not need to register or pay again for January. PATI will provide January programme access separately.
+            A school holding the €499.95 Full Academic Year Partnership already has Spring series access and must not purchase the €249.95 Mid-Year School Partnership separately. Parents who already registered and paid €14.95 through that school for the Autumn series do not need to register or pay again for the Spring series. PATI will provide Spring series access separately.
           </p>
           <div className="mt-8">
             <Button asChild variant="outline" className="h-11 px-8 text-[15px]">

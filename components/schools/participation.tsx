@@ -3,7 +3,7 @@ const steps = [
     number: "01",
     title: "Choose the school route",
     description:
-      "The school selects the Annual School Partnership or January School Programme Access. A school that already holds the annual partnership does not purchase January access separately.",
+      "The school selects the Full Academic Year Partnership or the Mid-Year School Partnership for Academic Year 2026/27. A Full Academic Year Partner school does not purchase the Mid-Year School Partnership. Full academic year registration is available now. Mid-year registration is being prepared.",
   },
   {
     number: "02",

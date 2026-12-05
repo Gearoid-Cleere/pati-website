@@ -128,13 +128,15 @@ Two separate single-programme school registrations would total €399.90. That c
 - If the Annual School Partnership price is reduced for 2027/28, PATI should consider an appropriate renewal credit, complimentary renewal, or equivalent recognition for the schools that paid €499.95. The working figure is approximately five schools, and that count requires verification before it is treated as exact.
 - Do not publish these historical comparisons or possible future pricing changes.
 
-## 6. January School Programme Access
+## 6. Mid-Year School Partnership
 
-The €199.95 school offer is **January School Programme Access**.
+The approved new-sale price for this school offer is **€249.95**. Its public name is the **Mid-Year School Partnership** for Academic Year 2026/27. It provides the school with the live Spring series, Parenting in the Age of AI. Individually registered paying parents and organisation participants also receive the Autumn Parenting the Tech-Savvy Child recordings.
 
-January School Programme Access at €199.95 provides the school with participation in the live January Parenting in the Age of AI programme. Individually registered paying parents and organisation participants also receive the Autumn Parenting the Tech-Savvy Child recordings.
+The previous new-sale price was €199.95. That Stripe Price is immutable and remains only for recognition of completed historic transactions. It must not be used for a new checkout.
 
-The school does not receive retrospective live Autumn participation. Eligible staff at a January-only school receive the January programme and its recordings only. They do not automatically receive the Autumn recording library.
+Four states are distinct. The commercial decision is approved at €249.95. The code implementation validates that amount and is not deployed. A Stripe test-mode Price of EUR 249.95 was created and a test checkout resolved to that amount; the previous Price remains active. Vercel Preview environment variables were not changed, so the Preview action stays disabled. Production Stripe was not changed. The transaction is not live.
+
+The school does not receive retrospective live Autumn participation. Eligible staff at a Mid-Year School Partnership receive the Spring series and its recordings only. They do not automatically receive the Autumn recording library.
 
 Paying participants register as follows:
 
@@ -354,10 +356,11 @@ Before implementation, and again before deployment, confirm:
 - [ ] The change does not imitate another organisation’s branding, layout, or wording.
 - [ ] The affected route was tested before deployment.
 - [ ] Homepage access is organised around how a parent participates. Institutional information and purchase decisions remain on the Schools and Organisations pages. The homepage does not repeat institutional purchase options beneath the parent-access cards.
-- [ ] Historical school-count comparisons, and any possible change to the annual school price for 2027/28, stay in internal planning. They are not published. Current public prices are unchanged.
+- [ ] Historical school-count comparisons, and any possible change to the annual school price for 2027/28, stay in internal planning. They are not published. The approved Mid-Year School Partnership new-sale price is €249.95. The Full Academic Year Partnership remains €499.95 and parent registration remains €14.95.
 - [ ] The proposed €499.95 organisation institutional price and its Stripe journey stay unpublished until separately approved.
 - [ ] The change was separately approved. This principles document is not that approval.
 - [ ] The Schools-page Preview prototype is not deployed to Production until `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md` is approved. Intended resources are not described as operationally confirmed.
+- [ ] New Mid-Year School Partnership sales are €249.95 at `/register/ai/school`. The server must reject a checkout unless the configured Stripe Price is exactly EUR 249.95. The previous €199.95 Price is historic recognition only. Do not describe the transaction as live in Production until that Stripe Price is configured there and verified.
 
 ## 23. Schools-page Preview prototype — 5 December 2026
 
@@ -371,10 +374,12 @@ The division of responsibility is:
 
 The school is not asked to create the programme, find speakers, collect parent payments, manage live-session access, distribute recordings, or act as the technology expert for individual families.
 
-Two school entry points remain, at the current prices and destinations:
+School offers on this Preview are organised within Academic Year 2026/27. The Autumn series is Parenting the Tech-Savvy Child. The Spring series is Parenting in the Age of AI. Full academic year means both series. Mid-year means the live Spring series, with the stated recording and resource entitlements. Both offers end on 30 June 2027. There is no automatic entitlement or obligation extending into 2027/28.
 
-- Annual School Partnership, €499.95, at `/register/school`. Both live series and the full-year relationship. The school is already entitled to January and must not be sent to purchase January School Programme Access separately. Parents register once at €14.95 for both series. Eligible staff receive both programmes.
-- January School Programme Access, €199.95, at `/register/ai/school`, for a school that does not already hold the annual partnership. Live January participation only. Paying parents also receive the Autumn recordings. Eligible staff receive the January programme and its recordings only. This is not retrospective live Autumn participation.
+- Full Academic Year Partnership, €499.95, at `/register/school`. The checkout is unchanged. Parents register once at €14.95 for both series. Eligible staff receive both series. A Full Academic Year Partner school already has Spring series access and must not be sent to purchase the Mid-Year School Partnership.
+
+The two offer cards summarise when the school joins, which live series it receives, the price, five principal differences, and which schools each option suits. They do not repeat the full resource inventory. That inventory remains in “Everything your school receives”.
+- Mid-Year School Partnership, €249.95, at `/register/ai/school`, for a school joining during the second half of 2026/27. The school receives the live Spring series, not live Autumn participation. Paying parents receive the Autumn recordings together with the live Spring series and its recordings. Eligible staff receive the Spring series and its recordings only. New checkout sessions use `STRIPE_PRICE_AI_SCHOOL` only after the server confirms that Price is EUR 249.95. `STRIPE_PRICE_AI_SCHOOL_PREVIOUS` recognises completed €199.95 transactions and is never used for a new sale. The Schools-page card action stays disabled until that €249.95 Price is configured in the environment serving the page. Production Stripe is a separate step and is not changed by the code alone.
 
 The low-administration promise is part of the proposition: the school nominates a contact and shares supplied communications. PATI manages education, registration, payment, access, recordings, resources, and participant communications.
 

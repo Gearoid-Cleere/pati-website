@@ -4,8 +4,8 @@ const categories = [
     note: null,
     prominent: false,
     items: [
-      "Parenting the Tech-Savvy Child",
-      "Parenting in the Age of AI",
+      "Autumn series: Parenting the Tech-Savvy Child",
+      "Spring series: Parenting in the Age of AI",
       "Live online parent sessions",
       "Programme recordings until 30 June 2027",
       "Participating-school parent registration",
@@ -26,7 +26,7 @@ const categories = [
       "Programme reminders",
       "Recording reminders",
       "Feedback invitation",
-      "January reactivation communications",
+      "Spring series communications",
     ],
   },
   {
@@ -88,7 +88,7 @@ const categories = [
       "Discussion questions",
       "Anonymised feedback themes",
       "End-of-year summary",
-      "Possible priorities for the following academic year",
+      "Discussion of later priorities, which would be offered separately",
     ],
   },
 ] as const
@@ -98,7 +98,7 @@ const developmentPoints = [
   "School-coordinator feedback",
   "Parents’ Association feedback",
   "Opportunity to propose future topics",
-  "Participation in annual syllabus review",
+  "Participation in syllabus review",
   "Anonymised summary findings",
   "Early visibility of upcoming programme themes",
 ]

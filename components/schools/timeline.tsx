@@ -4,13 +4,13 @@ const stages = [
     title: "School onboarding",
     items: [
       "Nominate the school contact",
-      "Receive the communications and registration pack",
+      "Receive the communications and registration pack for the chosen partnership",
       "Brief staff and the Parents’ Association",
     ],
   },
   {
     number: "02",
-    title: "Autumn programme",
+    title: "Autumn series",
     items: [
       "Promote Parenting the Tech-Savvy Child",
       "Live programme delivery",
@@ -20,22 +20,22 @@ const stages = [
   },
   {
     number: "03",
-    title: "January programme",
+    title: "Spring series",
     items: [
-      "Receive the January reactivation pack",
+      "Receive the Spring communications pack",
       "Promote Parenting in the Age of AI",
-      "Live programme delivery",
+      "Live programme delivery from January 2027",
       "Additional family resources and recordings",
     ],
   },
   {
     number: "04",
-    title: "Review and continuation",
+    title: "Recordings, feedback and end-of-year review",
     items: [
       "Recordings remain available until 30 June 2027",
       "Gather parent and school feedback",
       "Provide PA and Board summary materials",
-      "Identify future programme priorities",
+      "The partnership ends on 30 June 2027",
     ],
   },
 ]
@@ -45,17 +45,19 @@ export function SchoolsTimeline() {
     <section aria-labelledby="school-year" className="bg-secondary/20 py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
+          <p className="text-sm font-medium tracking-[0.18em] text-accent sm:tracking-[0.22em]">
+            ACADEMIC YEAR 2026/27
+          </p>
           <h2
             id="school-year"
-            className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+            className="mt-4 font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
           >
             Support across the academic year
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            The Annual School Partnership follows the school year, from onboarding through both
-            programme series and the end-of-year review. A school joining through January School
-            Programme Access begins with the January programme and does not receive retrospective
-            live Autumn participation.
+            The Full Academic Year Partnership runs from onboarding through the Autumn series, the
+            Spring series, and the review on 30 June 2027. A Mid-Year School Partnership begins
+            with the Spring series and does not include live Autumn series participation.
           </p>
         </div>
 
@@ -75,6 +77,11 @@ export function SchoolsTimeline() {
             </li>
           ))}
         </ol>
+
+        <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
+          Each partnership applies to the 2026/27 academic year. Arrangements for 2027/28 will be
+          offered separately.
+        </p>
       </div>
     </section>
   )

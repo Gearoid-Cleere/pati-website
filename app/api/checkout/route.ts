@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server"
 import { checkoutRequestSchema, toStripeMetadata } from "@/lib/registration"
+import { OFFERING_AGE_OF_AI } from "@/lib/programme-id"
 import {
+  MidYearSchoolPriceError,
   MissingOfferingPriceError,
   UnsupportedOfferingJourneyError,
+  assertConfiguredMidYearSchoolPrice,
   getPriceIdForJourney,
   getSiteUrl,
   getStripe,
@@ -31,6 +34,13 @@ export async function POST(request: Request) {
     const priceId = getPriceIdForJourney(data.journey, data.offering)
     const stripe = getStripe()
 
+    if (data.offering === OFFERING_AGE_OF_AI && data.journey === "school") {
+      await assertConfiguredMidYearSchoolPrice(
+        (id) => stripe.prices.retrieve(id),
+        priceId
+      )
+    }
+
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       customer_email: data.email,
@@ -58,6 +68,14 @@ export async function POST(request: Request) {
       console.error(error.message)
       return NextResponse.json(
         { error: unavailableOfferingMessage(error.journey) },
+        { status: 503 }
+      )
+    }
+
+    if (error instanceof MidYearSchoolPriceError) {
+      console.error(error.message)
+      return NextResponse.json(
+        { error: "Mid-year school registration is not available yet." },
         { status: 503 }
       )
     }

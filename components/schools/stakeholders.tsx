@@ -32,7 +32,7 @@ const stakeholders = [
       "A concise partnership and research briefing",
       "Visibility of parent needs and feedback themes",
       "Informed discussion of family technology concerns",
-      "An annual summary and future priorities",
+      "An end-of-year summary for 2026/27",
     ],
   },
 ]

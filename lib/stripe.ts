@@ -6,7 +6,11 @@ import {
   isValidOfferingJourney,
   type RegistrationOfferingId,
 } from "./programme-id.ts"
-import type { Journey } from "./registration.ts"
+import {
+  MID_YEAR_SCHOOL_CURRENCY,
+  MID_YEAR_SCHOOL_UNIT_AMOUNT,
+  type Journey,
+} from "./registration.ts"
 
 export class MissingOfferingPriceError extends Error {
   readonly journey: Journey
@@ -24,6 +28,48 @@ export function unavailableOfferingMessage(journey: Journey) {
   }
 
   return "Payment for Parenting in the Age of AI is not available yet. Please contact PATI."
+}
+
+export class MidYearSchoolPriceError extends Error {
+  constructor() {
+    super("Mid-year school registration is not configured for €249.95")
+    this.name = "MidYearSchoolPriceError"
+  }
+}
+
+type MidYearPriceRecord = {
+  active?: boolean
+  currency?: string | null
+  unit_amount?: number | null
+}
+
+export async function assertConfiguredMidYearSchoolPrice(
+  retrievePrice: (priceId: string) => Promise<MidYearPriceRecord>,
+  priceId: string
+) {
+  const price = await retrievePrice(priceId)
+
+  if (
+    price.active === false ||
+    price.currency?.toLowerCase() !== MID_YEAR_SCHOOL_CURRENCY ||
+    price.unit_amount !== MID_YEAR_SCHOOL_UNIT_AMOUNT
+  ) {
+    throw new MidYearSchoolPriceError()
+  }
+}
+
+export async function isMidYearSchoolCheckoutReady() {
+  try {
+    const priceId = getPriceIdForJourney("school", OFFERING_AGE_OF_AI)
+    const stripe = getStripe()
+    await assertConfiguredMidYearSchoolPrice(
+      (id) => stripe.prices.retrieve(id),
+      priceId
+    )
+    return true
+  } catch {
+    return false
+  }
 }
 
 export class UnsupportedOfferingJourneyError extends Error {

@@ -46,7 +46,7 @@ const faqs = [
   {
     question: "Which access option should I choose?",
     answer:
-      "For Parenting in the Age of AI, independent parent registration is €79.95 and participating-school parent registration is €14.95, paid once. The Annual School Partnership is €499.95 and covers both live programme series. January School Programme Access is €199.95 for the live January programme. A school that already holds the Annual School Partnership should not purchase January School Programme Access separately. The existing organisation registration is €999.95. A January organisation participant registers for €24.95 and receives the Autumn recordings, the live January programme, and its recordings until 30 June 2027.",
+      "For Parenting in the Age of AI, independent parent registration is €79.95 and participating-school parent registration is €14.95, paid once. The Annual School Partnership is €499.95 and covers both live programme series. The Mid-Year School Partnership is €249.95 for the live Spring series in Academic Year 2026/27, with access until 30 June 2027. A Full Academic Year Partner school should not purchase it separately. The existing organisation registration is €999.95. A January organisation participant registers for €24.95 and receives the Autumn recordings, the live January programme, and its recordings until 30 June 2027.",
   },
 ]
 

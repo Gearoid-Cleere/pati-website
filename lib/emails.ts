@@ -8,7 +8,13 @@ import {
   readRegistrationOffering,
 } from "./programme-id.ts"
 import { aiProgramme } from "./programmes.ts"
+import {
+  JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT,
+  MID_YEAR_SCHOOL_PRICE_LABEL,
+} from "./registration.ts"
 import { getSiteUrl } from "./stripe.ts"
+
+export { JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT }
 
 function metadata(session: Stripe.Checkout.Session) {
   return session.metadata || {}
@@ -242,9 +248,6 @@ export function formatTeacherOpsEmail(data: {
   }
 }
 
-export const JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT =
-  "Thank you for requesting an invoice for your school’s €199.95 registration for Parenting in the Age of AI. PATI will issue the invoice separately. Your school’s registration will be confirmed once the payment process has been completed."
-
 export function formatJanuarySchoolInvoiceRequestEmail(data: {
   schoolName: string
   contactName: string
@@ -271,13 +274,13 @@ export function formatJanuarySchoolInvoiceRequestEmail(data: {
       ].join("\n"),
     },
     operations: {
-      subject: `January school invoice requested: ${data.schoolName}`,
+      subject: `Mid-year school invoice requested: ${data.schoolName}`,
       text: [
-        "A school requested an invoice for Parenting in the Age of AI. No payment has been taken and no programme access has been granted.",
+        "A school requested an invoice for the Mid-Year School Partnership, Academic Year 2026/27. No payment has been taken and no programme access has been granted.",
         "",
         `Offering: ${OFFERING_AGE_OF_AI}`,
         "Journey: school",
-        "Amount: €199.95",
+        `Amount: ${MID_YEAR_SCHOOL_PRICE_LABEL}`,
         "Request type: invoice",
         `School: ${data.schoolName}`,
         `School roll number: ${data.schoolRollNumber}`,
@@ -291,7 +294,7 @@ export function formatJanuarySchoolInvoiceRequestEmail(data: {
         `Invoice email: ${data.invoiceEmail || "same as registration email"}`,
         `Purchase order / reference: ${data.purchaseOrderReference || "not provided"}`,
         "",
-        "PATI will issue the €199.95 invoice. After payment is confirmed manually, provide these January links:",
+        `PATI will issue the ${MID_YEAR_SCHOOL_PRICE_LABEL} invoice. A Full Academic Year Partner school already has Spring access and must not purchase this offer separately. After payment is confirmed manually, provide these participant links:`,
         aiSchoolParentRegistrationUrl(),
         aiTeacherRegistrationUrl(),
       ].join("\n"),
@@ -497,7 +500,7 @@ export function formatOpsEmail(session: Stripe.Checkout.Session) {
     )
   } else if (decision.action === "ageOfAiSchool") {
     lines.push(
-      "Programme-access email: January school registration for Parenting in the Age of AI. Autumn recordings were not included.",
+      "Programme-access email: Mid-Year School Partnership for the Spring series, Parenting in the Age of AI. The school does not receive live Autumn participation.",
       `January school-parent link: ${aiSchoolParentRegistrationUrl()}`,
       `January teacher link: ${aiTeacherRegistrationUrl()}`
     )
@@ -608,9 +611,13 @@ function januarySchoolEmail(session: Stripe.Checkout.Session) {
     to: customerEmail(session),
     subject: "Your Parenting in the Age of AI school registration",
     text: [
-      `Thank you for registering ${schoolName} for Parenting in the Age of AI, beginning Tuesday, 19 January 2027.`,
+      `Thank you for registering ${schoolName} for the Mid-Year School Partnership, Academic Year 2026/27.`,
       "",
-      "Your €199.95 registration enables your school to offer the January programme to its parent community. Parents from your school can register individually for €14.95, and eligible teachers can participate free of charge.",
+      "Spring series: Parenting in the Age of AI, beginning Tuesday, 19 January 2027.",
+      "",
+      `Your ${formatAmount(session)} registration enables your school to offer the live Spring series to its parent community. Parents from your school can register individually for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. Eligible teachers and staff receive the Spring series and its recordings only.`,
+      "",
+      "The partnership applies to Academic Year 2026/27. Access and relevant recordings continue until 30 June 2027. It does not create an entitlement or obligation for Academic Year 2027/28. A Full Academic Year Partner school already has Spring access and must not purchase this offer separately.",
       "",
       "Parents register individually at:",
       aiSchoolParentRegistrationUrl(),
@@ -636,7 +643,7 @@ function januarySchoolEmail(session: Stripe.Checkout.Session) {
 }
 
 export function januarySchoolSuccessBody(email: string) {
-  return `Thank you. Your school is registered for Parenting in the Age of AI, beginning Tuesday, 19 January 2027. Your €199.95 registration enables your school to offer the January programme to its parent community. Parents from your school can register individually for €14.95, and eligible teachers can participate free of charge. We will email confirmation to ${email}.`
+  return `Thank you. Your school is registered for the Mid-Year School Partnership, Academic Year 2026/27. Spring series: Parenting in the Age of AI, beginning Tuesday, 19 January 2027. Your ${MID_YEAR_SCHOOL_PRICE_LABEL} registration enables your school to offer the live Spring series to its parent community. Parents from your school can register individually for €14.95. Eligible teachers and staff receive the Spring series and its recordings. Access and relevant recordings continue until 30 June 2027. This does not create an entitlement or obligation for Academic Year 2027/28. We will email confirmation to ${email}.`
 }
 
 function annualSchoolEmail(session: Stripe.Checkout.Session) {

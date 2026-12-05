@@ -5,7 +5,12 @@ import {
   registrationOfferings,
 } from "./programme-id.ts"
 
-export const JANUARY_SCHOOL_INVOICE_AMOUNT = "€199.95"
+export const MID_YEAR_SCHOOL_PRICE_LABEL = "€249.95"
+export const MID_YEAR_SCHOOL_UNIT_AMOUNT = 24995
+export const MID_YEAR_SCHOOL_CURRENCY = "eur"
+export const JANUARY_SCHOOL_INVOICE_AMOUNT = MID_YEAR_SCHOOL_PRICE_LABEL
+export const JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT =
+  `Thank you for requesting an invoice for your school’s ${MID_YEAR_SCHOOL_PRICE_LABEL} Mid-Year School Partnership for Academic Year 2026/27. This covers the live Spring series, Parenting in the Age of AI. Access and relevant recordings continue until 30 June 2027. It does not create an entitlement or obligation for Academic Year 2027/28. PATI will issue the invoice separately. Your school’s registration will be confirmed once the payment process has been completed.`
 export const INVOICE_REQUEST_TYPE = "invoice"
 
 export const journeys = [

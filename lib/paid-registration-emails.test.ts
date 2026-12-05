@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { describe, it } from "node:test"
 import Stripe from "stripe"
 import {
@@ -42,8 +43,10 @@ import {
   toStripeMetadata,
 } from "./registration.ts"
 import {
+  MidYearSchoolPriceError,
   MissingOfferingPriceError,
   UnsupportedOfferingJourneyError,
+  assertConfiguredMidYearSchoolPrice,
   getPriceIdForJourney,
   unavailableOfferingMessage,
 } from "./stripe.ts"
@@ -908,7 +911,7 @@ describe("programme access emails", () => {
               schoolRollNumber: "12345A",
             },
             {
-              amount_total: 19995,
+              amount_total: 24995,
               customer_email: "school@example.com",
               payment_intent: "pi_january_school",
             }
@@ -921,15 +924,15 @@ describe("programme access emails", () => {
 
         const email = formatPurchaserEmail(paid)
         assert.ok(email)
-        assert.match(email.text, /Thank you for registering Scoil Mhuire for Parenting in the Age of AI/)
+        assert.match(email.text, /Thank you for registering Scoil Mhuire for the Mid-Year School Partnership/)
         assert.match(
           email.text,
-          /Your €199\.95 registration enables your school to offer the January programme to its parent community/
+          /Your €249\.95 registration enables your school to offer the live Spring series to its parent community/
         )
         assert.match(email.text, /Ready for an AI World/)
         assert.equal(email.text.includes("Raising AI-Ready Children"), false)
         assert.match(email.text, /Parents from your school can register individually for €14\.95/)
-        assert.match(email.text, /eligible teachers can participate free of charge/)
+        assert.match(email.text, /Eligible teachers register free of charge/)
         assert.match(email.text, /\/register\/ai\/school-parent/)
         assert.match(email.text, /\/register\/ai\/teacher/)
         assert.match(email.text, /PATI will provide school communications materials/)
@@ -948,7 +951,12 @@ describe("programme access emails", () => {
         const ops = formatOpsEmail(paid).text
         assert.match(ops, /Offering: ageOfAi2027/)
         assert.match(ops, /Journey: school/)
-        assert.match(ops, /Amount: €199\.95/)
+        assert.match(ops, /Amount: €249\.95/)
+        assert.equal(email.text.includes("€199.95"), false)
+        assert.equal(ops.includes("€199.95"), false)
+        assert.match(email.text, /Mid-Year School Partnership/)
+        assert.match(email.text, /30 June 2027/)
+        assert.match(email.text, /does not create an entitlement or obligation for Academic Year 2027\/28/)
         assert.match(ops, /School or organisation: Scoil Mhuire/)
         assert.match(ops, /School roll number: 12345A/)
         assert.match(ops, /County: Cork/)
@@ -985,7 +993,7 @@ describe("programme access emails", () => {
               email: "school@example.com",
               schoolName: "Scoil Mhuire",
             },
-            { amount_total: 19995 }
+            { amount_total: 24995 }
           ),
           async () => lineItem("price_unknown_school")
         )
@@ -1019,12 +1027,13 @@ describe("programme access emails", () => {
       }
     }
 
-    assert.match(januarySchoolSuccessBody("school@example.com"), /€199\.95/)
-    assert.match(januarySchoolSuccessBody("school@example.com"), /school is registered for Parenting in the Age of AI/)
+    assert.match(januarySchoolSuccessBody("school@example.com"), /€249\.95/)
+    assert.equal(januarySchoolSuccessBody("school@example.com").includes("€199.95"), false)
+    assert.match(januarySchoolSuccessBody("school@example.com"), /Mid-Year School Partnership/)
     assert.equal(januarySchoolSuccessBody("school@example.com").includes("annual"), false)
     assert.match(
       januarySchoolSuccessBody("school@example.com"),
-      /enables your school to offer the January programme/
+      /enables your school to offer the live Spring series/
     )
   })
 
@@ -1159,7 +1168,14 @@ describe("programme access emails", () => {
     assert.equal(messages.confirmation.text.includes("/register/ai/school-parent"), false)
     assert.match(messages.operations.text, /Offering: ageOfAi2027/)
     assert.match(messages.operations.text, /Journey: school/)
-    assert.match(messages.operations.text, /Amount: €199\.95/)
+    assert.equal(JANUARY_SCHOOL_INVOICE_AMOUNT, "€249.95")
+    assert.equal(
+      aiSchoolInvoiceRequestSchema.safeParse({ ...request, amount: "€199.95" }).success,
+      false
+    )
+    assert.match(messages.operations.text, /Amount: €249\.95/)
+    assert.equal(messages.confirmation.text.includes("€199.95"), false)
+    assert.equal(messages.operations.text.includes("€199.95"), false)
     assert.match(messages.operations.text, /Request type: invoice/)
     assert.match(messages.operations.text, /School: Scoil Mhuire/)
     assert.match(messages.operations.text, /School roll number: 12345A/)
@@ -1202,7 +1218,7 @@ describe("programme access emails", () => {
             schoolRollNumber: "12345A",
             county: "Cork",
           },
-          { amount_total: 19995 }
+          { amount_total: 24995 }
         ),
         {
           lineItems,
@@ -1227,11 +1243,77 @@ describe("programme access emails", () => {
 
       assert.equal(result.purchaserAttempted, false)
       assert.equal(texts.length, 1)
-      assert.match(texts[0], /€199\.95/)
+      assert.match(texts[0], /€249\.95/)
+      assert.equal(texts[0].includes("€199.95"), false)
       assert.equal(texts[0].includes("WEBINAR RECORDINGS"), false)
       assert.equal(second.store.session.metadata?.offering, OFFERING_AGE_OF_AI)
       assert.equal(second.store.session.metadata?.journey, "school")
     })
+  })
+
+  it("sells new mid-year school access at €249.95 and still recognises the previous price", async () => {
+    await withPriceEnv(
+      {
+        STRIPE_PRICE_AI_SCHOOL: "price_mid_year_current",
+        STRIPE_PRICE_AI_SCHOOL_PREVIOUS: "price_mid_year_previous",
+        STRIPE_PRICE_SCHOOL: "price_annual_school",
+      },
+      async () => {
+        assert.equal(getPriceIdForJourney("school", OFFERING_AGE_OF_AI), "price_mid_year_current")
+        assert.equal(getPriceIdForJourney("school", OFFERING_ANNUAL_ACCESS), "price_annual_school")
+        assert.notEqual(
+          getPriceIdForJourney("school", OFFERING_AGE_OF_AI),
+          "price_mid_year_previous"
+        )
+
+        const historic = await normaliseCheckoutSession(
+          paidSession(
+            {
+              journey: "school",
+              offering: OFFERING_AGE_OF_AI,
+              email: "school@example.com",
+              schoolName: "Scoil Mhuire",
+            },
+            { amount_total: 19995 }
+          ),
+          async () => lineItem("price_mid_year_previous")
+        )
+        assert.equal(historic.metadata?.offering, OFFERING_AGE_OF_AI)
+        assert.equal(historic.metadata?.journey, "school")
+        assert.equal(historic.metadata?.offeringSource, "previousMidYearSchoolPrice")
+        const historicEmail = formatPurchaserEmail(historic)
+        assert.ok(historicEmail)
+        assert.match(historicEmail.text, /€199\.95/)
+        assert.equal(historicEmail.text.includes("€249.95"), false)
+        assert.match(formatOpsEmail(historic).text, /Amount: €199\.95/)
+
+        await assertConfiguredMidYearSchoolPrice(
+          async () => ({ active: true, currency: "eur", unit_amount: 24995 }),
+          "price_mid_year_current"
+        )
+        await assert.rejects(
+          () =>
+            assertConfiguredMidYearSchoolPrice(
+              async () => ({ active: true, currency: "eur", unit_amount: 19995 }),
+              "price_mid_year_previous"
+            ),
+          MidYearSchoolPriceError
+        )
+      }
+    )
+
+    const publicFiles = [
+      "../app/register/ai/school/page.tsx",
+      "../components/schools/options.tsx",
+      "../components/schools/final-cta.tsx",
+      "../components/schools/mid-year-action.tsx",
+      "../components/register/school-form.tsx",
+    ]
+    for (const file of publicFiles) {
+      const source = readFileSync(new URL(file, import.meta.url), "utf8")
+      assert.equal(source.includes("199.95"), false, file)
+      assert.equal(source.includes("€199"), false, file)
+    }
   })
 })
 
@@ -1243,6 +1325,7 @@ const PRICE_ENV_KEYS = [
   "STRIPE_PRICE_ORGANISATION",
   "STRIPE_PRICE_AI_PARENT",
   "STRIPE_PRICE_AI_SCHOOL",
+  "STRIPE_PRICE_AI_SCHOOL_PREVIOUS",
   "STRIPE_PRICE_AI_SCHOOL_PARENT",
   "STRIPE_PRICE_AI_ORGANISATION_USER",
 ] as const

@@ -10,8 +10,12 @@ import { SchoolsParticipation } from "@/components/schools/participation"
 import { SchoolsTestimonials } from "@/components/schools/testimonials"
 import { SchoolsFaq } from "@/components/schools/faq"
 import { SchoolsFinalCta } from "@/components/schools/final-cta"
+import { isMidYearSchoolCheckoutReady } from "@/lib/stripe"
 
-export default function SchoolsPage() {
+export const dynamic = "force-dynamic"
+
+export default async function SchoolsPage() {
+  const midYearCheckoutReady = await isMidYearSchoolCheckoutReady()
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -21,11 +25,11 @@ export default function SchoolsPage() {
         <SchoolsIncluded />
         <SchoolsTimeline />
         <SchoolsStakeholders />
-        <SchoolsOptions />
+        <SchoolsOptions midYearCheckoutReady={midYearCheckoutReady} />
         <SchoolsParticipation />
         <SchoolsTestimonials />
         <SchoolsFaq />
-        <SchoolsFinalCta />
+        <SchoolsFinalCta midYearCheckoutReady={midYearCheckoutReady} />
       </main>
       <Footer />
     </div>

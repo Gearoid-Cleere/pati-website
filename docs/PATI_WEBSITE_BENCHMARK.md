@@ -614,12 +614,21 @@ Intended school proposition: PATI equips schools with expert programmes, practic
 
 The low-administration promise is that the school nominates a contact and shares supplied communications. PATI manages content, parent payment, live-session access, recordings, and participant communications.
 
-The two entry points stay on their current routes and prices:
+On 5 December 2026 the Schools-page prototype was reframed inside Academic Year 2026/27:
 
-- Annual School Partnership, €499.95, `/register/school`
-- January School Programme Access, €199.95, `/register/ai/school`
-- Participating-school parent registration, €14.95, unchanged
+- Full Academic Year Partnership, €499.95, at `/register/school`. Full academic year means the Autumn series and the Spring series. This checkout is unchanged.
+
+The offer cards summarise the commercial choice. The fuller resource inventory remains in “Everything your school receives”.
+- Mid-Year School Partnership, €249.95, is the approved new-sale price at `/register/ai/school`. Mid-year means the live Spring series, with Autumn recordings for paying parents and Spring recordings for eligible staff. The previous €199.95 price remains only for historic transaction recognition. New checkout is refused unless the configured Stripe Price is EUR 249.95. The Schools-page action is enabled only in an environment where that Price has been verified.
+
+These four states are separate. The commercial decision is approved. The code implementation is in the working tree and is not deployed. A Stripe test-mode Price of EUR 249.95 was created and a test checkout resolved to that amount; the previous €199.95 Price was left active. Vercel Preview environment variables were not changed. Production Stripe was not changed. The transaction is not live.
+
+Earlier sections of this benchmark that describe January School Programme Access at €199.95 record the offer as it stood during the December review. They are not the approved new-sale price.
+- Participating-school parent registration remains €14.95. Independent-parent and workplace prices are unchanged.
+- The Autumn series is Parenting the Tech-Savvy Child. The Spring series is Parenting in the Age of AI.
+- Both offers end on 30 June 2027. There is no automatic entitlement or obligation extending into 2027/28.
+- The €249.95 public transaction must not be activated until its Stripe price and server-side validation are separately implemented and tested.
 
 The Preview shows a comprehensive resource architecture across parent access, communications, family resources, staff access, the Parents’ Association, the Board, and programme-development feedback. That list is intended value. It is not a statement that every resource is operationally confirmed. The status of each item is in `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md`.
 
-Do not deploy this prototype to Production until that matrix is approved. Do not mark an uncreated resource as operationally confirmed, and do not change a public price to support the prototype.
+Do not deploy this prototype to Production until that matrix is approved. Do not mark an uncreated resource as operationally confirmed, and do not change the live €499.95 checkout to support the prototype.

@@ -7,12 +7,19 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useCheckoutSubmit } from "@/components/register/start-checkout"
 import { OFFERING_AGE_OF_AI, OFFERING_ANNUAL_ACCESS } from "@/lib/programme-id"
-import { INVOICE_REQUEST_TYPE, JANUARY_SCHOOL_INVOICE_AMOUNT } from "@/lib/registration"
+import {
+  INVOICE_REQUEST_TYPE,
+  JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT,
+  JANUARY_SCHOOL_INVOICE_AMOUNT,
+  MID_YEAR_SCHOOL_PRICE_LABEL,
+} from "@/lib/registration"
 
 export function SchoolForm({
   offering = OFFERING_ANNUAL_ACCESS,
+  cardPaymentReady = true,
 }: {
   offering?: typeof OFFERING_ANNUAL_ACCESS | typeof OFFERING_AGE_OF_AI
+  cardPaymentReady?: boolean
 }) {
   const januarySchool = offering === OFFERING_AGE_OF_AI
   const { isSubmitting, error, submit } = useCheckoutSubmit()
@@ -108,7 +115,7 @@ export function SchoolForm({
         </h2>
         <p className="leading-relaxed text-muted-foreground">
           {januarySchool
-            ? `Thank you for requesting an invoice for your school’s €199.95 registration for Parenting in the Age of AI. PATI will issue the invoice separately. Your school’s registration will be confirmed once the payment process has been completed. We have emailed confirmation to ${submittedInvoiceEmail}.`
+            ? `${JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT} We have emailed confirmation to ${submittedInvoiceEmail}.`
             : `Thank you. We have emailed confirmation to ${submittedInvoiceEmail}. Annual registration includes both Parenting the Tech-Savvy Child and Parenting in the Age of AI. PATI will send the invoice, and then your January school-parent and teacher access links. No payment is required at this stage.`}
         </p>
       </div>
@@ -191,17 +198,35 @@ export function SchoolForm({
 
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
-      <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
-        {isSubmitting
-          ? "Continuing to payment..."
-          : januarySchool
-            ? "Pay €199.95 by card"
-            : "Continue to payment"}
-      </Button>
-
-      <p className="text-center text-xs text-muted-foreground">
-        You will be redirected to Stripe to complete payment. Card details are not collected on this website.
-      </p>
+      {januarySchool && !cardPaymentReady ? (
+        <>
+          <Button
+            type="button"
+            className="w-full"
+            size="lg"
+            disabled
+            aria-describedby="mid-year-card-note"
+          >
+            Mid-year registration opening shortly
+          </Button>
+          <p id="mid-year-card-note" className="text-center text-sm leading-relaxed text-muted-foreground">
+            The {MID_YEAR_SCHOOL_PRICE_LABEL} registration route is being prepared.
+          </p>
+        </>
+      ) : (
+        <>
+          <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
+            {isSubmitting
+              ? "Continuing to payment..."
+              : januarySchool
+                ? `Pay ${MID_YEAR_SCHOOL_PRICE_LABEL} by card`
+                : "Continue to payment"}
+          </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            You will be redirected to Stripe to complete payment. Card details are not collected on this website.
+          </p>
+        </>
+      )}
 
       <div className="border-t border-border pt-5">
         <p className="font-medium text-foreground">Need to pay by invoice?</p>

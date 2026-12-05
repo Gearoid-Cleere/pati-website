@@ -21,37 +21,37 @@ const faqs = [
   {
     question: "What do parents pay?",
     answer:
-      "Parents at a participating school register directly with PATI for €14.95. The school does not collect that payment. The school fee is separate: €499.95 for the Annual School Partnership, or €199.95 for January School Programme Access where the school does not already hold the annual partnership.",
+      "Parents at a participating school register directly with PATI for €14.95. The school does not collect that payment. The Full Academic Year Partnership is €499.95. The Mid-Year School Partnership is €249.95 for a school joining for the Spring series, and that registration route is being prepared. A Full Academic Year Partner school does not purchase the mid-year partnership.",
   },
   {
     question: "Do parents pay separately for each programme?",
     answer:
-      "No. The participating-school parent price is €14.95, paid once. At an Annual Partner school, that registration covers both series. A parent who registers in Autumn can attend both programmes live. A parent who joins in January receives the Autumn recordings, the live January Parenting in the Age of AI programme, and its recordings. At a January-only school, the €14.95 registration includes the Autumn recordings plus the live January programme and its recordings.",
+      "No. The participating-school parent price is €14.95, paid once. At a Full Academic Year Partner school, that registration covers the Autumn series and the Spring series. A parent who registers for the Autumn series can attend both series live. A parent who joins for the Spring series receives the Autumn recordings, the live Spring series, and its recordings. At a Mid-Year School Partnership, the €14.95 registration includes the Autumn recordings together with the live Spring series and its recordings.",
   },
   {
     question: "What do teachers and staff receive?",
     answer:
-      "Eligible teachers and staff receive free access and register directly. At an Annual Partner school, eligible staff receive both programmes, including the relevant recordings. At a January-only school, eligible staff receive the January programme and its recordings only. They do not receive the Autumn recording library.",
+      "Eligible teachers and staff receive free access and register directly. At a Full Academic Year Partner school, eligible staff receive both the Autumn series and the Spring series, including the relevant recordings. At a Mid-Year School Partnership, eligible staff receive the Spring series and its recordings only. They do not receive the Autumn recording library.",
   },
   {
-    question: "What is included in the Annual School Partnership?",
+    question: "What is included in the Full Academic Year Partnership?",
     answer:
-      "The Annual School Partnership is €499.95. It is the school’s full-year relationship with PATI and includes both live programme series, the communications and resources intended for the year, Parents’ Association and Board materials, and feedback across Autumn, January and the end of the year. Eligible staff receive both programmes. Parents register once for €14.95 across both series. The school is already entitled to the January programme.",
+      "The Full Academic Year Partnership is €499.95, for schools joining at the beginning of Academic Year 2026/27. It includes the Autumn series, Parenting the Tech-Savvy Child, and the Spring series, Parenting in the Age of AI, together with both promotion cycles, the family resource library, Parents’ Association and Board materials, and feedback across both series. Eligible staff receive both series. Parents register once for €14.95. Spring series access is included. The partnership ends on 30 June 2027 and does not create an entitlement or obligation for 2027/28.",
   },
   {
-    question: "What is included in January School Programme Access?",
+    question: "What is included in the Mid-Year School Partnership?",
     answer:
-      "January School Programme Access is €199.95, for a school that does not already hold the Annual School Partnership. It provides the live Parenting in the Age of AI programme, the January communications and registration pack, January-relevant family resources, and the Parents’ Association and Board AI briefing. Eligible staff receive the January programme and its recordings. Individually registered paying parents also receive the Autumn Parenting the Tech-Savvy Child recordings. It does not include retrospective live Autumn participation for the school. Parent registration is €14.95.",
+      "The Mid-Year School Partnership is €249.95, for a school joining during the second half of Academic Year 2026/27 that is not already a Full Academic Year Partner. It includes the live Spring series, Parenting in the Age of AI, the Spring communications pack, Spring-relevant family resources, and Parents’ Association and Board AI briefing materials. Eligible staff receive the Spring series and its recordings. Parents register for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. The school does not receive live Autumn series participation. The partnership ends on 30 June 2027. The €249.95 registration route is being prepared.",
   },
   {
-    question: "What if our school already holds the Annual School Partnership?",
+    question: "What if our school is already a Full Academic Year Partner?",
     answer:
-      "A school holding the Annual School Partnership is already entitled to the January programme and must not purchase January School Programme Access separately.",
+      "Already a Full Academic Year Partner school? Your Spring series access is included—do not purchase the Mid-Year School Partnership.",
   },
   {
     question: "How long are recordings available?",
     answer:
-      "Entitled recordings remain available until 30 June of the relevant programme year. For 2026/27, that date is 30 June 2027. This applies to the recordings a participant is entitled to receive. It does not give a January-only staff member the Autumn recording library.",
+      "Both partnerships apply to Academic Year 2026/27. Entitled recordings remain available until 30 June 2027. This does not give a mid-year staff member the Autumn recording library. Neither partnership creates an entitlement or obligation for 2027/28.",
   },
   {
     question: "Can the Parents’ Association promote the programme?",
@@ -61,12 +61,12 @@ const faqs = [
   {
     question: "What material is available for the Board of Management?",
     answer:
-      "The Board briefing supports discussion. It covers the partnership and programme, a PATI research summary, parent engagement, discussion questions, anonymised feedback themes, an end-of-year summary, and possible priorities for the following academic year. It is not legal, regulatory, or formal policy advice.",
+      "The Board briefing supports discussion during Academic Year 2026/27. It covers the partnership and programme, a PATI research summary, parent engagement, discussion questions, anonymised feedback themes, and an end-of-year summary. Later priorities would be offered separately. The briefing is not legal, regulatory, or formal policy advice, and it does not extend the partnership into 2027/28.",
   },
   {
     question: "How can our school contribute feedback?",
     answer:
-      "Participating schools, staff and Parents’ Associations can contribute feedback, identify emerging concerns, and suggest priorities for future programmes and family resources. That can include feedback after a programme, coordinator and Parents’ Association feedback, topic suggestions, and participation in an annual syllabus review. PATI can share anonymised summary findings and early visibility of upcoming themes. Not every suggestion will be adopted.",
+      "Participating schools, staff and Parents’ Associations can contribute feedback, identify emerging concerns, and suggest priorities for future programmes and family resources. That can include feedback after a programme, coordinator and Parents’ Association feedback, topic suggestions, and participation in syllabus review. PATI can share anonymised summary findings and early visibility of upcoming themes. Not every suggestion will be adopted, and feedback does not extend either partnership beyond 30 June 2027.",
   },
   {
     question: "Is PATI delivering programmes directly to children?",
