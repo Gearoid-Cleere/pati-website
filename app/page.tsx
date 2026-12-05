@@ -3,6 +3,7 @@ import Link from "next/link"
 import { HomeHeader } from "@/components/home-header"
 import { Hero } from "@/components/hero"
 import { WhyThisMatters } from "@/components/why-this-matters"
+import { ReachStats } from "@/components/reach-stats"
 import { PathwayCards } from "@/components/pathway-cards"
 import { UpcomingProgramme } from "@/components/upcoming-programme"
 import { WhyPatiSection } from "@/components/why-pati-section"
@@ -20,6 +21,8 @@ export default function Home() {
         <Hero />
 
         <WhyThisMatters />
+
+        <ReachStats />
 
         <PathwayCards />
 

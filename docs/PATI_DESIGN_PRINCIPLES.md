@@ -193,7 +193,13 @@ The interim research report and named parent testimonials are existing strengths
 
 You may quote figures and findings that are already published on the approved report page, including its methodology limit.
 
-Do not publish a new participation total, school count, outcome, funder relationship, or impact figure until it has been verified, approved, appropriately sourced, and cleared for public use.
+Do not publish a new participation total, school count, outcome, funder relationship, or impact figure until it has been verified, approved, appropriately sourced, and cleared for public use. The only participation figure cleared for public use is the confirmed public reach statement of 5 December 2026.
+
+**Confirmed public reach statement — 5 December 2026.** PATI programmes have been made available to approximately 10,000 parents over four years through participating schools, direct registrations and information events, with parent communities represented across 26 counties.
+
+This is an approximate cumulative reach and availability figure. It is not a count of unique parents, households, programme attendees or measured outcomes. Parents offered access through a whole-school arrangement may be included even where individual attendance was not recorded.
+
+No other school count, participation total, attendance figure, outcome, or impact claim is approved. Historical school counts remain unverified and must not be published.
 
 Do not let a research index say a study “will inform” future work when the relevant report is already published. Unlinked topic cards should not look like publications.
 

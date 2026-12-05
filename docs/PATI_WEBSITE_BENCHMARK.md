@@ -293,7 +293,13 @@ Any future visible route must say which school offer applies, state the eligibil
 
 **Objective observation.** The research index still includes a “Parenting, Technology and Family Life Study” that says the findings will inform future programmes, with a Spring–Summer 2026 timeline. Insight cards for topics such as social media, gaming, and sleep have no links. The homepage teaser does link the main report.
 
-**Agreed PATI decision.** Make verified research and parent testimonials more prominent. Do not publish participation totals, school numbers, outcomes, funder relationships, or impact figures until they have been verified, approved, sourced, and cleared for public use.
+**Agreed PATI decision.** Make verified research and parent testimonials more prominent. Do not publish participation totals, school numbers, outcomes, funder relationships, or impact figures until they have been verified, approved, sourced, and cleared for public use. The only participation figure cleared for public use is the confirmed public reach statement of 5 December 2026.
+
+**Confirmed public reach statement — 5 December 2026.** PATI programmes have been made available to approximately 10,000 parents over four years through participating schools, direct registrations and information events, with parent communities represented across 26 counties.
+
+This is an approximate cumulative reach and availability figure. It is not a count of unique parents, households, programme attendees or measured outcomes. Parents offered access through a whole-school arrangement may be included even where individual attendance was not recorded.
+
+No other school count, participation total, attendance figure, outcome, or impact claim is approved. Historical school counts remain unverified and must not be published.
 
 Connecting a verified finding to a module is appropriate. Inventing a causal impact claim is not.
 
@@ -321,7 +327,7 @@ Do not hide the Council, and do not drop the international objective.
 
 **Inconsistent terms.** Programme and programmes. Parent programme and Parenting the Tech-Savvy Child. Annual registration and January school access. Organisation, employer, and community group. Programme Manager and Programme Director. “Dr” appears both with and without a full stop.
 
-**Missing.** Which fee buys which programme. What the Annual School Partnership includes. How school participation is confirmed. Which programme a teacher is joining. What a verified participation figure would be, once one exists. Who reviews content. What a funder or partner is being offered.
+**Missing.** Which fee buys which programme. What the Annual School Partnership includes. How school participation is confirmed. Which programme a teacher is joining. What any further participation figure would be, beyond the confirmed public reach statement of 5 December 2026. Who reviews content. What a funder or partner is being offered.
 
 **Strong material that should be more prominent.** The research figures and the methodology sentence. The school partnership steps. The AI schedule, as the model for how dates should be written. The named parent quotations, ahead of generic benefit lines.
 
@@ -550,7 +556,7 @@ Recommendations below replace any earlier suggestion that conflicts with the agr
 - Whether any of the internal €399.90 comparison is ever shown publicly. The default in this document is that it is not.
 - The eligibility test for school parents, teachers, and staff. The entitlement is confirmed. The verification method is an open development question in section 26.
 - The detailed structure of the annual organisation offer. The confirmed January organisation-participant entitlement can be stated now.
-- Any participation total, school count, outcome, funder relationship, or impact figure.
+- Any participation total, school count, outcome, funder relationship, or impact figure, other than the confirmed public reach statement of 5 December 2026.
 - The public wording for appointed and in-development advisory roles.
 - Any privacy, data-handling, programme-governance, research-standards, content-review, or safeguarding statement.
 - Any statement that PATI awards a qualification, credit, or formal accreditation.
