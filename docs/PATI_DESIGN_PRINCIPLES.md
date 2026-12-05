@@ -357,3 +357,27 @@ Before implementation, and again before deployment, confirm:
 - [ ] Historical school-count comparisons, and any possible change to the annual school price for 2027/28, stay in internal planning. They are not published. Current public prices are unchanged.
 - [ ] The proposed €499.95 organisation institutional price and its Stripe journey stay unpublished until separately approved.
 - [ ] The change was separately approved. This principles document is not that approval.
+- [ ] The Schools-page Preview prototype is not deployed to Production until `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md` is approved. Intended resources are not described as operationally confirmed.
+
+## 23. Schools-page Preview prototype — 5 December 2026
+
+The Schools page on the Preview branch may present this intended proposition:
+
+> PATI equips schools with expert programmes, practical family resources and ready-to-share communications—helping the entire school community develop a more informed and consistent approach to childhood, technology and AI.
+
+The division of responsibility is:
+
+> PATI creates and delivers the education, resources and parent communications. Your school provides the trusted connection to its community.
+
+The school is not asked to create the programme, find speakers, collect parent payments, manage live-session access, distribute recordings, or act as the technology expert for individual families.
+
+Two school entry points remain, at the current prices and destinations:
+
+- Annual School Partnership, €499.95, at `/register/school`. Both live series and the full-year relationship. The school is already entitled to January and must not be sent to purchase January School Programme Access separately. Parents register once at €14.95 for both series. Eligible staff receive both programmes.
+- January School Programme Access, €199.95, at `/register/ai/school`, for a school that does not already hold the annual partnership. Live January participation only. Paying parents also receive the Autumn recordings. Eligible staff receive the January programme and its recordings only. This is not retrospective live Autumn participation.
+
+The low-administration promise is part of the proposition: the school nominates a contact and shares supplied communications. PATI manages education, registration, payment, access, recordings, resources, and participant communications.
+
+The Preview may show the comprehensive resource architecture: parent programme access, ready-to-share communications, a practical family resource library, teacher and staff access, a Parents’ Association toolkit, a Board of Management briefing, and an invitation to contribute to future programme development. Family resources are educational templates and guidance, not legal advice, formal school policy, or individually tailored clinical advice. Board material supports discussion and is not legal, regulatory, or formal policy advice. Feedback does not mean every suggestion will be adopted.
+
+That architecture is intended value. It is not confirmation that every listed resource exists. Status, owner, review, and delivery point are kept in `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md`. No new resource should be promised on Production until that matrix is approved. Do not deploy this Schools-page prototype to Production before then. Do not change a price, or mark an uncreated resource as operationally confirmed, in order to make the prototype match Production.

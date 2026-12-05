@@ -605,3 +605,21 @@ The design direction is:
 PATI should remain warm, parent-focused, research-informed, clinically credible, accessible, calm rather than alarmist, distinctly Irish, relevant to real family life, professional without becoming impersonal, and commercially clear without feeling aggressively sales-driven.
 
 No website change should be implemented from this document until it is separately approved.
+
+## 28. Schools-page Preview prototype — 5 December 2026
+
+The Schools page on the Preview branch is a proposition and presentation prototype. It is not approval to change prices, Stripe, registration offerings, checkout, emails, or Production.
+
+Intended school proposition: PATI equips schools with expert programmes, practical family resources and ready-to-share communications, so the school community can take a more informed and consistent approach to childhood, technology and AI. PATI creates and delivers the education, resources and parent communications. The school provides the trusted connection to its community.
+
+The low-administration promise is that the school nominates a contact and shares supplied communications. PATI manages content, parent payment, live-session access, recordings, and participant communications.
+
+The two entry points stay on their current routes and prices:
+
+- Annual School Partnership, €499.95, `/register/school`
+- January School Programme Access, €199.95, `/register/ai/school`
+- Participating-school parent registration, €14.95, unchanged
+
+The Preview shows a comprehensive resource architecture across parent access, communications, family resources, staff access, the Parents’ Association, the Board, and programme-development feedback. That list is intended value. It is not a statement that every resource is operationally confirmed. The status of each item is in `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md`.
+
+Do not deploy this prototype to Production until that matrix is approved. Do not mark an uncreated resource as operationally confirmed, and do not change a public price to support the prototype.

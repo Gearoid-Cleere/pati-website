@@ -9,76 +9,91 @@ import {
 
 const faqs = [
   {
-    question: "What does the school have to do?",
+    question: "What does the school need to do?",
     answer:
-      "Your school shares PATI information and registration opportunities with parents through existing school communication channels. PATI provides the ready-to-share communications, delivers the programme, and works with you throughout to support participation.",
+      "The school nominates a contact, shares the communications PATI supplies, encourages eligible staff to register, and helps parents identify the correct school-access route. It may also use the Parents’ Association and Board materials internally. The school does not need to develop the content, find speakers, collect parent payments, manage live-session access, or distribute recordings.",
   },
   {
-    question: "What happens after our school registers?",
+    question: "What does PATI manage?",
     answer:
-      "PATI will be in touch with the information and communications your school needs to share with parents. You share the programme opportunity through your usual channels. As parents register, PATI communicates with those participants about the programme, and continues to work with your school to support participation.",
+      "PATI creates and delivers the education, resources and parent communications. That includes programme design and expert delivery, parent registration and payment, live-session access, programme recordings, participant communications, ready-to-share school communications, parent resources, and feedback collection.",
   },
   {
-    question: "How do parents register?",
+    question: "What do parents pay?",
     answer:
-      "Parents at an Annual Partner school register once for €14.95. That registration covers both programme series during the relevant school year.",
+      "Parents at a participating school register directly with PATI for €14.95. The school does not collect that payment. The school fee is separate: €499.95 for the Annual School Partnership, or €199.95 for January School Programme Access where the school does not already hold the annual partnership.",
   },
   {
-    question: "Does the school pay the €14.95 parent fee?",
+    question: "Do parents pay separately for each programme?",
     answer:
-      "No. The Annual School Partnership is €499.95. Parents register once and pay €14.95 individually for both programme series.",
+      "No. The participating-school parent price is €14.95, paid once. At an Annual Partner school, that registration covers both series. A parent who registers in Autumn can attend both programmes live. A parent who joins in January receives the Autumn recordings, the live January Parenting in the Age of AI programme, and its recordings. At a January-only school, the €14.95 registration includes the Autumn recordings plus the live January programme and its recordings.",
   },
   {
-    question: "How does communication with parents work?",
+    question: "What do teachers and staff receive?",
     answer:
-      "PATI provides schools with information and communications to share with their parent community. Schools use their existing communication channels to share the programme and registration opportunities. Once parents register, PATI also communicates directly with those participants about programme access and participation.",
+      "Eligible teachers and staff receive free access and register directly. At an Annual Partner school, eligible staff receive both programmes, including the relevant recordings. At a January-only school, eligible staff receive the January programme and its recordings only. They do not receive the Autumn recording library.",
   },
   {
-    question: "Are sessions live and online?",
+    question: "What is included in the Annual School Partnership?",
     answer:
-      "Yes. The programme is delivered live online. Parents join from home at the scheduled times.",
+      "The Annual School Partnership is €499.95. It is the school’s full-year relationship with PATI and includes both live programme series, the communications and resources intended for the year, Parents’ Association and Board materials, and feedback across Autumn, January and the end of the year. Eligible staff receive both programmes. Parents register once for €14.95 across both series. The school is already entitled to the January programme.",
   },
   {
-    question: "Are recordings available?",
+    question: "What is included in January School Programme Access?",
     answer:
-      "Yes. Programme recordings included with your registration remain available until 30 June 2027.",
+      "January School Programme Access is €199.95, for a school that does not already hold the Annual School Partnership. It provides the live Parenting in the Age of AI programme, the January communications and registration pack, January-relevant family resources, and the Parents’ Association and Board AI briefing. Eligible staff receive the January programme and its recordings. Individually registered paying parents also receive the Autumn Parenting the Tech-Savvy Child recordings. It does not include retrospective live Autumn participation for the school. Parent registration is €14.95.",
   },
   {
-    question: "Is the programme suitable for primary and secondary schools?",
+    question: "What if our school already holds the Annual School Partnership?",
     answer:
-      "Yes. The programme is designed for parents of children across primary and secondary school age.",
+      "A school holding the Annual School Partnership is already entitled to the January programme and must not purchase January School Programme Access separately.",
   },
   {
-    question: "Who delivers the programme?",
+    question: "How long are recordings available?",
     answer:
-      "The programme is delivered by Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).",
+      "Entitled recordings remain available until 30 June of the relevant programme year. For 2026/27, that date is 30 June 2027. This applies to the recordings a participant is entitled to receive. It does not give a January-only staff member the Autumn recording library.",
   },
   {
-    question: "What does the Annual School Partnership mean?",
+    question: "Can the Parents’ Association promote the programme?",
     answer:
-      "The Annual School Partnership is €499.95. It covers both live programme series, Parenting the Tech-Savvy Child and Parenting in the Age of AI, and the school’s relationship with PATI for the year. The school is already entitled to the January programme and should not purchase January School Programme Access separately. Parents register once for €14.95. Eligible teachers and staff receive both programmes and the relevant recordings.",
+      "Yes. The partnership includes materials the Parents’ Association can use to brief its members, invite parents, and gather feedback. The association shares those materials. It does not create the programme, collect parent payments, or manage access.",
+  },
+  {
+    question: "What material is available for the Board of Management?",
+    answer:
+      "The Board briefing supports discussion. It covers the partnership and programme, a PATI research summary, parent engagement, discussion questions, anonymised feedback themes, an end-of-year summary, and possible priorities for the following academic year. It is not legal, regulatory, or formal policy advice.",
+  },
+  {
+    question: "How can our school contribute feedback?",
+    answer:
+      "Participating schools, staff and Parents’ Associations can contribute feedback, identify emerging concerns, and suggest priorities for future programmes and family resources. That can include feedback after a programme, coordinator and Parents’ Association feedback, topic suggestions, and participation in an annual syllabus review. PATI can share anonymised summary findings and early visibility of upcoming themes. Not every suggestion will be adopted.",
+  },
+  {
+    question: "Is PATI delivering programmes directly to children?",
+    answer:
+      "No. PATI primarily educates parents and adult participants. It does not directly deliver this programme to children.",
   },
 ]
 
 export function SchoolsFaq() {
   return (
-    <section className="bg-background py-20 lg:py-24">
+    <section aria-labelledby="school-faq" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-3xl">
-          <div className="mb-12 text-center">
-            <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <Accordion type="single" collapsible className="space-y-3">
+          <h2
+            id="school-faq"
+            className="text-center font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+          >
+            Questions schools ask
+          </h2>
+          <Accordion type="single" collapsible className="mt-10 space-y-3">
             {faqs.map((faq, index) => (
               <AccordionItem
                 key={faq.question}
-                value={`item-${index}`}
-                className="rounded-xl border border-border/60 bg-card px-6"
+                value={`school-faq-${index}`}
+                className="rounded-xl border border-border/60 bg-card px-5 sm:px-6"
               >
-                <AccordionTrigger className="py-5 text-left font-medium text-foreground hover:no-underline">
+                <AccordionTrigger className="py-5 text-left text-[15px] font-medium text-foreground hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">
