@@ -6,7 +6,6 @@ import { WhyThisMatters } from "@/components/why-this-matters"
 import { ReachStats } from "@/components/reach-stats"
 import { PathwayCards } from "@/components/pathway-cards"
 import { UpcomingProgramme } from "@/components/upcoming-programme"
-import { WhyPatiSection } from "@/components/why-pati-section"
 import { Testimonials } from "@/components/testimonials"
 import { FinalCta } from "@/components/final-cta"
 import { Footer } from "@/components/footer"
@@ -98,8 +97,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <WhyPatiSection />
 
         <Testimonials />
 
