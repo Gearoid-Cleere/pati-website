@@ -618,7 +618,9 @@ On 5 December 2026 the Schools-page prototype was reframed inside Academic Year 
 
 - Full Academic Year Partnership, €499.95, at `/register/school`. Full academic year means the Autumn series and the Spring series. This checkout is unchanged.
 
-The Spring card carries the current offer. The fuller resource inventory remains in “Everything your school receives”.
+The Spring card carries the current offer and appears immediately after the hero.
+
+The public Schools page is a decision and registration journey, not a complete prospectus. Detailed operational information belongs in concise FAQs. The internal resource matrix preserves the fuller intended partnership architecture, so a principal can understand the offer, the price and the required action quickly. The compact public partnership pack does not replace that matrix and does not confirm that every listed resource is ready for Production.
 - Mid-Year School Partnership, €199.95, at `/register/ai/school`. This is the current Spring offer: the live Parenting in the Age of AI series, with Autumn recordings for registering parents and Spring access for eligible staff. Checkout is refused unless `STRIPE_PRICE_AI_SCHOOL` is an active EUR Price of exactly €199.95. The Schools-page action is enabled only in an environment where that Price has been verified.
 
 €249.95 was considered for this offer and was not adopted. A test-mode Price created for that amount is unused and was not edited or archived.

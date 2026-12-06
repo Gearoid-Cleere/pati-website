@@ -9,94 +9,84 @@ import {
 
 const faqs = [
   {
-    question: "What does the school need to do?",
+    question: "What does the €199.95 school payment provide?",
     answer:
-      "The school nominates a contact, shares the communications PATI supplies, encourages eligible staff to register, and helps parents identify the correct school-access route. It may also use the Parents’ Association and Board materials internally. The school does not need to develop the content, find speakers, collect parent payments, manage live-session access, or distribute recordings.",
+      "It registers the school for the Mid-Year School Partnership: the live Parenting in the Age of AI series during Spring 2027, ready-to-share communications, Spring family resources, and eligible staff access at no additional cost. Relevant recordings remain available until 30 June 2027. It does not include live Autumn participation, and a Full Academic Year Partner school does not need it.",
+  },
+  {
+    question: "Why do parents register separately for €14.95?",
+    answer:
+      "The school partnership equips the school and its staff. Each parent registers with PATI for €14.95 so PATI can manage that parent’s programme access, recordings and communications directly. The school does not collect the parent payment. At either partnership, that parent price is paid once.",
+  },
+  {
+    question: "What does an existing Full Academic Year Partner school need to do?",
+    answer:
+      "Nothing further for Spring access. Your Spring series access is included—do not register or pay again. Parents who already registered and paid €14.95 through the school do not register again. PATI provides their Spring access separately.",
+  },
+  {
+    question: "What access do teachers and staff receive?",
+    answer:
+      "Eligible teachers and staff register directly at no additional cost. At a Full Academic Year Partner school they receive both the Autumn series and the Spring series, including the relevant recordings. At a Mid-Year School Partnership they receive the Spring series and its recordings only, not the Autumn recording library.",
   },
   {
     question: "What does PATI manage?",
     answer:
-      "PATI creates and delivers the education, resources and parent communications. That includes programme design and expert delivery, parent registration and payment, live-session access, programme recordings, participant communications, ready-to-share school communications, parent resources, and feedback collection.",
+      "PATI provides the programme, parent registration and payment, live access, recordings, participant communications, and the ready-to-share school materials. The school does not find speakers, collect parent payments, or manage session access.",
   },
   {
-    question: "What do parents pay?",
+    question: "What does the school need to do?",
     answer:
-      "Parents at a participating school register directly with PATI for €14.95. The school does not collect that payment. The Full Academic Year Partnership is €499.95. The Mid-Year School Partnership is €199.95 for the Spring series. A Full Academic Year Partner school does not register or pay again.",
+      "Choose the partnership, nominate a contact, and share the materials PATI supplies through the school’s existing channels. The school helps parents find the school-access route and can encourage eligible staff to register. No programme administration or technology expertise is required.",
   },
   {
-    question: "Do parents pay separately for each programme?",
+    question: "What do the Parents’ Association and Board receive?",
     answer:
-      "No. The participating-school parent price is €14.95, paid once. At a Full Academic Year Partner school, that registration covers the Autumn series and the Spring series. A parent who registers for the Autumn series can attend both series live. A parent who joins for the Spring series receives the Autumn recordings, the live Spring series, and its recordings. At a Mid-Year School Partnership, the €14.95 registration includes the Autumn recordings together with the live Spring series and its recordings.",
+      "The Parents’ Association receives concise programme information and ready-to-share materials. The Board receives a short overview of the programme, its purpose, and how the school is supporting parent education. These materials support discussion. They are not legal, regulatory, or formal policy advice.",
   },
   {
-    question: "What do teachers and staff receive?",
+    question: "How long are recordings and resources available?",
     answer:
-      "Eligible teachers and staff receive free access and register directly. At a Full Academic Year Partner school, eligible staff receive both the Autumn series and the Spring series, including the relevant recordings. At a Mid-Year School Partnership, eligible staff receive the Spring series and its recordings only. They do not receive the Autumn recording library.",
+      "Both partnerships apply to Academic Year 2026/27. Entitled recordings and the relevant partnership materials remain available until 30 June 2027. Neither partnership creates an entitlement or obligation for 2027/28.",
   },
   {
-    question: "What is included in the Full Academic Year Partnership?",
+    question: "What is included in each of the two partnerships?",
     answer:
-      "The Full Academic Year Partnership is €499.95, for schools joining at the beginning of Academic Year 2026/27. It includes the Autumn series, Parenting the Tech-Savvy Child, and the Spring series, Parenting in the Age of AI, together with both promotion cycles, the family resource library, Parents’ Association and Board materials, and feedback across both series. Eligible staff receive both series. Parents register once for €14.95. Spring series access is included. The partnership ends on 30 June 2027 and does not create an entitlement or obligation for 2027/28.",
+      "The Mid-Year School Partnership is €199.95 for the live Spring series, Parenting in the Age of AI. Parents who register for €14.95 also receive the Autumn recordings. The Full Academic Year Partnership is €499.95 and includes the Autumn series, Parenting the Tech-Savvy Child, and the Spring series, with staff access and materials across both. Parents at a full-year school register once for €14.95 for both series.",
   },
   {
-    question: "What is included in the Mid-Year School Partnership?",
+    question: "Does the programme involve direct delivery to children?",
     answer:
-      "The Mid-Year School Partnership is €199.95. It brings the live Parenting in the Age of AI series to the school community during Spring 2027: four live parent-education evenings, ready-to-share communications, Spring family resources, and eligible staff access at no additional cost. Parents register individually for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. Relevant recordings remain available until 30 June 2027. A Full Academic Year Partner school already has this access and does not register or pay again.",
+      "No. PATI educates parents and adult participants. It does not deliver this programme directly to children.",
   },
   {
-    question: "What if our school is already a Full Academic Year Partner?",
+    question: "Can the school request an invoice?",
     answer:
-      "Already a Full Academic Year Partner school? Your Spring series access is included—do not register or pay again.",
-  },
-  {
-    question: "How long are recordings available?",
-    answer:
-      "Both partnerships apply to Academic Year 2026/27. Entitled recordings remain available until 30 June 2027. This does not give a mid-year staff member the Autumn recording library. Neither partnership creates an entitlement or obligation for 2027/28.",
-  },
-  {
-    question: "Can the Parents’ Association promote the programme?",
-    answer:
-      "Yes. The partnership includes materials the Parents’ Association can use to brief its members, invite parents, and gather feedback. The association shares those materials. It does not create the programme, collect parent payments, or manage access.",
-  },
-  {
-    question: "What material is available for the Board of Management?",
-    answer:
-      "The Board briefing supports discussion during Academic Year 2026/27. It covers the partnership and programme, a PATI research summary, parent engagement, discussion questions, anonymised feedback themes, and an end-of-year summary. Later priorities would be offered separately. The briefing is not legal, regulatory, or formal policy advice, and it does not extend the partnership into 2027/28.",
-  },
-  {
-    question: "How can our school contribute feedback?",
-    answer:
-      "Participating schools, staff and Parents’ Associations can contribute feedback, identify emerging concerns, and suggest priorities for future programmes and family resources. That can include feedback after a programme, coordinator and Parents’ Association feedback, topic suggestions, and participation in syllabus review. PATI can share anonymised summary findings and early visibility of upcoming themes. Not every suggestion will be adopted, and feedback does not extend either partnership beyond 30 June 2027.",
-  },
-  {
-    question: "Is PATI delivering programmes directly to children?",
-    answer:
-      "No. PATI primarily educates parents and adult participants. It does not directly deliver this programme to children.",
+      "Yes. School registration offers an invoice request as well as card payment, where card payment is available. PATI issues the invoice separately, and the partnership is confirmed once payment is complete.",
   },
 ]
 
 export function SchoolsFaq() {
   return (
-    <section aria-labelledby="school-faq" className="bg-background py-16 lg:py-24">
+    <section aria-labelledby="school-faq" className="bg-secondary/20 py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-3xl">
           <h2
             id="school-faq"
-            className="text-center font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+            className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
           >
             Questions schools ask
           </h2>
-          <Accordion type="single" collapsible className="mt-10 space-y-3">
+          <Accordion type="single" collapsible className="mt-6 space-y-3">
             {faqs.map((faq, index) => (
               <AccordionItem
                 key={faq.question}
                 value={`school-faq-${index}`}
                 className="rounded-xl border border-border/60 bg-card px-5 sm:px-6"
               >
-                <AccordionTrigger className="py-5 text-left text-[15px] font-medium text-foreground hover:no-underline">
+                <AccordionTrigger className="py-4 text-left text-[15px] font-medium text-foreground hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">
+                <AccordionContent className="pb-4 text-[15px] leading-relaxed text-muted-foreground">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

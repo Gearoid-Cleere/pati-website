@@ -5,27 +5,18 @@ import { MidYearSchoolAction } from "@/components/schools/mid-year-action"
 export function SchoolsFinalCta({ midYearCheckoutReady }: { midYearCheckoutReady: boolean }) {
   return (
     <section aria-labelledby="school-close" className="bg-primary text-primary-foreground">
-      <div className="mx-auto flex max-w-7xl min-w-0 flex-col items-start gap-8 px-6 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-12">
-        <div className="min-w-0 max-w-3xl">
-          <p className="text-sm font-medium tracking-[0.16em] text-primary-foreground/80 sm:tracking-[0.22em]">
-            FOR SCHOOLS · ACADEMIC YEAR 2026/27
-          </p>
-          <h2
-            id="school-close"
-            className="mt-3 font-serif text-[2rem] font-normal tracking-tight sm:text-4xl"
-          >
-            Bring the partnership to your school
+      <div className="mx-auto flex max-w-7xl min-w-0 flex-col items-start gap-6 px-6 py-12 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-12 lg:py-14">
+        <div className="min-w-0 max-w-xl">
+          <h2 id="school-close" className="font-serif text-[2rem] font-normal tracking-tight sm:text-4xl">
+            Ready to bring PATI to your school?
           </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-primary-foreground/90">
-            PATI creates and delivers the education, resources and parent communications. Your
-            school provides the trusted connection to its community.
-          </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-primary-foreground/80">
-            Already a Full Academic Year Partner school? Your Spring series access is included—do
-            not register or pay again.
+          <p className="mt-3 text-base leading-relaxed text-primary-foreground/90 sm:text-lg">
+            Choose the partnership that applies to your school and PATI will guide you through the
+            next steps.
           </p>
         </div>
         <div className="flex w-full min-w-0 shrink-0 flex-col gap-3 sm:max-w-sm lg:w-96">
+          <MidYearSchoolAction ready={midYearCheckoutReady} tone="band" />
           <Button
             asChild
             variant="secondary"
@@ -36,7 +27,6 @@ export function SchoolsFinalCta({ midYearCheckoutReady }: { midYearCheckoutReady
               <span className="whitespace-nowrap">· €499.95</span>
             </Link>
           </Button>
-          <MidYearSchoolAction ready={midYearCheckoutReady} tone="band" />
         </div>
       </div>
     </section>

@@ -1,11 +1,8 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { SchoolsHero } from "@/components/schools/hero"
-import { SchoolsAdministration } from "@/components/schools/administration"
-import { SchoolsIncluded } from "@/components/schools/included"
-import { SchoolsTimeline } from "@/components/schools/timeline"
-import { SchoolsStakeholders } from "@/components/schools/stakeholders"
 import { SchoolsOptions } from "@/components/schools/options"
+import { SchoolsIncluded } from "@/components/schools/included"
 import { SchoolsParticipation } from "@/components/schools/participation"
 import { SchoolsTestimonials } from "@/components/schools/testimonials"
 import { SchoolsFaq } from "@/components/schools/faq"
@@ -21,11 +18,8 @@ export default async function SchoolsPage() {
       <Header />
       <main className="flex-1">
         <SchoolsHero />
-        <SchoolsAdministration />
-        <SchoolsIncluded />
-        <SchoolsTimeline />
-        <SchoolsStakeholders />
         <SchoolsOptions midYearCheckoutReady={midYearCheckoutReady} />
+        <SchoolsIncluded />
         <SchoolsParticipation />
         <SchoolsTestimonials />
         <SchoolsFaq />

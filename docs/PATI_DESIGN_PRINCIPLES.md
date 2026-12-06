@@ -376,7 +376,9 @@ School offers on this Preview are organised within Academic Year 2026/27. The Au
 
 - Full Academic Year Partnership, €499.95, at `/register/school`. The checkout is unchanged. Parents register once at €14.95 for both series. Eligible staff receive both series. A Full Academic Year Partner school already has Spring series access and must not be sent to purchase the Mid-Year School Partnership.
 
-The Spring card is the current offer: Mid-Year School Partnership, €199.95, at `/register/ai/school`. The Full Academic Year card remains visible at €499.95. The cards summarise the choice. The fuller inventory remains in “Everything your school receives”.
+The Spring card is the current offer: Mid-Year School Partnership, €199.95, at `/register/ai/school`. The Full Academic Year card remains visible at €499.95. The cards summarise the choice.
+
+The public Schools page is a decision and registration journey, not a complete prospectus. The offer cards appear immediately after the compact hero. Detailed operational information belongs in concise FAQs. The internal resource matrix preserves the fuller intended partnership architecture. A principal should be able to understand the offer, the price and the required action quickly. The public partnership pack is the intended pack, not confirmation that every matrix item is ready for Production.
 - Mid-Year School Partnership, €199.95, at `/register/ai/school`, for the live Spring series in Academic Year 2026/27. Parents register for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. Eligible staff receive the Spring series. Access ends on 30 June 2027. Checkout uses `STRIPE_PRICE_AI_SCHOOL` only when that Price is active EUR €199.95. The Schools-page action stays disabled until the environment serving the page passes that check. A Full Academic Year Partner school must not register or pay again.
 
 The low-administration promise is part of the proposition: the school nominates a contact and shares supplied communications. PATI manages education, registration, payment, access, recordings, resources, and participant communications.

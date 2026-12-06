@@ -34,25 +34,12 @@ function InclusionList({ items }: { items: string[] }) {
 
 export function SchoolsOptions({ midYearCheckoutReady }: { midYearCheckoutReady: boolean }) {
   return (
-    <section id="school-options" aria-labelledby="school-options-heading" className="bg-secondary/20 py-16 lg:py-24">
+    <section id="school-options" aria-labelledby="school-options-heading" className="scroll-mt-24 bg-secondary/20 py-8 lg:py-12">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <div className="max-w-3xl">
-          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
-            SCHOOL PARTNERSHIP OPTIONS
-          </p>
-          <h2
-            id="school-options-heading"
-            className="mt-4 text-balance font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
-          >
-            A simple way to support parents this Spring
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Schools can join PATI for the Spring Parenting in the Age of AI series. Existing Full
-            Academic Year Partner schools already have Spring access included.
-          </p>
-        </div>
-
-        <p className="mt-8 max-w-3xl rounded-xl border border-primary/25 bg-card px-5 py-4 text-[15px] font-medium leading-relaxed text-foreground sm:px-6">
+        <h2 id="school-options-heading" className="sr-only">
+          School partnership options
+        </h2>
+        <p className="max-w-3xl rounded-xl border border-primary/25 bg-card px-5 py-4 text-[15px] font-medium leading-relaxed text-foreground sm:px-6">
           Already a Full Academic Year Partner school? Your Spring series access is included—do not
           register or pay again.
         </p>
