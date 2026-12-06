@@ -14,7 +14,7 @@ export function OrganisationsFinalCta() {
           navigating technology, teenagers and family life.
         </p>
         <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          Register your organisation today and PATI will provide the link your people need to join.
+          Once your organisation's registration is confirmed, PATI will provide the one link your people need to join.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4">

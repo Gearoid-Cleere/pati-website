@@ -18,7 +18,7 @@ const faqs = [
   {
     question: "How do our employees register?",
     answer:
-      "After your organisation registers, PATI sends you a unique registration link. You can distribute that link to employees or parents you wish to invite.",
+      "Once your organisation's registration is confirmed, PATI sends you one private registration link. You share that link with the employees or parents you wish to invite.",
   },
   {
     question: "Do we have to manage participant payments?",

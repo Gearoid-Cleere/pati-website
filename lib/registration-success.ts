@@ -1,10 +1,12 @@
 import type Stripe from "stripe"
 import { januarySchoolSuccessBody } from "./emails.ts"
+import { validateZoomRegistrationUrl } from "./organisation-user-link.ts"
 import {
   OFFERING_AGE_OF_AI,
   OFFERING_ANNUAL_ACCESS,
   readRegistrationOffering,
 } from "./programme-id.ts"
+import { ORGANISATION_PARTICIPANT_PRICE_LABEL } from "./registration.ts"
 
 export const stripePaymentReceiptNote =
   "Stripe will also send a payment receipt to the email used at checkout."
@@ -26,9 +28,7 @@ export function confirmationCopy(session: Stripe.Checkout.Session) {
 
   if (
     offering === OFFERING_AGE_OF_AI &&
-    (journey === "parent" ||
-      journey === "schoolParent" ||
-      journey === "organisationUser")
+    (journey === "parent" || journey === "schoolParent")
   ) {
     return {
       title: "Registration received",
@@ -52,7 +52,7 @@ export function confirmationCopy(session: Stripe.Checkout.Session) {
       title: "Annual organisation registration received",
       body: [
         "Thank you. Your €999.95 annual organisation registration with PATI has been received. It includes Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
-        "PATI will send the relevant participant registration link separately. Participants register individually for €24.95.",
+        `PATI will provide your organisation-specific participant link separately. Participants register individually for ${ORGANISATION_PARTICIPANT_PRICE_LABEL}.`,
         `We will email confirmation to ${email}.`,
       ].join("\n\n"),
     }
@@ -67,6 +67,22 @@ export function confirmationCopy(session: Stripe.Checkout.Session) {
     return {
       title: "Registration received",
       body: `Thank you. Your payment has been received.${schoolLine} We will email programme details to ${email}.`,
+    }
+  }
+
+  if (journey === "organisationUser" && offering === OFFERING_AGE_OF_AI) {
+    const organisationName = session.metadata?.organisationName || "your organisation"
+    const zoomRegistrationUrl = validateZoomRegistrationUrl(
+      session.metadata?.zoomRegistrationUrl || ""
+    )
+    const entitlement = `Thank you. Your ${ORGANISATION_PARTICIPANT_PRICE_LABEL} registration through ${organisationName} includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, the Spring programme recordings, and relevant access until 30 June 2027.`
+    const zoom = zoomRegistrationUrl
+      ? `Register with Zoom using the link below. Zoom will then email your personal joining link for the live sessions.\n\n${zoomRegistrationUrl}`
+      : `We will email confirmation to ${email}.`
+
+    return {
+      title: "Registration received",
+      body: [entitlement, zoom].join("\n\n"),
     }
   }
 

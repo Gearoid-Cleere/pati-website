@@ -261,6 +261,8 @@ Any future visible route must say which school offer applies, state the eligibil
 
 **Confirmed entitlement.** A January organisation participant who registers at €24.95 receives the Autumn Parenting the Tech-Savvy Child recordings, the live January Parenting in the Age of AI programme, and its recordings.
 
+**Current participant route.** The observation above records the 4 December review, when `/register/ai/organisation-user` accepted a typed organisation name at €24.95. That open checkout has been replaced. The public page now explains that the employer supplies one organisation-specific signed PATI invitation. The payable route is `/register/ai/organisation-user/[code]`. The €999.95 institutional price and the €24.95 participant price are unchanged. The proposed €499.95 organisation price remains unpublished and unimplemented. A Zoom source-tracking URL attributes webinar registration and is not proof of payment. Zoom sends each registrant a personal join link. The steps are in `docs/PATI_ORGANISATION_INVITATION_RUNBOOK.md`.
+
 **Management approval required.** This review does not rename the €999.95 organisation offer. A decision is still needed on whether employers should see a named annual organisation relationship, parallel to the Annual School Partnership, or a separately worded offer. Prices were not proposed for change.
 
 ## 15. Funder and strategic-partner journey assessment
@@ -588,7 +590,7 @@ The commercial architecture is a programme family:
 - January School Programme Access at €199.95 provides the school with participation in the live January Parenting in the Age of AI programme. Individually registered paying parents and organisation participants also receive the Autumn Parenting the Tech-Savvy Child recordings. The school does not receive retrospective live Autumn participation. Eligible staff at a January-only school receive the January programme and its recordings only, not the Autumn recording library.
 - Independent January parents at €79.95, and January organisation participants at €24.95, receive the Autumn recordings, the live January programme, and its recordings.
 
-Parents do not pay €14.95 separately for each programme. Annual Partner parents pay €14.95 once for access across both programme series during the relevant school year. A January joiner receives the Autumn recordings plus the live January programme and its recordings. The detailed structure of the €999.95 annual organisation offer remains open and does not block these rules.
+Parents do not pay €14.95 separately for each programme. Annual Partner parents pay €14.95 once for access across both programme series during the relevant school year. A January joiner receives the Autumn recordings plus the live January programme and its recordings. The €999.95 organisation registration remains the annual relationship for both series. Its participants pay €24.95 through one organisation-specific signed PATI invitation. Any wider workplace resource pack remains unpublished. The proposed €499.95 organisation price remains unpublished and unimplemented.
 
 Parent-centred access: parents are PATI’s primary participation engine. Homepage access choices should be organised around how a parent participates, while institutional information and purchase decisions remain on the separate Schools and Organisations pages available through the main navigation.
 

@@ -8,9 +8,11 @@ import {
   readRegistrationOffering,
 } from "./programme-id.ts"
 import { aiProgramme } from "./programmes.ts"
+import { validateZoomRegistrationUrl } from "./organisation-user-link.ts"
 import {
   JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT,
   MID_YEAR_SCHOOL_PRICE_LABEL,
+  ORGANISATION_PARTICIPANT_PRICE_LABEL,
 } from "./registration.ts"
 import { getSiteUrl } from "./stripe.ts"
 
@@ -48,20 +50,12 @@ function schoolParentRegistrationUrl() {
   return `${getSiteUrl().replace(/\/$/, "")}/register/school-parent`
 }
 
-function organisationUserRegistrationUrl() {
-  return `${getSiteUrl().replace(/\/$/, "")}/register/organisation-user`
-}
-
 function aiSchoolParentRegistrationUrl() {
   return `${getSiteUrl().replace(/\/$/, "")}/register/ai/school-parent`
 }
 
 function aiTeacherRegistrationUrl() {
   return `${getSiteUrl().replace(/\/$/, "")}/register/ai/teacher`
-}
-
-function aiOrganisationUserRegistrationUrl() {
-  return `${getSiteUrl().replace(/\/$/, "")}/register/ai/organisation-user`
 }
 
 function aiProgrammePageUrl() {
@@ -378,7 +372,7 @@ export function formatOrganisationInvoiceRequestEmail(data: {
         "",
         "Your invoice request has been received. No payment is required at this stage.",
         "",
-        `PATI will send the invoice to ${data.invoiceEmail}. Annual organisation registration is €999.95 and includes both Parenting the Tech-Savvy Child and Parenting in the Age of AI. Once the invoice process is complete, PATI will send your January participant link. Participating employees register individually.`,
+        `PATI will send the invoice to ${data.invoiceEmail}. Annual organisation registration is €999.95 and includes both Parenting the Tech-Savvy Child and Parenting in the Age of AI. The organisation-specific participant link will be issued after payment or approval is confirmed. Participating employees then register individually for ${ORGANISATION_PARTICIPANT_PRICE_LABEL}.`,
         "",
         "PATI will be in touch shortly if any further information is needed.",
         "",
@@ -404,7 +398,7 @@ export function formatOrganisationInvoiceRequestEmail(data: {
         `Estimated participating employees / parents: ${data.estimatedParticipants}`,
         `Offering: ${OFFERING_ANNUAL_ACCESS}`,
         "",
-        "No payment has been taken. PATI should send the invoice and then provide the January participant link. Annual registration includes both programmes.",
+        "No payment has been taken. PATI should send the invoice. The organisation-specific participant link will be issued after payment or approval is confirmed. Annual registration includes both programmes.",
       ].join("\n"),
     },
   }
@@ -490,6 +484,13 @@ export function formatOpsEmail(session: Stripe.Checkout.Session) {
 
   if (decision.action === "withhold") {
     lines.push(`Programme-access email: not sent. ${decision.reason}`)
+  } else if (decision.action === "ageOfAiParticipant" && decision.journey === "organisationUser") {
+    const zoomRegistrationUrl = validateZoomRegistrationUrl(details.zoomRegistrationUrl || "")
+    lines.push(
+      "Programme-access email: organisation participant confirmation. It includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, the Spring programme recordings, and access until 30 June 2027.",
+      `Verified organisation: ${details.organisationName || "not provided"}`,
+      `Zoom source-tracking registration link supplied: ${zoomRegistrationUrl || "not available"}`
+    )
   } else if (decision.action === "ageOfAiParticipant") {
     lines.push(
       "Programme-access email: Parenting in the Age of AI confirmation. Autumn recordings were not included."
@@ -516,7 +517,7 @@ export function formatOpsEmail(session: Stripe.Checkout.Session) {
     }
     if (decision.journey === "organisation") {
       lines.push(
-        `January participant link: ${aiOrganisationUserRegistrationUrl()}`
+        "Organisation-specific participant link: create it only after this payment is confirmed and a Zoom source-tracking registration URL exists. Do not issue a link from an invoice request."
       )
     }
   }
@@ -537,14 +538,6 @@ export function formatOpsEmail(session: Stripe.Checkout.Session) {
     )
   }
 
-  if (journey === "organisation") {
-    lines.push(
-      "",
-      "Parenting the Tech-Savvy Child organisation participant link:",
-      organisationUserRegistrationUrl()
-    )
-  }
-
   lines.push(
     "",
     "This email is operational only. Stripe remains the system of record."
@@ -552,6 +545,43 @@ export function formatOpsEmail(session: Stripe.Checkout.Session) {
 
   return {
     subject,
+    text: lines.join("\n"),
+  }
+}
+
+function organisationParticipantEmail(session: Stripe.Checkout.Session) {
+  const details = metadata(session)
+  const organisationName = details.organisationName || "your organisation"
+  const zoomRegistrationUrl = validateZoomRegistrationUrl(details.zoomRegistrationUrl || "")
+  const lines = [
+    `Thank you for registering through ${organisationName}.`,
+    "",
+    `Your ${ORGANISATION_PARTICIPANT_PRICE_LABEL} registration includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, the Spring programme recordings, and relevant access until 30 June 2027.`,
+    "",
+    `Your payment of ${formatAmount(session)} has been received. Stripe will also send a separate payment receipt to this email address.`,
+  ]
+
+  if (zoomRegistrationUrl) {
+    lines.push(
+      "",
+      "Register with Zoom using the link below. Zoom will then email your personal joining link for the live sessions.",
+      "",
+      zoomRegistrationUrl
+    )
+  }
+
+  lines.push(
+    "",
+    "Please keep this email for your records.",
+    "",
+    "Kind regards,",
+    "The PATI Team",
+    "Parenting and Technology Institute (PATI)"
+  )
+
+  return {
+    to: customerEmail(session),
+    subject: "Your PATI organisation participant registration",
     text: lines.join("\n"),
   }
 }
@@ -685,9 +715,7 @@ function annualOrganisationEmail(session: Stripe.Checkout.Session) {
       "",
       "This €999.95 registration is your organisation's annual registration with PATI. It includes both Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
       "",
-      "PATI will send your January participant link separately.",
-      "",
-      "Participating employees register individually.",
+      `PATI will provide your organisation-specific participant link separately. Share that one link internally. Participating employees register individually for ${ORGANISATION_PARTICIPANT_PRICE_LABEL}.`,
       "",
       "Kind regards,",
       "The PATI Team",
@@ -753,6 +781,10 @@ export function formatPurchaserEmail(session: Stripe.Checkout.Session) {
 
   if (!to || decision.action === "withhold") {
     return null
+  }
+
+  if (decision.action === "ageOfAiParticipant" && decision.journey === "organisationUser") {
+    return organisationParticipantEmail(session)
   }
 
   if (decision.action === "ageOfAiParticipant") {

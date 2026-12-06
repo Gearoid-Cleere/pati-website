@@ -16,7 +16,8 @@ const steps = [
     number: "02",
     stage: "Share",
     title: "Receive your unique link",
-    description: "We'll send you a private organisation link to share.",
+    description:
+      "Once registration is confirmed, PATI sends you one private link to share internally.",
   },
   {
     number: "03",

@@ -2,16 +2,7 @@ import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { OFFERING_AGE_OF_AI, januaryRegistrationPaths } from "@/lib/programme-id"
-import { journeys, type Journey } from "@/lib/registration"
-import { getOrganisationUserRegistrationPath } from "@/lib/organisation-user-link"
-
-const retryHrefs: Record<Exclude<Journey, "organisationUser">, string> = {
-  parent: "/register/parent",
-  school: "/register/school",
-  organisation: "/register/organisation",
-  schoolParent: "/register/school-parent",
-}
+import { registrationCancelPath } from "@/lib/organisation-user-link"
 
 export default async function RegisterCancelledPage({
   searchParams,
@@ -19,23 +10,11 @@ export default async function RegisterCancelledPage({
   searchParams: Promise<{ journey?: string; code?: string; offering?: string; programme?: string }>
 }) {
   const { journey, code, offering, programme } = await searchParams
-  const registrationOffering = offering || programme
-  const validJourney = journeys.includes(journey as Journey)
-    ? (journey as Journey)
-    : null
-
-  const retryHref =
-    registrationOffering === OFFERING_AGE_OF_AI &&
-    validJourney &&
-    validJourney in januaryRegistrationPaths
-      ? januaryRegistrationPaths[validJourney as keyof typeof januaryRegistrationPaths]
-      : validJourney === "organisationUser"
-        ? code
-          ? getOrganisationUserRegistrationPath(code)
-          : "/register/organisation-user"
-        : validJourney
-          ? retryHrefs[validJourney]
-          : "/#access"
+  const retryHref = registrationCancelPath({
+    journey,
+    offering: offering || programme,
+    code,
+  })
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -53,7 +32,7 @@ export default async function RegisterCancelledPage({
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild>
                 <Link href={retryHref}>
-                  {validJourney ? "Return to registration" : "Choose how to join"}
+                  {journey ? "Return to registration" : "Choose how to join"}
                 </Link>
               </Button>
               <Button asChild variant="outline">

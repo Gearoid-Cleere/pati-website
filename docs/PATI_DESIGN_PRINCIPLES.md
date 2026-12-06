@@ -328,10 +328,10 @@ Clarify these during development. Do not treat them as a reason to delay use of 
 - The exact contents of the communications plan and supporting resources
 - How an Autumn parent is carried into the January programme operationally
 - Whether the organisations audience covers employers, community organisations or both
-- The detailed structure of the annual organisation offer
+- Whether any workplace resource pack beyond the confirmed annual organisation registration should be published
 - The future public status and dates of the Autumn programme
 
-These are confirmed and are not open: recordings remain available until 30 June of the relevant academic year, and for the 2026/27 programme year the expiry date is 30 June 2027. A school holding the €499.95 Annual School Partnership must not be directed or invited to purchase the €199.95 January School Programme Access separately. Annual Partner parents pay €14.95 once for both series. Annual Partner staff receive both programmes and the relevant recordings. January-only staff receive the January programme and its recordings only.
+These are confirmed and are not open: recordings remain available until 30 June of the relevant academic year, and for the 2026/27 programme year the expiry date is 30 June 2027. A school holding the €499.95 Annual School Partnership must not be directed or invited to purchase the €199.95 January School Programme Access separately. Annual Partner parents pay €14.95 once for both series. Annual Partner staff receive both programmes and the relevant recordings. January-only staff receive the January programme and its recordings only. An organisation pays €999.95 for the annual relationship and both programme series. Its employees use one organisation-specific signed PATI invitation and pay €24.95. That participant registration includes the Autumn recordings, the live Spring Parenting in the Age of AI programme, its recordings, and access until 30 June 2027. The proposed €499.95 organisation institutional price remains unpublished and unimplemented.
 
 ## 22. Checklist for future material website changes
 
@@ -356,6 +356,7 @@ Before implementation, and again before deployment, confirm:
 - [ ] Homepage access is organised around how a parent participates. Institutional information and purchase decisions remain on the Schools and Organisations pages. The homepage does not repeat institutional purchase options beneath the parent-access cards.
 - [ ] Historical school-count comparisons stay in internal planning. They are not published. The Mid-Year School Partnership is €199.95. The Full Academic Year Partnership remains €499.95 and parent registration remains €14.95.
 - [ ] The proposed €499.95 organisation institutional price and its Stripe journey stay unpublished until separately approved.
+- [ ] Organisation participants reach the €24.95 checkout only through an organisation-specific signed PATI invitation. The public workplace page explains that the employer supplies the link. A Zoom source-tracking URL is not proof that the organisation has paid.
 - [ ] The change was separately approved. This principles document is not that approval.
 - [ ] The Schools-page Preview prototype is not deployed to Production until `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md` is approved. Intended resources are not described as operationally confirmed.
 - [ ] Mid-Year School Partnership sales are €199.95 at `/register/ai/school`. The server must reject a checkout unless `STRIPE_PRICE_AI_SCHOOL` is an active EUR Price of exactly €199.95. €249.95 is not the current offer.
@@ -386,3 +387,15 @@ The low-administration promise is part of the proposition: the school nominates 
 The Preview may show the comprehensive resource architecture: parent programme access, ready-to-share communications, a practical family resource library, teacher and staff access, a Parents’ Association toolkit, a Board of Management briefing, and an invitation to contribute to future programme development. Family resources are educational templates and guidance, not legal advice, formal school policy, or individually tailored clinical advice. Board material supports discussion and is not legal, regulatory, or formal policy advice. Feedback does not mean every suggestion will be adopted.
 
 That architecture is intended value. It is not confirmation that every listed resource exists. Status, owner, review, and delivery point are kept in `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md`. No new resource should be promised on Production until that matrix is approved. Do not deploy this Schools-page prototype to Production before then. Do not change a price, or mark an uncreated resource as operationally confirmed, in order to make the prototype match Production.
+
+## 24. Organisation participant invitations
+
+The €999.95 annual organisation registration and the €24.95 participant registration are unchanged. The proposed €499.95 organisation institutional price and its Stripe journey remain unpublished and unimplemented.
+
+An organisation that has paid, or whose access has been approved, receives one organisation-specific signed PATI invitation. The employer shares that one link internally. The link controls eligibility and attributes the participant to the verified organisation. Typing an organisation name on a public page does not qualify for the €24.95 price.
+
+The public page at `/register/ai/organisation-user` explains how to use the workplace link. It does not open the discounted checkout. The payable route is `/register/ai/organisation-user/[code]`.
+
+PATI creates a Zoom source-tracking registration link for the organisation and supplies that registration URL to the participant after successful PATI payment. The participant registers with Zoom, and Zoom emails the participant their personal join link. The Zoom source-tracking URL attributes webinar registration. It is not itself proof that the organisation has paid, and it is not the participant’s personal join link.
+
+The operating steps are in `docs/PATI_ORGANISATION_INVITATION_RUNBOOK.md`.

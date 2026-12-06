@@ -98,9 +98,9 @@ export function ProgrammeAccess() {
             </p>
             <p className="mt-2 text-sm text-muted-foreground">Organisation Registration</p>
             <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-              This organisation registration is unchanged. A January organisation participant
-              registers for €24.95 and receives the Autumn recordings, the live January programme,
-              and its recordings until 30 June 2027.
+              This organisation registration is unchanged. A participating employee uses the
+              organisation&apos;s private PATI link, registers for €24.95, and receives the Autumn
+              recordings, the live January programme, and its recordings until 30 June 2027.
             </p>
             <Button
               size="lg"
@@ -121,8 +121,8 @@ export function ProgrammeAccess() {
               >
                 View January access options
               </Link>
-              , including January organisation participant registration. The detailed structure of
-              the annual organisation offer is unchanged.
+              . Workplace participants join through the organisation&apos;s private PATI link. The
+              €999.95 annual organisation registration is unchanged.
             </p>
           </div>
         </div>

@@ -8,6 +8,11 @@ import {
 export const MID_YEAR_SCHOOL_PRICE_LABEL = "€199.95"
 export const MID_YEAR_SCHOOL_UNIT_AMOUNT = 19995
 export const MID_YEAR_SCHOOL_CURRENCY = "eur"
+export const ORGANISATION_PARTICIPANT_PRICE_LABEL = "€24.95"
+export const ORGANISATION_PARTICIPANT_UNIT_AMOUNT = 2495
+export const ORGANISATION_PARTICIPANT_CURRENCY = "eur"
+/** 23:59:59 on 30 June 2027 in Europe/Dublin. */
+export const SPRING_ACCESS_EXPIRES_AT_MS = Date.parse("2027-06-30T22:59:59.000Z")
 export const JANUARY_SCHOOL_INVOICE_AMOUNT = MID_YEAR_SCHOOL_PRICE_LABEL
 export const JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT =
   `Thank you for requesting an invoice for your school’s ${MID_YEAR_SCHOOL_PRICE_LABEL} Mid-Year School Partnership for Academic Year 2026/27. This covers the live Spring series, Parenting in the Age of AI. Access and relevant recordings continue until 30 June 2027. It does not create an entitlement or obligation for Academic Year 2027/28. PATI will issue the invoice separately. Your school’s registration will be confirmed once the payment process has been completed.`
@@ -115,6 +120,7 @@ export const organisationUserCheckoutSchema = z.object({
   lastName: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(200),
   organisationName: z.string().trim().min(1).max(200),
+  invitation: z.string().trim().min(1).max(4000),
   termsAccepted: z.literal(true),
 })
 
@@ -155,6 +161,14 @@ export const checkoutRequestSchema = z
       })
     }
 
+    if (data.journey === "organisationUser" && data.offering !== OFFERING_AGE_OF_AI) {
+      context.addIssue({
+        code: "custom",
+        path: ["offering"],
+        message: "This registration cannot be completed online.",
+      })
+    }
+
     if (
       data.journey === "school" &&
       data.offering === OFFERING_AGE_OF_AI &&
@@ -186,6 +200,10 @@ export function toStripeMetadata(data: CheckoutRequest) {
   for (const [key, value] of Object.entries(data)) {
     if (key === "termsAccepted") {
       metadata.termsAccepted = "true"
+      continue
+    }
+
+    if (key === "invitation") {
       continue
     }
 

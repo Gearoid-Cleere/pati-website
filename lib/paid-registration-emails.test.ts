@@ -374,7 +374,7 @@ describe("programme access emails", () => {
   })
 
   it("sends January participant confirmation without Autumn recordings", () => {
-    for (const journey of ["parent", "schoolParent", "organisationUser"] as const) {
+    for (const journey of ["parent", "schoolParent"] as const) {
       const first = formatPurchaserEmail(
         paidSession({
           journey,
@@ -1077,7 +1077,7 @@ describe("programme access emails", () => {
       annualOrganisation.body,
       [
         "Thank you. Your €999.95 annual organisation registration with PATI has been received. It includes Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
-        "PATI will send the relevant participant registration link separately. Participants register individually for €24.95.",
+        "PATI will provide your organisation-specific participant link separately. Participants register individually for €24.95.",
         "We will email confirmation to org@example.com.",
       ].join("\n\n")
     )

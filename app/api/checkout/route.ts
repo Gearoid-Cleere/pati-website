@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { OrganisationParticipantCheckoutError, prepareOrganisationParticipantCheckout } from "@/lib/organisation-participant-checkout"
 import { checkoutRequestSchema, toStripeMetadata } from "@/lib/registration"
 import { OFFERING_AGE_OF_AI } from "@/lib/programme-id"
 import {
@@ -28,17 +29,28 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data
-    const metadata = toStripeMetadata(data)
     const siteUrl = getSiteUrl()
-    const cancelUrl = `${siteUrl}/register/cancelled?journey=${data.journey}&offering=${data.offering}`
-    const priceId = getPriceIdForJourney(data.journey, data.offering)
     const stripe = getStripe()
+    let metadata = toStripeMetadata(data)
+    let cancelUrl = `${siteUrl}/register/cancelled?journey=${data.journey}&offering=${data.offering}`
+    let priceId = ""
 
-    if (data.offering === OFFERING_AGE_OF_AI && data.journey === "school") {
-      await assertConfiguredMidYearSchoolPrice(
-        (id) => stripe.prices.retrieve(id),
-        priceId
+    if (data.journey === "organisationUser") {
+      const prepared = await prepareOrganisationParticipantCheckout(
+        data,
+        (id) => stripe.prices.retrieve(id)
       )
+      metadata = prepared.metadata
+      priceId = prepared.priceId
+      cancelUrl = `${siteUrl}${prepared.cancelPath}`
+    } else {
+      priceId = getPriceIdForJourney(data.journey, data.offering)
+      if (data.offering === OFFERING_AGE_OF_AI && data.journey === "school") {
+        await assertConfiguredMidYearSchoolPrice(
+          (id) => stripe.prices.retrieve(id),
+          priceId
+        )
+      }
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -78,6 +90,11 @@ export async function POST(request: Request) {
         { error: "Mid-year school registration is not available yet." },
         { status: 503 }
       )
+    }
+
+    if (error instanceof OrganisationParticipantCheckoutError) {
+      console.error("Organisation participant checkout was rejected.")
+      return NextResponse.json({ error: error.message }, { status: error.status })
     }
 
     if (error instanceof UnsupportedOfferingJourneyError) {

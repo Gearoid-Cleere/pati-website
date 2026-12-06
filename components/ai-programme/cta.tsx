@@ -77,12 +77,12 @@ export function AiProgrammeCta() {
             Already participating through a school or organisation?
           </h3>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Parents at a participating school register once for €14.95.{" "}
+            Parents at a participating school register once for €14.95. Parents and employees at a participating organisation use the private registration link supplied by their workplace. That{" "}
             <Link
               href="/register/ai/organisation-user"
               className="font-medium text-foreground underline-offset-4 hover:underline"
             >
-              January organisation participant registration
+              workplace registration
             </Link>{" "}
             is €24.95 and includes the Autumn recordings, the live January programme, and its recordings until 30 June 2027. Eligible teachers and staff at a Full Academic Year Partner school receive both series. Eligible staff at a Mid-Year School Partnership receive the Spring series and its recordings only.
           </p>

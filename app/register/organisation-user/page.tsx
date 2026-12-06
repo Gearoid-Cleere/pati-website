@@ -1,14 +1,11 @@
-import { RegisterShell } from "@/components/register/register-shell"
-import { OrganisationUserForm } from "@/components/register/organisation-user-form"
+import type { Metadata } from "next"
+import { WorkplaceAccessNotice } from "@/components/register/workplace-access-notice"
+
+export const metadata: Metadata = {
+  title: "Register through your workplace | PATI",
+  robots: { index: false, follow: false },
+}
 
 export default function RegisterOrganisationUserPage() {
-  return (
-    <RegisterShell
-      eyebrow="Organisation User"
-      title="Register as an Organisation User"
-      description="This registration is for parents and employees associated with a PATI-registered organisation. Complete your details below, then pay €24.95 securely with Stripe."
-    >
-      <OrganisationUserForm />
-    </RegisterShell>
-  )
+  return <WorkplaceAccessNotice />
 }

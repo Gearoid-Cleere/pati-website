@@ -9,6 +9,8 @@ import {
 import {
   MID_YEAR_SCHOOL_CURRENCY,
   MID_YEAR_SCHOOL_UNIT_AMOUNT,
+  ORGANISATION_PARTICIPANT_CURRENCY,
+  ORGANISATION_PARTICIPANT_UNIT_AMOUNT,
   type Journey,
 } from "./registration.ts"
 
@@ -37,6 +39,13 @@ export class MidYearSchoolPriceError extends Error {
   }
 }
 
+export class OrganisationParticipantPriceError extends Error {
+  constructor() {
+    super("Organisation participant registration is not configured for €24.95")
+    this.name = "OrganisationParticipantPriceError"
+  }
+}
+
 type MidYearPriceRecord = {
   active?: boolean
   currency?: string | null
@@ -55,6 +64,21 @@ export async function assertConfiguredMidYearSchoolPrice(
     price.unit_amount !== MID_YEAR_SCHOOL_UNIT_AMOUNT
   ) {
     throw new MidYearSchoolPriceError()
+  }
+}
+
+export async function assertConfiguredOrganisationParticipantPrice(
+  retrievePrice: (priceId: string) => Promise<MidYearPriceRecord>,
+  priceId: string
+) {
+  const price = await retrievePrice(priceId)
+
+  if (
+    price.active === false ||
+    price.currency?.toLowerCase() !== ORGANISATION_PARTICIPANT_CURRENCY ||
+    price.unit_amount !== ORGANISATION_PARTICIPANT_UNIT_AMOUNT
+  ) {
+    throw new OrganisationParticipantPriceError()
   }
 }
 
