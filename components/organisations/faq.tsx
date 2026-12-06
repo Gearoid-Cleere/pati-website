@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import {
   Accordion,
   AccordionContent,
@@ -11,65 +10,103 @@ import {
 
 const faqs = [
   {
-    question: "Does our organisation have to pay for each participant?",
+    question: "What does the €999.95 organisation payment provide?",
     answer:
-      "No. Your organisation pays the €999.95 organisation registration fee. Individual participants then register and pay €24.95 directly to PATI.",
+      "It is the Annual Organisation Partnership for the 2026/27 programme year. It covers both parent-education series, the organisation-specific employee invitation, and PATI-managed registration and delivery. Participating employees or parents still register individually for €24.95.",
   },
   {
-    question: "How do our employees register?",
+    question: "Why does each participant also pay €24.95?",
     answer:
-      "Once your organisation's registration is confirmed, PATI sends you one private registration link. You share that link with the employees or parents you wish to invite.",
+      "The organisation payment establishes the partnership. The €24.95 registration is that parent’s own programme access. They pay PATI directly through the private invitation. The organisation does not collect it.",
   },
   {
-    question: "Do we have to manage participant payments?",
-    answer: "No. Participants register and pay PATI directly through Stripe.",
+    question: "What does the participant receive?",
+    answer:
+      "The Autumn Parenting the Tech-Savvy Child recordings, four live Parenting in the Age of AI evenings, the Spring programme recordings, and relevant access until 30 June 2027.",
   },
   {
-    question: "Does PATI communicate directly with participants?",
+    question: "What does the organisation need to do?",
     answer:
-      "Yes. Once registered, participants receive relevant programme and joining communications from PATI.",
+      "Register, pay by card or request an invoice, and share the invitation and materials PATI supplies. No programme design, speaker sourcing or participant-payment collection is required.",
   },
   {
-    question: "What if we'd like to speak to PATI before registering?",
+    question: "What does PATI manage?",
     answer:
-      "We'd be delighted to discuss the programme and how it could work for your organisation.",
+      "PATI manages registration, participant payment, programme access, live delivery, recordings and participant communications.",
+  },
+  {
+    question: "How does the private employee invitation work?",
+    answer:
+      "PATI issues one signed link for your organisation. You share that link internally. It opens the €24.95 registration for your organisation only. The public workplace page does not offer that checkout.",
+  },
+  {
+    question: "Can the private link be forwarded?",
+    answer:
+      "The signature prevents changes to the organisation, programme, expiry and Zoom registration URL. Anyone who has the complete link can forward it. Share it through your organisation’s internal channels. It is not an individual employee login.",
+  },
+  {
+    question: "When is the employee link issued?",
+    answer:
+      "PATI prepares it after the €999.95 registration is paid, or after an invoice request is paid or approved. Requesting an invoice does not itself issue the employee link.",
+  },
+  {
+    question: "Can the organisation request an invoice?",
+    answer:
+      "Yes. The organisation registration form accepts card payment and an invoice request. PATI issues the invoice separately. The employee invitation follows once payment or approval is confirmed.",
+  },
+  {
+    question: "How long are recordings available?",
+    answer:
+      "Relevant recordings included with a participant registration remain available until 30 June 2027.",
+  },
+  {
+    question: "Does the organisation receive employee payment or registration data?",
+    answer:
+      "PATI collects each participant’s name and email so it can provide access and programme communications. The organisation registration does not send the employer a list of who registered or what they paid.",
+  },
+  {
+    question: "Is this programme delivered directly to children?",
+    answer:
+      "No. PATI educates parents and adult participants. It does not deliver this programme directly to children.",
+  },
+  {
+    question: "What if our organisation is a community group rather than an employer?",
+    answer:
+      "Contact PATI before registering if you are a community group, sports club or youth service, so the right arrangement can be confirmed.",
   },
 ]
 
 export function OrganisationsFaq() {
   return (
-    <section className="bg-secondary/20 py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-12 text-center">
-            <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <Accordion type="single" collapsible className="space-y-3">
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={faq.question}
-                value={`item-${index}`}
-                className="rounded-xl border border-border/60 bg-card px-6"
-              >
-                <AccordionTrigger className="py-5 text-left font-medium text-foreground hover:no-underline">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-
-          <div className="mt-10 text-center">
-            <Button size="lg" variant="outline" asChild className="h-12 px-8 text-[15px]">
-              <Link href="/contact">Contact PATI</Link>
-            </Button>
-          </div>
-        </div>
+    <section aria-labelledby="organisation-faq-heading" className="bg-secondary/20 py-12 lg:py-16">
+      <div className="mx-auto max-w-3xl px-6 sm:px-8 lg:px-12">
+        <h2
+          id="organisation-faq-heading"
+          className="text-center font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+        >
+          Questions organisations ask
+        </h2>
+        <Accordion type="single" collapsible className="mt-8 space-y-3">
+          {faqs.map((faq, index) => (
+            <AccordionItem
+              key={faq.question}
+              value={`item-${index}`}
+              className="rounded-xl border border-border/60 bg-card px-6"
+            >
+              <AccordionTrigger className="py-5 text-left font-medium text-foreground hover:no-underline">
+                {faq.question}
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+        <p className="mt-8 text-center text-[15px] text-muted-foreground">
+          <Link href="/contact" className="font-medium text-foreground underline-offset-4 hover:underline">
+            Contact PATI
+          </Link>
+        </p>
       </div>
     </section>
   )

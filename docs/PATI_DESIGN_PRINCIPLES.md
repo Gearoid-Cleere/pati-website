@@ -399,3 +399,13 @@ The public page at `/register/ai/organisation-user` explains how to use the work
 PATI creates a Zoom source-tracking registration link for the organisation and supplies that registration URL to the participant after successful PATI payment. The participant registers with Zoom, and Zoom emails the participant their personal join link. The Zoom source-tracking URL attributes webinar registration. It is not itself proof that the organisation has paid, and it is not the participant’s personal join link.
 
 The operating steps are in `docs/PATI_ORGANISATION_INVITATION_RUNBOOK.md`.
+
+## 25. Organisations-page decision journey
+
+The public Organisations page is a decision and registration journey, not a full prospectus. The €999.95 organisation payment and the €24.95 participant payment must be distinguished clearly. The organisation pays once for the annual relationship across both parent-education series. Each participating employee or parent pays €24.95 through a signed organisation invitation.
+
+The employer shares one invitation. PATI manages participant registration, payment, access, delivery and communications. The public participant page explains that private link. It does not offer an unrestricted discounted checkout.
+
+General parent feedback must not be presented as workplace-specific evidence or as proof of an employee or employer outcome. The proposed €499.95 organisation price remains unpublished and unimplemented.
+
+The public partnership items are the intended pack. They are not confirmation that every communications template is ready for Production. Status is kept in `docs/PATI_ORGANISATION_PARTNERSHIP_RESOURCE_MATRIX.md`. Do not promise an unprepared resource on Production.

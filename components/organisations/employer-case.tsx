@@ -1,51 +1,55 @@
-const cards = [
+const pack = [
   {
-    title: "Relevant",
-    description: "Focused on the issues parents are dealing with now.",
+    title: "Two parent-education series",
+    text: "Access across Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
   },
   {
-    title: "Expert-led",
-    description:
-      "Delivered by experienced professionals, including family psychotherapist Dr Richard Hogan.",
+    title: "Private employee invitation",
+    text: "A signed organisation-specific PATI link for internal distribution.",
   },
   {
-    title: "Easy to provide",
-    description:
-      "PATI manages the programme and delivery. Your organisation simply makes the opportunity available to its people.",
+    title: "Internal communications pack",
+    text: "Ready-to-use email, intranet, Teams or Slack wording and clear employee instructions.",
+  },
+  {
+    title: "Managed participant journey",
+    text: "PATI manages individual registration, participant payment, programme access and communications.",
+  },
+  {
+    title: "Live delivery and recordings",
+    text: "PATI delivers the live programme and provides the relevant recording access.",
+  },
+  {
+    title: "Implementation support",
+    text: "Clear instructions for the organisation contact, with card or invoice options and a PATI contact route.",
   },
 ]
 
-export function OrganisationsEmployerCase() {
+export function OrganisationsIncluded() {
   return (
-    <section className="bg-secondary/20 py-16 lg:py-24">
+    <section aria-labelledby="organisation-pack-heading" className="bg-secondary/20 py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-            Supporting Parents Means Supporting Employees
+        <div className="max-w-3xl">
+          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+            YOUR ORGANISATION PARTNERSHIP
+          </p>
+          <h2
+            id="organisation-pack-heading"
+            className="mt-3 text-balance font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+          >
+            Everything ready to share
           </h2>
-
-          <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>The challenges parents face at home don&apos;t stop when the working day begins.</p>
-            <p>
-              Questions around smartphones, social media, gaming, online content, boundaries and
-              children&apos;s wellbeing are increasingly part of family life.
-            </p>
-            <p>
-              PATI gives organisations a practical way to support the parents in their workforce —
-              without requiring the organisation to develop or deliver a parenting programme itself.
-            </p>
-          </div>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            PATI gives your organisation the programme access, communications and supported
+            registration journey needed to introduce the partnership internally.
+          </p>
         </div>
-
-        <div className="mt-16 grid gap-6 md:grid-cols-3 lg:mt-20 lg:gap-8">
-          {cards.map((card) => (
-            <div
-              key={card.title}
-              className="rounded-2xl border border-border/60 bg-card p-8"
-            >
-              <h3 className="mb-3 font-serif text-xl font-medium text-foreground">{card.title}</h3>
-              <p className="text-[15px] leading-relaxed text-muted-foreground">{card.description}</p>
-            </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {pack.map((item) => (
+            <article key={item.title} className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+              <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">{item.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{item.text}</p>
+            </article>
           ))}
         </div>
       </div>

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { useCheckoutSubmit } from "@/components/register/start-checkout"
 import { OFFERING_ANNUAL_ACCESS } from "@/lib/programme-id"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 export function OrganisationForm() {
   const { isSubmitting, error, submit } = useCheckoutSubmit()
@@ -15,6 +15,12 @@ export function OrganisationForm() {
   const [isInvoiceSubmitting, setIsInvoiceSubmitting] = useState(false)
   const [invoiceError, setInvoiceError] = useState("")
   const [submittedInvoiceEmail, setSubmittedInvoiceEmail] = useState("")
+
+  useEffect(() => {
+    if (window.location.hash === "#request-invoice") {
+      setShowInvoiceFields(true)
+    }
+  }, [])
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -167,7 +173,7 @@ export function OrganisationForm() {
         You will be redirected to Stripe to complete payment. Card details are not collected on this website.
       </p>
 
-      <div className="border-t border-border pt-5">
+      <div id="request-invoice" className="scroll-mt-24 border-t border-border pt-5">
         <p className="font-medium text-foreground">Need to pay by invoice?</p>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
           Organisations that require an invoice can submit their billing details here.

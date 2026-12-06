@@ -1,12 +1,11 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { OrganisationsHero } from "@/components/organisations/hero"
-import { OrganisationsEmployerCase } from "@/components/organisations/employer-case"
+import { OrganisationsPartnership } from "@/components/organisations/pricing"
+import { OrganisationsIncluded } from "@/components/organisations/employer-case"
 import { OrganisationsHowItWorks } from "@/components/organisations/how-it-works"
 import { OrganisationsProgramme } from "@/components/organisations/programme"
-import { OrganisationsExpertise } from "@/components/organisations/expertise"
-import { OrganisationsTestimonials } from "@/components/organisations/testimonials"
-import { OrganisationsPricing } from "@/components/organisations/pricing"
+import { OrganisationsCredibility } from "@/components/organisations/testimonials"
 import { OrganisationsFaq } from "@/components/organisations/faq"
 import { OrganisationsFinalCta } from "@/components/organisations/final-cta"
 
@@ -16,12 +15,11 @@ export default function OrganisationsPage() {
       <Header />
       <main className="flex-1">
         <OrganisationsHero />
-        <OrganisationsEmployerCase />
+        <OrganisationsPartnership />
+        <OrganisationsIncluded />
         <OrganisationsHowItWorks />
         <OrganisationsProgramme />
-        <OrganisationsExpertise />
-        <OrganisationsTestimonials />
-        <OrganisationsPricing />
+        <OrganisationsCredibility />
         <OrganisationsFaq />
         <OrganisationsFinalCta />
       </main>
