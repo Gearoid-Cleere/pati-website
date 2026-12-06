@@ -32,7 +32,7 @@ export function unavailableOfferingMessage(journey: Journey) {
 
 export class MidYearSchoolPriceError extends Error {
   constructor() {
-    super("Mid-year school registration is not configured for €249.95")
+    super("Mid-year school registration is not configured for €199.95")
     this.name = "MidYearSchoolPriceError"
   }
 }

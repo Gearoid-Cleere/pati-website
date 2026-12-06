@@ -618,16 +618,16 @@ On 5 December 2026 the Schools-page prototype was reframed inside Academic Year 
 
 - Full Academic Year Partnership, €499.95, at `/register/school`. Full academic year means the Autumn series and the Spring series. This checkout is unchanged.
 
-The offer cards summarise the commercial choice. The fuller resource inventory remains in “Everything your school receives”.
-- Mid-Year School Partnership, €249.95, is the approved new-sale price at `/register/ai/school`. Mid-year means the live Spring series, with Autumn recordings for paying parents and Spring recordings for eligible staff. The previous €199.95 price remains only for historic transaction recognition. New checkout is refused unless the configured Stripe Price is EUR 249.95. The Schools-page action is enabled only in an environment where that Price has been verified.
+The Spring card carries the current offer. The fuller resource inventory remains in “Everything your school receives”.
+- Mid-Year School Partnership, €199.95, at `/register/ai/school`. This is the current Spring offer: the live Parenting in the Age of AI series, with Autumn recordings for registering parents and Spring access for eligible staff. Checkout is refused unless `STRIPE_PRICE_AI_SCHOOL` is an active EUR Price of exactly €199.95. The Schools-page action is enabled only in an environment where that Price has been verified.
 
-These four states are separate. The commercial decision is approved. The code implementation is in the working tree and is not deployed. A Stripe test-mode Price of EUR 249.95 was created and a test checkout resolved to that amount; the previous €199.95 Price was left active. Vercel Preview environment variables were not changed. Production Stripe was not changed. The transaction is not live.
+€249.95 was considered for this offer and was not adopted. A test-mode Price created for that amount is unused and was not edited or archived.
 
-Earlier sections of this benchmark that describe January School Programme Access at €199.95 record the offer as it stood during the December review. They are not the approved new-sale price.
+Earlier sections of this benchmark that describe January School Programme Access record the 4 December review. The current public name is the Mid-Year School Partnership, and the confirmed price is €199.95.
 - Participating-school parent registration remains €14.95. Independent-parent and workplace prices are unchanged.
 - The Autumn series is Parenting the Tech-Savvy Child. The Spring series is Parenting in the Age of AI.
 - Both offers end on 30 June 2027. There is no automatic entitlement or obligation extending into 2027/28.
-- The €249.95 public transaction must not be activated until its Stripe price and server-side validation are separately implemented and tested.
+- The Mid-Year School Partnership remains €199.95. €249.95 is not a current school price.
 
 The Preview shows a comprehensive resource architecture across parent access, communications, family resources, staff access, the Parents’ Association, the Board, and programme-development feedback. That list is intended value. It is not a statement that every resource is operationally confirmed. The status of each item is in `docs/PATI_SCHOOL_PARTNERSHIP_RESOURCE_MATRIX.md`.
 

@@ -3,7 +3,7 @@ const steps = [
     number: "01",
     title: "Choose the school route",
     description:
-      "The school selects the Full Academic Year Partnership or the Mid-Year School Partnership for Academic Year 2026/27. A Full Academic Year Partner school does not purchase the Mid-Year School Partnership. Full academic year registration is available now. Mid-year registration is being prepared.",
+      "The school selects the Mid-Year School Partnership for Spring, or the Full Academic Year Partnership for Academic Year 2026/27. A Full Academic Year Partner school already has Spring access and does not register or pay again.",
   },
   {
     number: "02",

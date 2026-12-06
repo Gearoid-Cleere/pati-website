@@ -4,22 +4,17 @@
 
 The Schools-page prototype represents the intended value architecture. No new resource should be promised on Production until its status, owner, review requirement and delivery date are confirmed.
 
-The Schools page presents two Academic Year 2026/27 offers. The price states below are separate:
-
-- Approved commercial decision: the Mid-Year School Partnership new-sale price is €249.95.
-- Code implementation: new checkout and invoice validation use €249.95. This is in the working tree and has not been committed or deployed.
-- Test-mode Stripe: a new EUR 249.95 Price was created in Stripe test mode, the previous €199.95 Price was left active, and a test checkout session resolved to EUR 249.95. Vercel Preview environment variables were not changed, so the Preview registration action stays disabled.
-- Production Stripe: not changed. The transaction is not live.
-
-The Schools page now presents:
+The Schools page presents two Academic Year 2026/27 offers:
 
 - Full Academic Year Partnership — €499.95, at `/register/school`. This checkout is unchanged.
-- Mid-Year School Partnership — €249.95 is the approved new-sale price for Academic Year 2026/27. The code accepts a new checkout only when `STRIPE_PRICE_AI_SCHOOL` is a Stripe Price of exactly EUR 249.95. The previous €199.95 Price, if supplied as `STRIPE_PRICE_AI_SCHOOL_PREVIOUS`, is recognised for completed transactions and is not used for a new sale. This document does not mean the Production Stripe configuration has been changed.
+- Mid-Year School Partnership — €199.95, at `/register/ai/school`, for the live Spring series. Checkout continues only when `STRIPE_PRICE_AI_SCHOOL` is an active EUR Price of exactly €199.95.
 - Participating-school parent registration — €14.95, unchanged.
 
-Full academic year means the Autumn series and the Spring series. Mid-year means the live Spring series, with Autumn recordings for individually registered paying parents and Spring recordings for eligible staff. Both offers end on 30 June 2027. Neither creates an entitlement or obligation for 2027/28. A Full Academic Year Partner school already has Spring series access and must not purchase the Mid-Year School Partnership.
+€249.95 was considered for the Mid-Year School Partnership and was not adopted. A test-mode Price created for that rejected amount is unused and was not edited or archived. It is not a current offer.
 
-Do not describe the €249.95 transaction as live. Production still needs its own Stripe Price, and Preview needs that Price in its own environment variables. Do not mark a proposed resource as completed because it appears on the prototype.
+Full academic year means the Autumn series and the Spring series. Mid-year means the live Spring series, with Autumn recordings for individually registered paying parents and Spring recordings for eligible staff. Both offers end on 30 June 2027. A Full Academic Year Partner school already has Spring series access and must not register or pay again.
+
+Do not mark a proposed resource as completed because it appears on the prototype.
 
 Status labels used below:
 
@@ -140,9 +135,9 @@ Not every suggestion will be adopted.
 | Resource | Primary audience | Full Academic Year Partnership | Mid-Year School Partnership | Current status | Approval required | Target delivery point | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | School registration at €499.95 | School | This is the offer | Must not be purchased in addition | Existing | No | `/register/school` | Price, form, and checkout unchanged. |
-| School registration at €249.95 | School joining for the Spring series | Already included, so do not purchase | Approved new-sale price | Code implemented. Stripe Price must be verified in each environment | Yes, before treating the transaction as live | `/register/ai/school` only when the configured Price is EUR 249.95 | Do not edit the existing €199.95 Stripe Price. Keep it for historic recognition through `STRIPE_PRICE_AI_SCHOOL_PREVIOUS`. Do not describe Production as live until that environment has its own verified €249.95 Price. |
+| School registration at €199.95 | School joining for the Spring series | Already included, so do not register or pay again | Confirmed price | Existing when `STRIPE_PRICE_AI_SCHOOL` is an active EUR Price of €199.95 | No for the confirmed price | `/register/ai/school` only when that Price is verified | €249.95 was considered and rejected. Do not use a Price of that amount. |
 | Parent registration at €14.95 | Parents at a participating school | Once for both series | Once for Autumn recordings plus the live Spring series and its recordings | Existing | No | Existing parent routes | Not changed by the Schools-page prototype. |
 
 ## Production hold
 
-Do not deploy the Schools-page prototype to Production until this matrix is approved. Approval needs a named owner, a review decision, and a delivery point for every item the public page lists. Items marked To create, Requires clinical review, Requires legal/privacy review, Future enhancement, or Existing but needs packaging are not operationally confirmed. The €249.95 transaction is not operationally confirmed.
+Do not deploy the Schools-page prototype to Production until this matrix is approved. Approval needs a named owner, a review decision, and a delivery point for every item the public page lists. Items marked To create, Requires clinical review, Requires legal/privacy review, Future enhancement, or Existing but needs packaging are not operationally confirmed. The confirmed Mid-Year School Partnership price is €199.95. €249.95 is not a current offer.

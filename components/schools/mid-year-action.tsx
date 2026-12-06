@@ -25,7 +25,8 @@ export function MidYearSchoolAction({
           variant="outline"
           className={buttonClass}
         >
-          Mid-year registration opening shortly
+          Register your school{" "}
+          <span className="whitespace-nowrap">· {MID_YEAR_SCHOOL_PRICE_LABEL}</span>
         </Button>
         <p
           id={noteId}
@@ -35,7 +36,7 @@ export function MidYearSchoolAction({
               : "mt-3 text-sm leading-relaxed text-muted-foreground"
           }
         >
-          The {MID_YEAR_SCHOOL_PRICE_LABEL} registration route is being prepared.
+          This {MID_YEAR_SCHOOL_PRICE_LABEL} registration is not available from this environment yet.
         </p>
       </>
     )
@@ -43,7 +44,7 @@ export function MidYearSchoolAction({
 
   const link = (
     <Link href="/register/ai/school">
-      Start the Mid-Year School Partnership{" "}
+      Register your school{" "}
       <span className="whitespace-nowrap">· {MID_YEAR_SCHOOL_PRICE_LABEL}</span>
     </Link>
   )

@@ -5,8 +5,8 @@ import {
   registrationOfferings,
 } from "./programme-id.ts"
 
-export const MID_YEAR_SCHOOL_PRICE_LABEL = "€249.95"
-export const MID_YEAR_SCHOOL_UNIT_AMOUNT = 24995
+export const MID_YEAR_SCHOOL_PRICE_LABEL = "€199.95"
+export const MID_YEAR_SCHOOL_UNIT_AMOUNT = 19995
 export const MID_YEAR_SCHOOL_CURRENCY = "eur"
 export const JANUARY_SCHOOL_INVOICE_AMOUNT = MID_YEAR_SCHOOL_PRICE_LABEL
 export const JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT =

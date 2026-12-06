@@ -207,10 +207,10 @@ export function SchoolForm({
             disabled
             aria-describedby="mid-year-card-note"
           >
-            Mid-year registration opening shortly
+            Pay {MID_YEAR_SCHOOL_PRICE_LABEL} by card
           </Button>
           <p id="mid-year-card-note" className="text-center text-sm leading-relaxed text-muted-foreground">
-            The {MID_YEAR_SCHOOL_PRICE_LABEL} registration route is being prepared.
+            This {MID_YEAR_SCHOOL_PRICE_LABEL} card registration is not available from this environment yet.
           </p>
         </>
       ) : (

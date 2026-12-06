@@ -22,7 +22,7 @@ export function SchoolsFinalCta({ midYearCheckoutReady }: { midYearCheckoutReady
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-primary-foreground/80">
             Already a Full Academic Year Partner school? Your Spring series access is included—do
-            not purchase the Mid-Year School Partnership.
+            not register or pay again.
           </p>
         </div>
         <div className="flex w-full min-w-0 shrink-0 flex-col gap-3 sm:max-w-sm lg:w-96">

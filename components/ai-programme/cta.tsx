@@ -29,11 +29,11 @@ const registrationOptions = [
   },
   {
     title: "Mid-Year School Partnership",
-    price: "€249.95",
+    price: "€199.95",
     description:
-      "For schools joining for the Spring series during the second half of Academic Year 2026/27. Spring series: Parenting in the Age of AI. The school does not receive live Autumn participation. Individually registered paying parents receive the Autumn recordings together with the live Spring series and its recordings. Eligible staff receive the Spring series and its recordings only. Access continues until 30 June 2027 and does not extend into 2027/28. A Full Academic Year Partner school should not choose this option.",
+      "Bring the live Parenting in the Age of AI series to your school community during Spring 2027. Parents register individually for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. Eligible staff access is included. Recordings remain available until 30 June 2027. A Full Academic Year Partner school should not choose this option.",
     href: "/register/ai/school",
-    cta: "Start the Mid-Year School Partnership · €249.95",
+    cta: "Register your school · €199.95",
   },
 ] as const
 
@@ -93,7 +93,7 @@ export function AiProgrammeCta() {
             Already a Full Academic Year Partner school
           </h3>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            A school holding the €499.95 Full Academic Year Partnership already has Spring series access and must not purchase the €249.95 Mid-Year School Partnership separately. Parents who already registered and paid €14.95 through that school for the Autumn series do not need to register or pay again for the Spring series. PATI will provide Spring series access separately.
+            A school holding the €499.95 Full Academic Year Partnership already has Spring series access and must not register or pay again for the €199.95 Mid-Year School Partnership. Parents who already registered and paid €14.95 through that school for the Autumn series do not need to register or pay again for the Spring series. PATI will provide Spring series access separately.
           </p>
           <div className="mt-8">
             <Button asChild variant="outline" className="h-11 px-8 text-[15px]">

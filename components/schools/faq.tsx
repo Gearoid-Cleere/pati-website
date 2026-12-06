@@ -21,7 +21,7 @@ const faqs = [
   {
     question: "What do parents pay?",
     answer:
-      "Parents at a participating school register directly with PATI for €14.95. The school does not collect that payment. The Full Academic Year Partnership is €499.95. The Mid-Year School Partnership is €249.95 for a school joining for the Spring series, and that registration route is being prepared. A Full Academic Year Partner school does not purchase the mid-year partnership.",
+      "Parents at a participating school register directly with PATI for €14.95. The school does not collect that payment. The Full Academic Year Partnership is €499.95. The Mid-Year School Partnership is €199.95 for the Spring series. A Full Academic Year Partner school does not register or pay again.",
   },
   {
     question: "Do parents pay separately for each programme?",
@@ -41,12 +41,12 @@ const faqs = [
   {
     question: "What is included in the Mid-Year School Partnership?",
     answer:
-      "The Mid-Year School Partnership is €249.95, for a school joining during the second half of Academic Year 2026/27 that is not already a Full Academic Year Partner. It includes the live Spring series, Parenting in the Age of AI, the Spring communications pack, Spring-relevant family resources, and Parents’ Association and Board AI briefing materials. Eligible staff receive the Spring series and its recordings. Parents register for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. The school does not receive live Autumn series participation. The partnership ends on 30 June 2027. The €249.95 registration route is being prepared.",
+      "The Mid-Year School Partnership is €199.95. It brings the live Parenting in the Age of AI series to the school community during Spring 2027: four live parent-education evenings, ready-to-share communications, Spring family resources, and eligible staff access at no additional cost. Parents register individually for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. Relevant recordings remain available until 30 June 2027. A Full Academic Year Partner school already has this access and does not register or pay again.",
   },
   {
     question: "What if our school is already a Full Academic Year Partner?",
     answer:
-      "Already a Full Academic Year Partner school? Your Spring series access is included—do not purchase the Mid-Year School Partnership.",
+      "Already a Full Academic Year Partner school? Your Spring series access is included—do not register or pay again.",
   },
   {
     question: "How long are recordings available?",
