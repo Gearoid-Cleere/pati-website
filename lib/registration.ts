@@ -11,6 +11,9 @@ export const MID_YEAR_SCHOOL_CURRENCY = "eur"
 export const ORGANISATION_PARTICIPANT_PRICE_LABEL = "€24.95"
 export const ORGANISATION_PARTICIPANT_UNIT_AMOUNT = 2495
 export const ORGANISATION_PARTICIPANT_CURRENCY = "eur"
+export const INDEPENDENT_PARENT_UNIT_AMOUNT = 7995
+export const SCHOOL_PARENT_UNIT_AMOUNT = 1495
+export const JANUARY_PARTICIPANT_CURRENCY = "eur"
 /** 23:59:59 on 30 June 2027 in Europe/Dublin. */
 export const SPRING_ACCESS_EXPIRES_AT_MS = Date.parse("2027-06-30T22:59:59.000Z")
 export const JANUARY_SCHOOL_INVOICE_AMOUNT = MID_YEAR_SCHOOL_PRICE_LABEL
@@ -110,6 +113,7 @@ export const schoolParentCheckoutSchema = z.object({
   phone: optionalText,
   schoolName: z.string().trim().min(1).max(200),
   schoolCounty: optionalText,
+  schoolEligibilityConfirmed: z.boolean().optional(),
   termsAccepted: z.literal(true),
 })
 
@@ -166,6 +170,18 @@ export const checkoutRequestSchema = z
         code: "custom",
         path: ["offering"],
         message: "This registration cannot be completed online.",
+      })
+    }
+
+    if (
+      data.journey === "schoolParent" &&
+      data.offering === OFFERING_AGE_OF_AI &&
+      data.schoolEligibilityConfirmed !== true
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["schoolEligibilityConfirmed"],
+        message: "Confirm that your school is participating and that you have not already paid for the Autumn programme.",
       })
     }
 

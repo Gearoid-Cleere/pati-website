@@ -281,7 +281,9 @@ describe("organisation invitation", () => {
     assert.match(email.text, /€24\.95/)
     assert.match(email.text, /Autumn Parenting the Tech-Savvy Child recordings/)
     assert.match(email.text, /live Parenting in the Age of AI programme/)
-    assert.match(email.text, /Spring programme recordings/)
+    assert.match(email.text, /WEBINAR RECORDINGS – WEEKS 1, 2, 3 & 4/)
+    assert.match(email.text, /available now/)
+    assert.match(email.text, /Spring programme recordings, which will be supplied when available/)
     assert.match(email.text, /30 June 2027/)
     assert.match(email.text, /Register with Zoom using the link below/)
     assert.match(email.text, /Zoom will then email your personal joining link/)
@@ -294,9 +296,15 @@ describe("organisation invitation", () => {
     assert.match(ops, new RegExp(`Zoom source-tracking registration link supplied: ${ZOOM_URL.replaceAll(".", "\\.")}`))
 
     const confirmation = confirmationCopy(paidSession(metadata))
-    assert.match(confirmation.body, /Autumn Parenting the Tech-Savvy Child recordings/)
+    assert.match(confirmation.body, /Your payment has been received/)
+    assert.match(confirmation.body, /confirmation email contains access to the Autumn Parenting the Tech-Savvy Child recordings/)
+    assert.match(confirmation.body, /Spring recording information will be supplied when available/)
+    assert.match(confirmation.body, /30 June 2027/)
     assert.match(confirmation.body, /Register with Zoom using the link below/)
+    assert.match(confirmation.body, /personal joining link/)
     assert.equal(confirmation.body.includes(ZOOM_URL), true)
+    assert.equal(confirmation.body.includes("WEBINAR RECORDINGS"), false)
+    assert.equal(confirmation.body.includes("Passcode:"), false)
   })
 
   it("returns a cancelled organisation checkout to the same invitation and keeps the public route closed", () => {

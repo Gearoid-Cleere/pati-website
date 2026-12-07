@@ -32,7 +32,12 @@ export function confirmationCopy(session: Stripe.Checkout.Session) {
   ) {
     return {
       title: "Registration received",
-      body: `Thank you. You are registered for Parenting in the Age of AI, beginning Tuesday, 19 January 2027. The programme will be delivered live online over four Tuesday evenings. Your Zoom registration and access information will be sent separately before the programme begins. We will email confirmation to ${email}.`,
+      body: [
+        `Thank you. Your payment has been received. We will email confirmation to ${email}.`,
+        "Your confirmation email contains access to the Autumn Parenting the Tech-Savvy Child recordings.",
+        "Parenting in the Age of AI is delivered live online across four evenings. Zoom registration or joining information will be sent separately.",
+        "Spring recording information will be supplied when available. Relevant access continues until 30 June 2027.",
+      ].join("\n\n"),
     }
   }
 
@@ -75,7 +80,11 @@ export function confirmationCopy(session: Stripe.Checkout.Session) {
     const zoomRegistrationUrl = validateZoomRegistrationUrl(
       session.metadata?.zoomRegistrationUrl || ""
     )
-    const entitlement = `Thank you. Your ${ORGANISATION_PARTICIPANT_PRICE_LABEL} registration through ${organisationName} includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, the Spring programme recordings, and relevant access until 30 June 2027.`
+    const entitlement = [
+      "Thank you. Your payment has been received.",
+      "Your confirmation email contains access to the Autumn Parenting the Tech-Savvy Child recordings.",
+      `Your ${ORGANISATION_PARTICIPANT_PRICE_LABEL} registration through ${organisationName} includes four live Parenting in the Age of AI evenings. Spring recording information will be supplied when available. Relevant access continues until 30 June 2027.`,
+    ].join(" ")
     const zoom = zoomRegistrationUrl
       ? `Register with Zoom using the link below. Zoom will then email your personal joining link for the live sessions.\n\n${zoomRegistrationUrl}`
       : `We will email confirmation to ${email}.`

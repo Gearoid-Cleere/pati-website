@@ -5,7 +5,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useCheckoutSubmit } from "@/components/register/start-checkout"
-import { OFFERING_TECH_SAVVY, type ParticipantOfferingId } from "@/lib/programme-id"
+import {
+  OFFERING_AGE_OF_AI,
+  OFFERING_TECH_SAVVY,
+  type ParticipantOfferingId,
+} from "@/lib/programme-id"
 
 export function SchoolParentForm({
   offering = OFFERING_TECH_SAVVY,
@@ -27,6 +31,9 @@ export function SchoolParentForm({
       phone: String(data.get("phone") || ""),
       schoolName: String(data.get("schoolName") || ""),
       schoolCounty: String(data.get("schoolCounty") || ""),
+      ...(offering === OFFERING_AGE_OF_AI
+        ? { schoolEligibilityConfirmed: data.get("schoolEligibilityConfirmed") === "on" }
+        : {}),
       termsAccepted: data.get("termsAccepted") === "on",
     })
   }
@@ -64,6 +71,30 @@ export function SchoolParentForm({
           Town or county helps PATI identify your school accurately, especially where school names are similar.
         </p>
       </div>
+
+      {offering === OFFERING_AGE_OF_AI ? (
+        <div className="space-y-2">
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+            <input
+              type="checkbox"
+              name="schoolEligibilityConfirmed"
+              required
+              className="mt-1 h-4 w-4 shrink-0 rounded border-border"
+            />
+            <span>
+              I confirm that my school is participating in PATI and that I have not already paid
+              €14.95 through an Annual Partner school for the Autumn programme.
+            </span>
+          </label>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            If you are unsure,{" "}
+            <Link href="/contact" className="text-foreground underline-offset-4 hover:underline">
+              contact PATI
+            </Link>{" "}
+            before paying.
+          </p>
+        </div>
+      ) : null}
 
       <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
         <input

@@ -1,11 +1,18 @@
 import { NextResponse } from "next/server"
 import { OrganisationParticipantCheckoutError, prepareOrganisationParticipantCheckout } from "@/lib/organisation-participant-checkout"
-import { checkoutRequestSchema, toStripeMetadata } from "@/lib/registration"
+import {
+  INDEPENDENT_PARENT_UNIT_AMOUNT,
+  SCHOOL_PARENT_UNIT_AMOUNT,
+  checkoutRequestSchema,
+  toStripeMetadata,
+} from "@/lib/registration"
 import { OFFERING_AGE_OF_AI } from "@/lib/programme-id"
 import {
+  JanuaryParticipantPriceError,
   MidYearSchoolPriceError,
   MissingOfferingPriceError,
   UnsupportedOfferingJourneyError,
+  assertConfiguredJanuaryParticipantPrice,
   assertConfiguredMidYearSchoolPrice,
   getPriceIdForJourney,
   getSiteUrl,
@@ -51,6 +58,20 @@ export async function POST(request: Request) {
           priceId
         )
       }
+      if (data.offering === OFFERING_AGE_OF_AI && data.journey === "parent") {
+        await assertConfiguredJanuaryParticipantPrice(
+          (id) => stripe.prices.retrieve(id),
+          priceId,
+          INDEPENDENT_PARENT_UNIT_AMOUNT
+        )
+      }
+      if (data.offering === OFFERING_AGE_OF_AI && data.journey === "schoolParent") {
+        await assertConfiguredJanuaryParticipantPrice(
+          (id) => stripe.prices.retrieve(id),
+          priceId,
+          SCHOOL_PARENT_UNIT_AMOUNT
+        )
+      }
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -82,6 +103,11 @@ export async function POST(request: Request) {
         { error: unavailableOfferingMessage(error.journey) },
         { status: 503 }
       )
+    }
+
+    if (error instanceof JanuaryParticipantPriceError) {
+      console.error("January participant price validation failed.")
+      return NextResponse.json({ error: error.message }, { status: 503 })
     }
 
     if (error instanceof MidYearSchoolPriceError) {

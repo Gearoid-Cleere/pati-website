@@ -6,17 +6,35 @@ export type RegistrationEmailMessage = {
   text: string
 }
 
+export class PreviewRegistrationEmailBlockedError extends Error {
+  constructor() {
+    super(
+      "Preview registration email was blocked because REGISTRATION_EMAIL_OVERRIDE_TO is not configured."
+    )
+    this.name = "PreviewRegistrationEmailBlockedError"
+  }
+}
+
 export function applyRegistrationEmailOverride(
   message: RegistrationEmailMessage
 ): RegistrationEmailMessage {
   const override = process.env.REGISTRATION_EMAIL_OVERRIDE_TO?.trim() ?? ""
+  const preview = process.env.VERCEL_ENV === "preview"
+
+  if (preview && !override) {
+    throw new PreviewRegistrationEmailBlockedError()
+  }
 
   if (!override) {
     return message
   }
 
   if (!isValidOpsEmail(override)) {
-    throw new Error("REGISTRATION_EMAIL_OVERRIDE_TO is invalid")
+    throw new Error(
+      preview
+        ? "Preview registration email was blocked because REGISTRATION_EMAIL_OVERRIDE_TO is invalid."
+        : "REGISTRATION_EMAIL_OVERRIDE_TO is invalid"
+    )
   }
 
   return {

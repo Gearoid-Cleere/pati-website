@@ -487,14 +487,17 @@ export function formatOpsEmail(session: Stripe.Checkout.Session) {
   } else if (decision.action === "ageOfAiParticipant" && decision.journey === "organisationUser") {
     const zoomRegistrationUrl = validateZoomRegistrationUrl(details.zoomRegistrationUrl || "")
     lines.push(
-      "Programme-access email: organisation participant confirmation. It includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, the Spring programme recordings, and access until 30 June 2027.",
+      "Programme-access email: organisation participant confirmation. It includes the Autumn Parenting the Tech-Savvy Child recording links, the live Parenting in the Age of AI programme, the Spring programme recordings when available, and access until 30 June 2027.",
       `Verified organisation: ${details.organisationName || "not provided"}`,
       `Zoom source-tracking registration link supplied: ${zoomRegistrationUrl || "not available"}`
     )
   } else if (decision.action === "ageOfAiParticipant") {
     lines.push(
-      "Programme-access email: Parenting in the Age of AI confirmation. Autumn recordings were not included."
+      "Programme-access email: Parenting in the Age of AI confirmation. It includes the Autumn Parenting the Tech-Savvy Child recording links. Spring recording information will be supplied when available."
     )
+    if (details.schoolEligibilityConfirmed === "true") {
+      lines.push("School eligibility acknowledgement: confirmed.")
+    }
   } else if (decision.action === "techSavvyParticipant") {
     lines.push(
       "Programme-access email: Parenting the Tech-Savvy Child recordings."
@@ -556,9 +559,11 @@ function organisationParticipantEmail(session: Stripe.Checkout.Session) {
   const lines = [
     `Thank you for registering through ${organisationName}.`,
     "",
-    `Your ${ORGANISATION_PARTICIPANT_PRICE_LABEL} registration includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, the Spring programme recordings, and relevant access until 30 June 2027.`,
-    "",
     `Your payment of ${formatAmount(session)} has been received. Stripe will also send a separate payment receipt to this email address.`,
+    "",
+    `Your ${ORGANISATION_PARTICIPANT_PRICE_LABEL} registration includes the Autumn Parenting the Tech-Savvy Child recordings, available now, the live Parenting in the Age of AI programme across four evenings, and the Spring programme recordings, which will be supplied when available. Relevant access continues until 30 June 2027.`,
+    "",
+    ...patiRecordingLines(),
   ]
 
   if (zoomRegistrationUrl) {
@@ -595,9 +600,13 @@ function januaryParticipantEmail(
   const schoolName = details.schoolName || "your school"
   const organisationName = details.organisationName || "your organisation"
   const lines = [
-    JANUARY_ACCESS_NOTICE,
+    "Thank you for registering for Parenting in the Age of AI.",
     "",
     `Your payment of ${formatAmount(session)} has been received. Stripe will also send a separate payment receipt to this email address.`,
+    "",
+    "Your registration includes the Autumn Parenting the Tech-Savvy Child recordings, available now, four live Parenting in the Age of AI evenings, and the Spring programme recordings, which will be supplied when available. Relevant access continues until 30 June 2027.",
+    "",
+    "Zoom registration or joining information will be sent separately before the programme begins.",
   ]
 
   if (journey === "schoolParent") {
@@ -616,6 +625,7 @@ function januaryParticipantEmail(
 
   lines.push(
     "",
+    ...patiRecordingLines(),
     "Please keep this email for your records.",
     "",
     "Kind regards,",

@@ -9,6 +9,7 @@ import {
 import {
   MID_YEAR_SCHOOL_CURRENCY,
   MID_YEAR_SCHOOL_UNIT_AMOUNT,
+  JANUARY_PARTICIPANT_CURRENCY,
   ORGANISATION_PARTICIPANT_CURRENCY,
   ORGANISATION_PARTICIPANT_UNIT_AMOUNT,
   type Journey,
@@ -46,6 +47,13 @@ export class OrganisationParticipantPriceError extends Error {
   }
 }
 
+export class JanuaryParticipantPriceError extends Error {
+  constructor() {
+    super("Payment for Parenting in the Age of AI is not available yet. Please contact PATI.")
+    this.name = "JanuaryParticipantPriceError"
+  }
+}
+
 type MidYearPriceRecord = {
   active?: boolean
   currency?: string | null
@@ -64,6 +72,27 @@ export async function assertConfiguredMidYearSchoolPrice(
     price.unit_amount !== MID_YEAR_SCHOOL_UNIT_AMOUNT
   ) {
     throw new MidYearSchoolPriceError()
+  }
+}
+
+export async function assertConfiguredJanuaryParticipantPrice(
+  retrievePrice: (priceId: string) => Promise<MidYearPriceRecord>,
+  priceId: string,
+  unitAmount: number
+) {
+  let price: MidYearPriceRecord
+  try {
+    price = await retrievePrice(priceId)
+  } catch {
+    throw new JanuaryParticipantPriceError()
+  }
+
+  if (
+    price.active !== true ||
+    price.currency?.toLowerCase() !== JANUARY_PARTICIPANT_CURRENCY ||
+    price.unit_amount !== unitAmount
+  ) {
+    throw new JanuaryParticipantPriceError()
   }
 }
 

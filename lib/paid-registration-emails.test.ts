@@ -36,16 +36,20 @@ import {
 } from "./programme-id.ts"
 import { aiProgramme } from "./programmes.ts"
 import {
+  INDEPENDENT_PARENT_UNIT_AMOUNT,
   INVOICE_REQUEST_TYPE,
   JANUARY_SCHOOL_INVOICE_AMOUNT,
+  SCHOOL_PARENT_UNIT_AMOUNT,
   aiSchoolInvoiceRequestSchema,
   checkoutRequestSchema,
   toStripeMetadata,
 } from "./registration.ts"
 import {
+  JanuaryParticipantPriceError,
   MidYearSchoolPriceError,
   MissingOfferingPriceError,
   UnsupportedOfferingJourneyError,
+  assertConfiguredJanuaryParticipantPrice,
   assertConfiguredMidYearSchoolPrice,
   getPriceIdForJourney,
   unavailableOfferingMessage,
@@ -373,7 +377,7 @@ describe("programme access emails", () => {
     }
   })
 
-  it("sends January participant confirmation without Autumn recordings", () => {
+  it("sends the shared Autumn recording lines in January parent and school-parent emails", () => {
     for (const journey of ["parent", "schoolParent"] as const) {
       const first = formatPurchaserEmail(
         paidSession({
@@ -381,8 +385,9 @@ describe("programme access emails", () => {
           programme: OFFERING_AGE_OF_AI,
           email: "parent@example.com",
           name: "Niamh",
-          schoolName: "Scoil Mhuire",
-          organisationName: "PATI Org",
+          schoolName: "Example School",
+          schoolEligibilityConfirmed: "true",
+          organisationName: "Example Organisation",
         })
       )
       const second = formatPurchaserEmail(
@@ -391,19 +396,38 @@ describe("programme access emails", () => {
           programme: OFFERING_AGE_OF_AI,
           email: "parent@example.com",
           name: "Niamh",
-          schoolName: "Scoil Mhuire",
-          organisationName: "PATI Org",
+          schoolName: "Example School",
+          schoolEligibilityConfirmed: "true",
+          organisationName: "Example Organisation",
         })
       )
       assert.ok(first)
       assert.equal(first.text, second?.text)
       assert.match(first.text, /Thank you for registering for Parenting in the Age of AI/)
-      assert.equal(first.text.includes("us06web.zoom.us"), false)
-      assert.equal(first.text.includes("Passcode:"), false)
-      assert.equal(first.text.includes("29 SEPTEMBER"), false)
-      assert.equal(first.text.includes("Age of Technology"), false)
-      assert.equal(first.text.includes("Parenting the Tech-Savvy Child"), false)
+      assert.match(first.text, /WEBINAR RECORDINGS – WEEKS 1, 2, 3 & 4/)
+      assert.match(first.text, /29 SEPTEMBER/)
+      assert.match(first.text, /Passcode:/)
+      assert.match(first.text, /available now/)
+      assert.match(first.text, /four live Parenting in the Age of AI evenings/)
+      assert.match(first.text, /Spring programme recordings, which will be supplied when available/)
+      assert.match(first.text, /30 June 2027/)
+      assert.match(first.text, /Zoom registration or joining information will be sent separately/)
+      assert.equal(first.text.includes("Register with Zoom using the link below"), false)
+      assert.equal(first.text.includes("School eligibility acknowledgement"), false)
     }
+
+    const schoolOps = formatOpsEmail(
+      paidSession({
+        journey: "schoolParent",
+        programme: OFFERING_AGE_OF_AI,
+        email: "parent@example.com",
+        name: "Niamh",
+        schoolName: "Example School",
+        schoolEligibilityConfirmed: "true",
+      })
+    )
+    assert.match(schoolOps.text, /School eligibility acknowledgement: confirmed/)
+    assert.match(schoolOps.text, /recording links/)
   })
 
   it("does not send participant access when programme is missing or unknown", () => {
@@ -680,7 +704,7 @@ describe("programme access emails", () => {
     })
   })
 
-  it("resolves a January price to ageOfAi2027 and never sends Autumn recordings", async () => {
+  it("resolves a January price to ageOfAi2027 and includes the shared Autumn recordings", async () => {
     await withPriceEnv(
       {
         STRIPE_PRICE_AI_PARENT: "price_ai_parent",
@@ -704,9 +728,9 @@ describe("programme access emails", () => {
         const email = formatPurchaserEmail(session)
         assert.ok(email)
         assert.match(email.text, /Thank you for registering for Parenting in the Age of AI/)
-        assert.equal(email.text.includes("WEBINAR RECORDINGS"), false)
-        assert.equal(email.text.includes("29 SEPTEMBER"), false)
-        assert.equal(email.text.includes("us06web.zoom.us"), false)
+        assert.match(email.text, /WEBINAR RECORDINGS – WEEKS 1, 2, 3 & 4/)
+        assert.match(email.text, /30 June 2027/)
+        assert.equal(email.text.includes("COMING IN JANUARY 2027"), false)
 
         const autumnPrice = await normaliseCheckoutSession(
           paidSession({
@@ -842,7 +866,8 @@ describe("programme access emails", () => {
       await deliverPaidRegistrationEmails("cs_test_123", first.deps)
       assert.equal(texts.length, 1)
       assert.match(texts[0], /Thank you for registering for Parenting in the Age of AI/)
-      assert.equal(texts[0].includes("WEBINAR RECORDINGS"), false)
+      assert.match(texts[0], /WEBINAR RECORDINGS – WEEKS 1, 2, 3 & 4/)
+      assert.match(texts[0], /supplied when available/)
       assert.equal(first.store.session.metadata?.offering, OFFERING_AGE_OF_AI)
       assert.equal(first.store.session.metadata?.[PURCHASER_EMAIL_SENT_KEY], EMAIL_SENT_VALUE)
 
@@ -1115,6 +1140,32 @@ describe("programme access emails", () => {
     assert.equal(techSavvyParent.body.includes("Parenting in the Age of AI"), false)
   })
 
+  it("describes the January parent entitlement without a Zoom registration URL", () => {
+    for (const journey of ["parent", "schoolParent"] as const) {
+      const confirmation = confirmationCopy(
+        sessionFixture({
+          customer_email: "parent@example.com",
+          metadata: {
+            journey,
+            offering: OFFERING_AGE_OF_AI,
+            email: "parent@example.com",
+            schoolName: "Example School",
+          },
+        })
+      )
+      assert.equal(confirmation.title, "Registration received")
+      assert.match(confirmation.body, /Your payment has been received/)
+      assert.match(confirmation.body, /confirmation email contains access to the Autumn Parenting the Tech-Savvy Child recordings/)
+      assert.match(confirmation.body, /four evenings/)
+      assert.match(confirmation.body, /Zoom registration or joining information will be sent separately/)
+      assert.match(confirmation.body, /Spring recording information will be supplied when available/)
+      assert.match(confirmation.body, /30 June 2027/)
+      assert.equal(confirmation.body.includes("Register with Zoom using the link below"), false)
+      assert.equal(confirmation.body.includes("WEBINAR RECORDINGS"), false)
+      assert.equal(confirmation.body.includes("Passcode:"), false)
+    }
+  })
+
   it("names module 8 Ready for an AI World and keeps its description", () => {
     const module8 = aiProgramme.modules[7]
     assert.equal(module8.title, "Ready for an AI World")
@@ -1334,9 +1385,158 @@ const PRICE_ENV_KEYS = [
   "STRIPE_PRICE_AI_ORGANISATION_USER",
 ] as const
 
+describe("January participant price validation", () => {
+  async function expectRejection(
+    price: { active?: boolean; currency?: string; unit_amount?: number } | "missing",
+    unitAmount: number
+  ) {
+    await assert.rejects(
+      () =>
+        assertConfiguredJanuaryParticipantPrice(
+          async () => {
+            if (price === "missing") {
+              throw new Error("fictional missing price")
+            }
+            return price
+          },
+          "price_test_january_participant",
+          unitAmount
+        ),
+      (error: unknown) => {
+        assert.ok(error instanceof JanuaryParticipantPriceError)
+        assert.equal(error.message.includes("price_"), false)
+        assert.equal(error.message.includes("price_test_january_participant"), false)
+        return true
+      }
+    )
+  }
+
+  it("accepts an active EUR €79.95 price and rejects a wrong, inactive, foreign or missing price", async () => {
+    await assertConfiguredJanuaryParticipantPrice(
+      async () => ({ active: true, currency: "eur", unit_amount: INDEPENDENT_PARENT_UNIT_AMOUNT }),
+      "price_test_parent",
+      INDEPENDENT_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection(
+      { active: true, currency: "eur", unit_amount: 1495 },
+      INDEPENDENT_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection(
+      { active: true, currency: "usd", unit_amount: INDEPENDENT_PARENT_UNIT_AMOUNT },
+      INDEPENDENT_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection(
+      { active: false, currency: "eur", unit_amount: INDEPENDENT_PARENT_UNIT_AMOUNT },
+      INDEPENDENT_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection("missing", INDEPENDENT_PARENT_UNIT_AMOUNT)
+  })
+
+  it("accepts an active EUR €14.95 price and rejects a wrong, inactive, foreign or missing price", async () => {
+    await assertConfiguredJanuaryParticipantPrice(
+      async () => ({ active: true, currency: "eur", unit_amount: SCHOOL_PARENT_UNIT_AMOUNT }),
+      "price_test_school_parent",
+      SCHOOL_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection(
+      { active: true, currency: "eur", unit_amount: 7995 },
+      SCHOOL_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection(
+      { active: true, currency: "gbp", unit_amount: SCHOOL_PARENT_UNIT_AMOUNT },
+      SCHOOL_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection(
+      { active: false, currency: "eur", unit_amount: SCHOOL_PARENT_UNIT_AMOUNT },
+      SCHOOL_PARENT_UNIT_AMOUNT
+    )
+    await expectRejection("missing", SCHOOL_PARENT_UNIT_AMOUNT)
+  })
+
+  it("checks the new January parent prices before creating Checkout and leaves historic recognition unchanged", () => {
+    const route = readFileSync(new URL("../app/api/checkout/route.ts", import.meta.url), "utf8")
+    const validationAt = route.indexOf("assertConfiguredJanuaryParticipantPrice")
+    const createAt = route.indexOf("checkout.sessions.create")
+    assert.ok(validationAt > 0)
+    assert.ok(createAt > validationAt)
+    const recognition = readFileSync(
+      new URL("../lib/paid-registration-emails.ts", import.meta.url),
+      "utf8"
+    )
+    assert.equal(recognition.includes("assertConfiguredJanuaryParticipantPrice"), false)
+    const workplace = readFileSync(
+      new URL("../lib/organisation-participant-checkout.ts", import.meta.url),
+      "utf8"
+    )
+    assert.equal(workplace.includes("assertConfiguredOrganisationParticipantPrice"), true)
+    assert.equal(workplace.includes("assertConfiguredJanuaryParticipantPrice"), false)
+  })
+})
+
+describe("January school-parent acknowledgement", () => {
+  const januarySchoolParent = {
+    journey: "schoolParent" as const,
+    offering: OFFERING_AGE_OF_AI,
+    name: "Alex Example",
+    email: "parent@example.test",
+    schoolName: "Example School",
+    schoolCounty: "Example County",
+    termsAccepted: true as const,
+  }
+
+  it("rejects a missing or false acknowledgement and stores true as a simple metadata value", () => {
+    assert.equal(
+      checkoutRequestSchema.safeParse(januarySchoolParent).success,
+      false
+    )
+    assert.equal(
+      checkoutRequestSchema.safeParse({
+        ...januarySchoolParent,
+        schoolEligibilityConfirmed: false,
+      }).success,
+      false
+    )
+    const accepted = checkoutRequestSchema.parse({
+      ...januarySchoolParent,
+      schoolEligibilityConfirmed: true,
+    })
+    const metadata = toStripeMetadata(accepted)
+    assert.equal(metadata.schoolEligibilityConfirmed, "true")
+    assert.equal(metadata.schoolName, "Example School")
+    assert.equal(metadata.schoolCounty, "Example County")
+    assert.equal(
+      Object.values(metadata).some((value) => value.includes("I confirm that my school")),
+      false
+    )
+    assert.equal(
+      checkoutRequestSchema.safeParse({
+        journey: "schoolParent",
+        offering: OFFERING_TECH_SAVVY,
+        name: "Alex Example",
+        email: "parent@example.test",
+        schoolName: "Example School",
+        termsAccepted: true,
+      }).success,
+      true
+    )
+    const form = readFileSync(
+      new URL("../components/register/school-parent-form.tsx", import.meta.url),
+      "utf8"
+    )
+    assert.equal(form.includes('name="schoolEligibilityConfirmed"'), true)
+    assert.equal(form.includes("schoolEligibilityConfirmed"), true)
+    assert.match(form, /name="schoolEligibilityConfirmed"[\s\S]*required/)
+    assert.equal(form.includes("contact PATI"), true)
+    assert.equal(form.includes("I confirm that my school is participating in PATI"), true)
+    assert.equal(form.includes("have not already paid"), true)
+    assert.equal(form.includes("€14.95"), true)
+  })
+})
+
 describe("registration email override", () => {
   const overrideAddress = "preview-tests@example.com"
   const previousOverride = process.env.REGISTRATION_EMAIL_OVERRIDE_TO
+  const previousVercelEnv = process.env.VERCEL_ENV
 
   function customerSession() {
     return sessionFixture({
@@ -1353,6 +1553,11 @@ describe("registration email override", () => {
       delete process.env.REGISTRATION_EMAIL_OVERRIDE_TO
     } else {
       process.env.REGISTRATION_EMAIL_OVERRIDE_TO = previousOverride
+    }
+    if (previousVercelEnv === undefined) {
+      delete process.env.VERCEL_ENV
+    } else {
+      process.env.VERCEL_ENV = previousVercelEnv
     }
   }
 
@@ -1397,6 +1602,7 @@ describe("registration email override", () => {
   })
 
   it("leaves registration emails unchanged when the override is absent", () => {
+    delete process.env.VERCEL_ENV
     delete process.env.REGISTRATION_EMAIL_OVERRIDE_TO
     try {
       const original = formatPurchaserEmail(customerSession())
@@ -1407,6 +1613,82 @@ describe("registration email override", () => {
       assert.equal(delivered.to, "parent@example.com")
       assert.equal(delivered.subject.startsWith("[PREVIEW TEST]"), false)
       assert.equal(delivered.text.includes("preview test email"), false)
+    } finally {
+      restoreOverride()
+    }
+  })
+
+  it("redirects Preview purchaser and operations email only to the override", () => {
+    process.env.VERCEL_ENV = "preview"
+    process.env.REGISTRATION_EMAIL_OVERRIDE_TO = overrideAddress
+    try {
+      const purchaser = formatPurchaserEmail(customerSession())
+      assert.ok(purchaser)
+      const deliveredPurchaser = applyRegistrationEmailOverride(purchaser)
+      const operations = applyRegistrationEmailOverride({
+        to: "ops@example.com",
+        subject: "Independent parent paid",
+        text: "Operational notice",
+      })
+
+      assert.equal(deliveredPurchaser.to, overrideAddress)
+      assert.equal(operations.to, overrideAddress)
+      assert.equal(deliveredPurchaser.subject.startsWith("[PREVIEW TEST]"), true)
+      assert.equal(operations.subject.startsWith("[PREVIEW TEST]"), true)
+      assert.match(deliveredPurchaser.text, new RegExp(`Intended recipient: ${purchaser.to}`))
+      assert.match(operations.text, /Intended recipient: ops@example.com/)
+      assert.equal(deliveredPurchaser.to.includes("parent@example.com"), false)
+      assert.equal(operations.to.includes("ops@example.com"), false)
+    } finally {
+      restoreOverride()
+    }
+  })
+
+  it("blocks Preview email to normal recipients when the override is absent", () => {
+    process.env.VERCEL_ENV = "preview"
+    delete process.env.REGISTRATION_EMAIL_OVERRIDE_TO
+    try {
+      assert.throws(
+        () =>
+          applyRegistrationEmailOverride({
+            to: "parent@example.com",
+            subject: "Your Parenting in the Age of AI registration",
+            text: "Fictional confirmation",
+          }),
+        (error: unknown) => {
+          assert.ok(error instanceof Error)
+          assert.equal(error.message.includes("parent@example.com"), false)
+          assert.match(error.message, /Preview registration email was blocked/)
+          return true
+        }
+      )
+      assert.throws(
+        () =>
+          applyRegistrationEmailOverride({
+            to: "ops@example.com",
+            subject: "Independent parent paid",
+            text: "Fictional operations notice",
+          }),
+        /Preview registration email was blocked/
+      )
+    } finally {
+      restoreOverride()
+    }
+  })
+
+  it("keeps Production recipients when the override is absent", () => {
+    process.env.VERCEL_ENV = "production"
+    delete process.env.REGISTRATION_EMAIL_OVERRIDE_TO
+    try {
+      const original = {
+        to: "parent@example.com",
+        subject: "Your Parenting in the Age of AI registration",
+        text: "Fictional confirmation",
+      }
+      const delivered = applyRegistrationEmailOverride(original)
+      assert.equal(delivered.to, original.to)
+      assert.equal(delivered.subject, original.subject)
+      assert.equal(delivered.subject.startsWith("[PREVIEW TEST]"), false)
     } finally {
       restoreOverride()
     }
