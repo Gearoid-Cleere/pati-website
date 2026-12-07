@@ -207,11 +207,11 @@ Do not let a research index say a study “will inform” future work when the r
 
 Show people who have been appointed. Dr Richard Hogan’s clinical role is central and should stay visible.
 
-The International Advisory Council remains part of PATI’s public story while it is being developed. Presentation must:
+The International Advisory Council remains part of PATI’s public story while it is being established. Confirmed members are published progressively. Presentation must:
 
-- identify appointed members
-- distinguish roles still in development from completed appointments
+- distinguish Institute leadership from independent advisory membership
 - avoid a display of numerous empty positions
+- make no claim of formal certification or governance
 - retain the international ambition
 - remain findable rather than hidden
 

@@ -1,67 +1,45 @@
+import Image from "next/image"
+import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
-const foundingContributors = [
+const councilRoles = [
   {
-    name: "Dr Richard Hogan",
-    title: "Family Psychotherapist & Co-Founder",
-    image: "/richard-hogan.jpg",
-    bio:
-      "Richard is a family psychotherapist and co-founder of the Institute. His work provides a core clinical and family wellbeing perspective within a broader multidisciplinary advisory structure.",
+    title: "Emerging issues",
+    text: "Advise on developments affecting children, parents, schools and family life.",
   },
   {
-    name: "Garry Cleere",
-    title: "Programme Director & Co-Founder",
-    image: "/garry-cleere.jpg",
-    bio:
-      "Garry works across education, institutional development, and programme strategy, supporting the Institute’s mission to deliver practical guidance for families, schools, and organisations.",
+    title: "Programme relevance",
+    text: "Provide constructive perspective on programme themes, priorities and learning needs.",
   },
   {
-    name: "Dr James Trimble",
-    title: "Education Leader & Advisory Contributor",
-    image: "/james-trimble.jpg",
-    bio:
-      "James is an experienced education leader and Principal of a community college in Wexford, bringing valuable perspective on school leadership, student wellbeing, and the practical challenges facing school communities in the digital age.",
+    title: "Research and evidence",
+    text: "Help PATI engage thoughtfully with research, professional practice and emerging knowledge.",
+  },
+  {
+    title: "Technology and society",
+    text: "Consider the wider implications of AI, digital platforms and technological change.",
+  },
+  {
+    title: "Parent and community perspectives",
+    text: "Keep the concerns and lived experiences of families visible in PATI’s development.",
+  },
+  {
+    title: "Partnerships and public engagement",
+    text: "Identify opportunities for meaningful research, collaboration and wider public contribution.",
   },
 ]
 
-const advisoryRoles = [
-  {
-    title: "Clinical Psychology",
-  },
-  {
-    title: "Child & Adolescent Psychiatry",
-  },
-  {
-    title: "Education Leadership",
-  },
-  {
-    title: "Digital Wellbeing & Online Safety",
-  },
-  {
-    title: "Parent & Community Voice",
-  },
-  {
-    title: "Academic Research",
-  },
-  {
-    title: "Corporate Wellbeing",
-  },
-  {
-    title: "Technology Ethics",
-  },
-  {
-    title: "Youth Mental Health",
-  },
-  {
-    title: "Social Policy & Society",
-  },
-  {
-    title: "Learning & Development",
-  },
-  {
-    title: "Future of Childhood & Technology",
-  },
+const perspectives = [
+  "Child and family wellbeing",
+  "Education and school leadership",
+  "Parent and community engagement",
+  "Digital wellbeing and online safety",
+  "AI and emerging technology",
+  "Academic research",
+  "Public policy",
+  "Ethics",
+  "Workplace wellbeing",
 ]
 
 export default function AdvisoryCouncilPage() {
@@ -70,158 +48,130 @@ export default function AdvisoryCouncilPage() {
       <Header />
 
       <main className="flex-1">
-        <section className="bg-white py-20 md:py-28">
+        <section className="bg-secondary/30 py-20 md:py-24">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
+              Advisory Council
+            </p>
+            <h1 className="mb-6 font-serif text-4xl font-medium text-primary md:text-5xl">
+              International Advisory Council
+            </h1>
+            <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                The Parenting and Technology Institute is establishing an International Advisory Council bringing together independent expertise from across family wellbeing, education, research, technology and public policy.
+              </p>
+              <p>
+                The Council will provide informed challenge, practical perspective and multidisciplinary advice as PATI develops programmes, research and support for parents, schools and organisations.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-20">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <h2 className="mb-6 font-serif text-3xl font-medium text-primary">
+              Why the Council exists
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              Technology is changing childhood, education and family life rapidly. PATI’s International Advisory Council will help the Institute consider these changes from multiple professional and lived perspectives, keeping its work relevant, responsible and grounded in the realities facing families and communities.
+            </p>
+          </div>
+        </section>
+
+        <section className="bg-secondary/20 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-6">
-
-            {/* Intro */}
-            <div className="mx-auto mb-16 max-w-3xl text-center">
-              <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
-                Advisory Council
-              </p>
-
-              <h1 className="mb-6 font-serif text-3xl font-medium text-primary md:text-4xl">
-                A Multidisciplinary Advisory Council Guiding the Institute’s Mission
-              </h1>
-
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                The Parenting and Technology Institute is establishing an International Advisory Council bringing together expertise across psychology, education, child development, digital wellbeing, research, workplace wellbeing, and modern family life.
-              </p>
-
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                The Council supports our mission to help families, schools, organisations, and communities navigate technology in modern life with greater clarity, confidence, and care.
-              </p>
-            </div>
-
-            {/* Purpose */}
-            <div className="mx-auto mb-16 max-w-4xl">
-              <h2 className="mb-4 text-center font-serif text-2xl font-medium text-primary">
-                Purpose
-              </h2>
-
-              <p className="text-center leading-relaxed text-muted-foreground">
-                The Advisory Council provides guidance, perspective, and multidisciplinary insight as the Institute develops programmes, research, and practical supports for families, schools, organisations, and communities. Its role is to help ensure that our work remains balanced, evidence-informed, ethical, and grounded in real-world experience.
-              </p>
-            </div>
-
-            {/* Core Responsibilities */}
-            <div className="mx-auto mb-20 max-w-4xl rounded-2xl border border-border bg-secondary/20 p-8 md:p-10">
-              <h2 className="mb-6 text-center font-serif text-2xl font-medium text-primary">
-                Core Responsibilities
-              </h2>
-
-              <ul className="space-y-4 text-muted-foreground">
-                <li className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                  <span>
-                    Providing perspective on emerging challenges affecting children, families, schools, organisations, and society in a rapidly changing digital world.
-                  </span>
+            <h2 className="mb-8 text-center font-serif text-3xl font-medium text-primary">
+              The role of the Council
+            </h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {councilRoles.map((role) => (
+                <li
+                  key={role.title}
+                  className="rounded-2xl border border-border bg-white p-6"
+                >
+                  <h3 className="font-serif text-xl font-medium text-primary">
+                    {role.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                    {role.text}
+                  </p>
                 </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-                <li className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                  <span>
-                    Reviewing programme themes and learning structures to support clarity, relevance, and practical value.
-                  </span>
+        <section className="py-16 md:py-20">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <h2 className="mb-6 font-serif text-3xl font-medium text-primary">
+              A multidisciplinary perspective
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              The Council is being developed to include perspectives from child and family wellbeing, education and school leadership, parent and community engagement, digital wellbeing and online safety, AI and emerging technology, academic research, public policy, ethics and workplace wellbeing.
+            </p>
+            <ul className="mt-8 flex flex-wrap justify-center gap-2">
+              {perspectives.map((perspective) => (
+                <li
+                  key={perspective}
+                  className="rounded-full border border-border bg-secondary/40 px-3 py-1.5 text-sm text-foreground"
+                >
+                  {perspective}
                 </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-                <li className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                  <span>
-                    Supporting a balanced and evidence-informed approach across Institute programmes, resources, and public-facing initiatives.
-                  </span>
-                </li>
-
-                <li className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                  <span>
-                    Contributing to research, insights, and thought leadership on parenting, technology, wellbeing, and modern family life.
-                  </span>
-                </li>
-
-                <li className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                  <span>
-                    Helping ensure that guidance remains responsible, ethical, practical, and focused on the wellbeing of children and young people.
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Advisory Council in Formation */}
-            <div className="mb-20">
-              <h2 className="mb-4 text-center font-serif text-2xl font-medium text-primary">
-                International Advisory Council in Formation
-              </h2>
-
-              <p className="mx-auto mb-12 max-w-3xl text-center leading-relaxed text-muted-foreground">
-                The Council is being developed progressively to bring together a balanced and multidisciplinary group of contributors across psychology, education, research, technology, workplace wellbeing, ethics, and parent voice. Additional appointments will be announced over time.
-              </p>
-
-              <div className="mb-16 grid gap-8 md:grid-cols-3">
-                {foundingContributors.map((member) => (
-                  <div
-                    key={member.name}
-                    className="rounded-2xl border border-border bg-white p-6 text-center"
-                  >
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="mx-auto mb-5 h-28 w-28 rounded-full object-cover"
-                    />
-
-                    <h3 className="mb-1 font-medium text-primary">
-                      {member.name}
-                    </h3>
-
-                    <p className="mb-4 text-sm text-muted-foreground">
-                      {member.title}
-                    </p>
-
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {member.bio}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Additional Roles */}
-              <div>
-                <h3 className="mb-8 text-center font-serif text-xl font-medium text-primary">
-                  Additional Advisory Roles Being Appointed
+        <section className="pb-16 md:pb-20">
+          <div className="mx-auto max-w-3xl px-6">
+            <h2 className="mb-8 text-center font-serif text-3xl font-medium text-primary">
+              Advisory Council members
+            </h2>
+            <article className="grid items-center gap-8 rounded-2xl border border-border bg-white p-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-8">
+              <Image
+                src="/james-trimble.jpg"
+                alt="Dr James Trimble"
+                width={176}
+                height={176}
+                className="mx-auto h-36 w-36 rounded-2xl object-cover"
+              />
+              <div className="min-w-0 text-center sm:text-left">
+                <h3 className="font-serif text-2xl font-medium text-primary">
+                  Dr James Trimble
                 </h3>
-
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                  {advisoryRoles.map((role) => (
-                    <div
-                      key={role.title}
-                      className="rounded-2xl border border-dashed border-border bg-secondary/10 p-6 text-center"
-                    >
-                      <div className="mb-4 flex justify-center">
-                        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-secondary text-sm text-muted-foreground">
-                          Pending
-                        </div>
-                      </div>
-
-                      <h4 className="font-medium text-primary">
-                        {role.title}
-                      </h4>
-
-                      <p className="mt-2 text-sm text-muted-foreground">
-                        Advisory appointment in development.
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                <p className="mt-2 text-muted-foreground">
+                  Education Leader & Advisory Contributor
+                </p>
+                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+                  James is an experienced education leader and Principal of a community college in Wexford, bringing valuable perspective on school leadership, student wellbeing, and the practical challenges facing school communities in the digital age.
+                </p>
               </div>
-            </div>
+            </article>
+          </div>
+        </section>
 
-            {/* Closing */}
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="leading-relaxed text-muted-foreground">
-                As the Parenting and Technology Institute continues to expand its work across families, schools, organisations, and communities, the Advisory Council remains an important source of guidance, perspective, and multidisciplinary expertise. Additional council members and contributors will be announced progressively.
-              </p>
-            </div>
+        <section className="bg-secondary/20 py-12 md:py-16">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <h2 className="mb-4 font-serif text-2xl font-medium text-primary">
+              Working with Institute leadership
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              The Advisory Council will provide independent perspective to the Institute’s leadership as PATI develops its programmes, research and partnerships.
+            </p>
+            <Link
+              href="/leadership"
+              className="mt-6 inline-flex rounded-md text-[15px] font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              Meet the PATI leadership
+            </Link>
+          </div>
+        </section>
 
+        <section className="py-12 md:py-16">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <p className="text-[15px] leading-relaxed text-muted-foreground">
+              The International Advisory Council is being developed progressively. Confirmed members will be published as appointments are completed. Members advise PATI in their individual professional capacities; membership does not imply endorsement by their employing organisations.
+            </p>
           </div>
         </section>
       </main>

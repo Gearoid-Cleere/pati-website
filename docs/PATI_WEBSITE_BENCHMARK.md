@@ -319,7 +319,7 @@ Connecting a verified finding to a module is appropriate. Inventing a causal imp
 
 ## 18. Leadership and contributor assessment
 
-**Objective observation.** The leadership page presents Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI), and Garry Cleere, Programme Manager. The previous short credential was replaced by this canonical PATI title. It says further leadership capacity will be added. The advisory page is titled as an International Advisory Council in formation. It names Dr Richard Hogan, Garry Cleere as Programme Director and Co-Founder, and Dr James Trimble, Education Leader and principal of a community college in Wexford. Other roles, including clinical psychology, psychiatry, education leadership, digital wellbeing, parent voice, academic research, and technology ethics, are marked as appointments in development. The council is not in the main navigation.
+**Objective observation.** The leadership page presents Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI), and Garry Cleere, Programme Manager. The previous short credential was replaced by this canonical PATI title. It says further leadership capacity will be added. The advisory page presents an International Advisory Council that is being established. Confirmed members are published progressively. Dr James Trimble is the confirmed advisory member. Institute leadership is distinct from independent advisory membership and is linked to the leadership page. The page makes no formal certification or governance claim. Empty pending roles are not shown. The council is not in the main navigation.
 
 **Agreed PATI decision.** Public presentation should:
 
