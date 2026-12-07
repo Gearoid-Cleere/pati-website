@@ -425,3 +425,13 @@ The shared January entitlement presented to parents is the Autumn Parenting the 
 General parent feedback must be labelled as feedback from a PATI programme. It must not be presented as evidence specific to Parenting in the Age of AI.
 
 Unresolved operational follow-up, outside the page: the public entitlement includes the Autumn recordings, while the January confirmation email for an independent parent or a participating-school parent does not include the Autumn recording links. The organisation-participant confirmation does include that bundle. Do not treat the page wording as a change to those emails.
+
+## 27. Age of AI programme page
+
+`/programme/parenting-in-the-age-of-ai` is the product-detail page for Parenting in the Age of AI. It explains the modules, the presenter, the four Tuesday evenings, the shared participant entitlement, and the three parent registration routes. It is not a second Schools or Organisations purchasing page.
+
+The three parent routes on this page are the same as on `/parents`: €79.95 at `/register/ai/parent`, €14.95 at `/register/ai/school-parent`, and €24.95 only through the organisation-specific signed invitation explained at `/register/ai/organisation-user`. That public workplace page does not open checkout.
+
+School and organisation purchasing stay on `/schools` and `/organisations`. This programme page does not show the €499.95 or €199.95 school prices, and it does not link to `/register/school` or `/register/ai/school`.
+
+The January confirmation-email recording-link gap remains unresolved. Stating the Autumn recordings in the public entitlement is not a change to those emails.

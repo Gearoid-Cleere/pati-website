@@ -210,6 +210,8 @@ Scores run from 1 to 5. They are subjective judgements informed by what was visi
 
 The January confirmation email for an independent parent or a participating-school parent does not include the Autumn recording links, while the public entitlement includes those recordings. The organisation-participant confirmation does include that bundle. This email reconciliation remains unresolved and was not changed with the page.
 
+**Current Age of AI programme page.** `/programme/parenting-in-the-age-of-ai` is the product-detail page. It explains the eight modules, the four Tuesday evenings, the presenter, the shared participant entitlement, and the three parent routes: €79.95 at `/register/ai/parent`, €14.95 at `/register/ai/school-parent`, and €24.95 only through the signed workplace invitation. The public workplace page does not open checkout. School prices and school checkout actions are not shown on this page. Schools and organisations are directed to `/schools` and `/organisations`. The confirmation-email recording-link gap remains unresolved.
+
 A parent can choose the wrong programme because both independent routes use the same price and the audience page does not explain the AI programme. The school-parent form asks for a school name. The review did not show a public check that the school is participating.
 
 **Agreed PATI decision.** The website should ultimately say:

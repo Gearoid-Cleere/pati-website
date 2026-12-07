@@ -38,7 +38,7 @@ const evenings = [
 
 export function AiProgrammeSchedule() {
   return (
-    <section className="bg-background py-20 lg:py-24">
+    <section id="schedule" className="scroll-mt-24 bg-background py-20 lg:py-24">
       <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.22em] text-accent">

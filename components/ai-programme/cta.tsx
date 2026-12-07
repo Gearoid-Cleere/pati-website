@@ -1,116 +1,179 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { TECH_SAVVY_PROGRAMME_PATH } from "@/lib/programmes"
 
-const registrationOptions = [
-  {
-    title: "Independent parent",
-    price: "€79.95",
-    description:
-      "Independent parent registration is €79.95. It includes the Autumn Parenting the Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, its recordings, and access until 30 June 2027.",
-    href: "/register/ai/parent",
-    cta: "Register independently · €79.95",
-  },
-  {
-    title: "Participating-school parent",
-    price: "€14.95",
-    description:
-      "Parents at a participating school register once for €14.95. At an Annual Partner school, that registration covers both programme series. A January joiner receives the Autumn recordings, the live January programme, and its recordings, available until 30 June 2027. If you already registered and paid €14.95 through an Annual Partner school during the Autumn programme, you do not need to register or pay again for January.",
-    href: "/register/ai/school-parent",
-    cta: "Register through your school · €14.95",
-  },
-  {
-    title: "Annual School Partnership",
-    price: "€499.95",
-    description:
-      "The Annual School Partnership covers both live programme series. Parents register once for €14.95. Eligible teachers and staff receive both programmes and the relevant recordings. A school holding this partnership already has Spring series access and must not purchase the Mid-Year School Partnership separately.",
-    href: "/register/school",
-    cta: "Start the Annual School Partnership · €499.95",
-  },
-  {
-    title: "Mid-Year School Partnership",
-    price: "€199.95",
-    description:
-      "Bring the live Parenting in the Age of AI series to your school community during Spring 2027. Parents register individually for €14.95 and receive the Autumn recordings together with the live Spring series and its recordings. Eligible staff access is included. Recordings remain available until 30 June 2027. A Full Academic Year Partner school should not choose this option.",
-    href: "/register/ai/school",
-    cta: "Register your school · €199.95",
-  },
-] as const
+const included = [
+  "Autumn Parenting the Tech-Savvy Child recordings",
+  "Four live Parenting in the Age of AI evenings",
+  "Spring programme recordings",
+  "Relevant programme access until 30 June 2027",
+]
+
+const buttonClass =
+  "h-auto min-h-12 w-full whitespace-normal px-4 py-3 text-center text-[15px] leading-snug"
 
 export function AiProgrammeCta() {
   return (
-    <section id="access" className="scroll-mt-24 border-t border-border/40 bg-muted/30 py-20 lg:py-24">
-      <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-serif text-[1.9rem] font-normal tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-            Registration is now open
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Parenting in the Age of AI begins Tuesday, 19 January 2027 and will be delivered live online over four Tuesday evenings at 7:00pm Ireland time.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2 lg:mt-14">
-          {registrationOptions.map((option) => (
-            <article
-              key={option.title}
-              className="flex flex-col rounded-2xl border border-border/60 bg-card p-8"
+    <>
+      <section aria-labelledby="ai-entitlement-heading" className="bg-secondary/20 py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+              PARTICIPANT ACCESS
+            </p>
+            <h2
+              id="ai-entitlement-heading"
+              className="mt-3 font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
             >
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">
-                {option.title}
+              What your registration includes
+            </h2>
+            <ul className="mt-6 space-y-2">
+              {included.map((item) => (
+                <li key={item} className="text-[15px] leading-relaxed text-foreground">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+              The registration route and price depend on whether you join independently, through a
+              participating school or through a workplace invitation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="access"
+        aria-labelledby="ai-access-heading"
+        className="scroll-mt-24 bg-background py-12 lg:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+              CHOOSE YOUR ROUTE
+            </p>
+            <h2
+              id="ai-access-heading"
+              className="mt-3 font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+            >
+              How would you like to join?
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Choose the registration route that applies to you. The Parenting in the Age of AI
+              programme is the same across all three routes.
+            </p>
+          </div>
+
+          <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-3">
+            <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+              <p className="text-sm font-medium tracking-[0.16em] text-accent">JOIN INDEPENDENTLY</p>
+              <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+                Independent parent
               </h3>
-              <p className="mt-3 text-lg font-semibold text-foreground">{option.price}</p>
-              <p className="mt-4 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-                {option.description}
+              <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
+                <span className="whitespace-nowrap">€79.95</span>
               </p>
-              <div className="mt-8">
-                <Button asChild className="h-11 w-full text-[15px]">
-                  <Link href={option.href}>{option.cta}</Link>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+                For parents registering directly with PATI.
+              </p>
+              <div className="mt-6 lg:mt-auto lg:pt-6">
+                <Button asChild className={buttonClass}>
+                  <Link href="/register/ai/parent">
+                    Register independently <span className="whitespace-nowrap">· €79.95</span>
+                  </Link>
                 </Button>
               </div>
             </article>
-          ))}
-        </div>
 
-        <div className="mx-auto mt-12 max-w-3xl text-center">
-          <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
-            Already participating through a school or organisation?
-          </h3>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Parents at a participating school register once for €14.95. Parents and employees at a participating organisation use the private registration link supplied by their workplace. That{" "}
-            <Link
-              href="/register/ai/organisation-user"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              workplace registration
-            </Link>{" "}
-            is €24.95 and includes the Autumn recordings, the live January programme, and its recordings until 30 June 2027. Eligible teachers and staff at a Full Academic Year Partner school receive both series. Eligible staff at a Mid-Year School Partnership receive the Spring series and its recordings only.
-          </p>
-        </div>
+            <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+              <p className="text-sm font-medium tracking-[0.16em] text-accent">
+                JOIN THROUGH MY SCHOOL
+              </p>
+              <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+                Participating-school parent
+              </h3>
+              <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
+                <span className="whitespace-nowrap">€14.95</span>
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+                For parents whose school is participating in the 2026/27 PATI programme.
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                If you already registered and paid €14.95 through an Annual Partner school for the
+                Autumn programme, you do not need to register or pay again for Spring access.
+              </p>
+              <div className="mt-6 lg:mt-auto lg:pt-6">
+                <Button asChild className={buttonClass}>
+                  <Link href="/register/ai/school-parent">
+                    Register through my school <span className="whitespace-nowrap">· €14.95</span>
+                  </Link>
+                </Button>
+              </div>
+            </article>
 
-        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border/60 bg-background px-6 py-8 text-center sm:px-10">
-          <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
-            Already a Full Academic Year Partner school
-          </h3>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            A school holding the €499.95 Full Academic Year Partnership already has Spring series access and must not register or pay again for the €199.95 Mid-Year School Partnership. Parents who already registered and paid €14.95 through that school for the Autumn series do not need to register or pay again for the Spring series. PATI will provide Spring series access separately.
-          </p>
-          <div className="mt-8">
-            <Button asChild variant="outline" className="h-11 px-8 text-[15px]">
-              <Link href="/contact">Contact PATI</Link>
-            </Button>
+            <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+              <p className="text-sm font-medium tracking-[0.16em] text-accent">
+                JOIN THROUGH MY WORKPLACE
+              </p>
+              <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+                Workplace participant
+              </h3>
+              <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
+                <span className="whitespace-nowrap">€24.95</span>
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+                For parents whose employer or organisation has provided a private PATI invitation.
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed text-foreground">
+                Use the organisation-specific invitation supplied by your workplace to register and
+                pay. There is no public workplace checkout.
+              </p>
+              <div className="mt-6 lg:mt-auto lg:pt-6">
+                <Button asChild className={buttonClass}>
+                  <Link href="/register/ai/organisation-user">How workplace access works</Link>
+                </Button>
+              </div>
+            </article>
           </div>
         </div>
+      </section>
 
-        <p className="mt-10 text-center">
-          <Link
-            href={TECH_SAVVY_PROGRAMME_PATH}
-            className="text-[15px] font-medium text-foreground underline-offset-4 hover:underline"
+      <section aria-labelledby="ai-institutions-heading" className="bg-secondary/20 py-12 lg:py-14">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+          <h2
+            id="ai-institutions-heading"
+            className="max-w-3xl font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
           >
-            View Parenting the Tech-Savvy Child
-          </Link>
-        </p>
-      </div>
-    </section>
+            Offering PATI through your school or organisation?
+          </h2>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="min-w-0">
+              <p className="text-[15px] leading-relaxed text-muted-foreground">
+                Schools can review the current partnership options, resources and registration
+                process on the Schools page.
+              </p>
+              <p className="mt-3 text-[15px]">
+                <Link href="/schools" className="font-medium text-foreground underline-offset-4 hover:underline">
+                  For Schools
+                </Link>
+              </p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-[15px] leading-relaxed text-muted-foreground">
+                Employers and organisations can review the Annual Organisation Partnership and
+                private employee-invitation process.
+              </p>
+              <p className="mt-3 text-[15px]">
+                <Link
+                  href="/organisations"
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  For Organisations
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
