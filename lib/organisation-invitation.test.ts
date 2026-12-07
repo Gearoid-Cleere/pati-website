@@ -382,6 +382,9 @@ describe("organisation invitation", () => {
     assert.equal(ORGANISATION_PARTICIPANT_PRICE_LABEL, "€24.95")
     assert.equal(MID_YEAR_SCHOOL_UNIT_AMOUNT, 19995)
     assert.equal(MID_YEAR_SCHOOL_PRICE_LABEL, "€199.95")
+    const previousParentZoom = process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+    process.env.ZOOM_REGISTRATION_URL_AI_PARENT =
+      "https://zoom.us/webinar/register/WN_fictionalIndependent?source=independent"
     const parent = formatPurchaserEmail(
       paidSession(
         {
@@ -395,6 +398,8 @@ describe("organisation invitation", () => {
     )
     assert.ok(parent)
     assert.match(parent.text, /€79\.95/)
+    if (previousParentZoom === undefined) delete process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+    else process.env.ZOOM_REGISTRATION_URL_AI_PARENT = previousParentZoom
     assert.equal(parent.text.includes("Register with Zoom using the link below"), false)
     assert.equal(
       checkoutRequestSchema.safeParse({

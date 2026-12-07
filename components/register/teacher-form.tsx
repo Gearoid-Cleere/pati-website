@@ -89,7 +89,7 @@ export function TeacherForm({
         </h2>
         <p className="leading-relaxed text-muted-foreground">
           {offering === OFFERING_AGE_OF_AI
-            ? `Your free registration for Parenting in the Age of AI has been received. We’ve emailed confirmation to ${submittedEmail}. Zoom access will be sent separately before the programme begins, after PATI checks that your school is participating.`
+            ? `Your free registration for Parenting in the Age of AI has been received. We’ve emailed confirmation to ${submittedEmail}. That confirmation email contains the Zoom registration link for the four live evenings.`
             : `Your free teacher registration has been received. We’ve emailed your PATI Parent Programme access details to ${submittedEmail}. Please check your inbox and spam/junk folder if you don’t see the message shortly.`}
         </p>
       </div>

@@ -5,6 +5,7 @@ import {
   formatJanuaryTeacherAccessEmail,
   formatJanuaryTeacherOpsEmail,
 } from "@/lib/emails"
+import { readJanuaryZoomRegistrationUrl } from "@/lib/january-zoom-registration"
 import { OFFERING_AGE_OF_AI } from "@/lib/programme-id"
 import { applyRegistrationEmailOverride } from "@/lib/registration-email"
 import { teacherRegistrationSchema } from "@/lib/registration"
@@ -65,6 +66,16 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Please check the form and try again." },
         { status: 400 }
+      )
+    }
+
+    try {
+      readJanuaryZoomRegistrationUrl("teacher")
+    } catch {
+      console.error("January teacher Zoom registration is not configured.")
+      return NextResponse.json(
+        { error: "Unable to complete registration. Please try again later." },
+        { status: 503 }
       )
     }
 

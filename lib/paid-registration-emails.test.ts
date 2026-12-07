@@ -378,6 +378,13 @@ describe("programme access emails", () => {
   })
 
   it("sends the shared Autumn recording lines in January parent and school-parent emails", () => {
+    const previousParent = process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+    const previousSchoolParent = process.env.ZOOM_REGISTRATION_URL_AI_SCHOOL_PARENT
+    process.env.ZOOM_REGISTRATION_URL_AI_PARENT =
+      "https://zoom.us/webinar/register/WN_fictionalIndependent?source=independent"
+    process.env.ZOOM_REGISTRATION_URL_AI_SCHOOL_PARENT =
+      "https://us02web.zoom.us/webinar/register/WN_fictionalSchoolParent?utm_source=school"
+    try {
     for (const journey of ["parent", "schoolParent"] as const) {
       const first = formatPurchaserEmail(
         paidSession({
@@ -408,12 +415,28 @@ describe("programme access emails", () => {
       assert.match(first.text, /29 SEPTEMBER/)
       assert.match(first.text, /Passcode:/)
       assert.match(first.text, /available now/)
-      assert.match(first.text, /four live Parenting in the Age of AI evenings/)
+      assert.match(first.text, /four live Tuesday evenings/)
       assert.match(first.text, /Spring programme recordings, which will be supplied when available/)
       assert.match(first.text, /30 June 2027/)
-      assert.match(first.text, /Zoom registration or joining information will be sent separately/)
+      assert.match(first.text, /Register with Zoom for the four live evenings/)
+      assert.match(first.text, /Complete Zoom registration once/)
+      assert.match(first.text, /personal joining link for all four evenings/)
+      assert.match(first.text, /Do not forward your personal Zoom joining link/)
       assert.equal(first.text.includes("Register with Zoom using the link below"), false)
       assert.equal(first.text.includes("School eligibility acknowledgement"), false)
+      if (journey === "parent") {
+        assert.match(first.text, /WN_fictionalIndependent/)
+        assert.equal(first.text.includes("WN_fictionalSchoolParent"), false)
+      } else {
+        assert.match(first.text, /WN_fictionalSchoolParent/)
+        assert.equal(first.text.includes("WN_fictionalIndependent"), false)
+      }
+    }
+    } finally {
+      if (previousParent === undefined) delete process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+      else process.env.ZOOM_REGISTRATION_URL_AI_PARENT = previousParent
+      if (previousSchoolParent === undefined) delete process.env.ZOOM_REGISTRATION_URL_AI_SCHOOL_PARENT
+      else process.env.ZOOM_REGISTRATION_URL_AI_SCHOOL_PARENT = previousSchoolParent
     }
 
     const schoolOps = formatOpsEmail(
@@ -498,14 +521,23 @@ describe("programme access emails", () => {
   })
 
   it("keeps the January teacher email free of Autumn access material", () => {
-    const email = formatJanuaryTeacherAccessEmail({
-      firstName: "Aoife",
-      schoolName: "Scoil Mhuire",
-    })
-    assert.equal(email.text.includes(JANUARY_ACCESS_NOTICE), true)
-    assert.equal(email.text.includes("us06web.zoom.us"), false)
-    assert.equal(email.text.includes("Passcode:"), false)
-    assert.equal(email.text.includes("29 SEPTEMBER"), false)
+    const previous = process.env.ZOOM_REGISTRATION_URL_AI_TEACHER
+    process.env.ZOOM_REGISTRATION_URL_AI_TEACHER =
+      "https://zoom.us/webinar/register/WN_fictionalTeacher?source=staff"
+    try {
+      const email = formatJanuaryTeacherAccessEmail({
+        firstName: "Aoife",
+        schoolName: "Scoil Mhuire",
+      })
+      assert.equal(email.text.includes(JANUARY_ACCESS_NOTICE), true)
+      assert.match(email.text, /WN_fictionalTeacher/)
+      assert.equal(email.text.includes("us06web.zoom.us"), false)
+      assert.equal(email.text.includes("Passcode:"), false)
+      assert.equal(email.text.includes("29 SEPTEMBER"), false)
+    } finally {
+      if (previous === undefined) delete process.env.ZOOM_REGISTRATION_URL_AI_TEACHER
+      else process.env.ZOOM_REGISTRATION_URL_AI_TEACHER = previous
+    }
   })
 
   it("fails closed when a January Stripe price is missing", () => {
@@ -725,7 +757,12 @@ describe("programme access emails", () => {
         )
         assert.equal(session.metadata?.offering, OFFERING_AGE_OF_AI)
         assert.equal(session.metadata?.submittedOffering, OFFERING_TECH_SAVVY)
+        const previousZoom = process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+        process.env.ZOOM_REGISTRATION_URL_AI_PARENT =
+          "https://zoom.us/webinar/register/WN_fictionalIndependent?source=independent"
         const email = formatPurchaserEmail(session)
+        if (previousZoom === undefined) delete process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+        else process.env.ZOOM_REGISTRATION_URL_AI_PARENT = previousZoom
         assert.ok(email)
         assert.match(email.text, /Thank you for registering for Parenting in the Age of AI/)
         assert.match(email.text, /WEBINAR RECORDINGS – WEEKS 1, 2, 3 & 4/)
@@ -843,6 +880,10 @@ describe("programme access emails", () => {
   })
 
   it("does not send a second programme email when the webhook is delivered twice", async () => {
+    const previousZoom = process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+    process.env.ZOOM_REGISTRATION_URL_AI_PARENT =
+      "https://zoom.us/webinar/register/WN_fictionalIndependent?source=independent"
+    try {
     await withPriceEnv({ STRIPE_PRICE_AI_PARENT: "price_ai_parent" }, async () => {
       const texts: string[] = []
       const lineItems = lineItem("price_ai_parent")
@@ -886,6 +927,10 @@ describe("programme access emails", () => {
       assert.equal(texts.length, 1)
       assert.equal(second.store.session.metadata?.offering, OFFERING_AGE_OF_AI)
     })
+    } finally {
+      if (previousZoom === undefined) delete process.env.ZOOM_REGISTRATION_URL_AI_PARENT
+      else process.env.ZOOM_REGISTRATION_URL_AI_PARENT = previousZoom
+    }
   })
 
   it("sells January-only school access separately from annual school registration", async () => {
@@ -1155,12 +1200,12 @@ describe("programme access emails", () => {
       )
       assert.equal(confirmation.title, "Registration received")
       assert.match(confirmation.body, /Your payment has been received/)
-      assert.match(confirmation.body, /confirmation email contains access to the Autumn Parenting the Tech-Savvy Child recordings/)
-      assert.match(confirmation.body, /four evenings/)
-      assert.match(confirmation.body, /Zoom registration or joining information will be sent separately/)
-      assert.match(confirmation.body, /Spring recording information will be supplied when available/)
+      assert.match(confirmation.body, /confirmation email contains the Autumn Parenting the Tech-Savvy Child recordings/)
+      assert.match(confirmation.body, /Zoom registration link for the four live evenings/)
+      assert.match(confirmation.body, /Spring recordings when available/)
       assert.match(confirmation.body, /30 June 2027/)
-      assert.equal(confirmation.body.includes("Register with Zoom using the link below"), false)
+      assert.equal(confirmation.body.includes("https://"), false)
+      assert.equal(confirmation.body.includes("zoom.us"), false)
       assert.equal(confirmation.body.includes("WEBINAR RECORDINGS"), false)
       assert.equal(confirmation.body.includes("Passcode:"), false)
     }

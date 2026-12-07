@@ -34,9 +34,9 @@ export function confirmationCopy(session: Stripe.Checkout.Session) {
       title: "Registration received",
       body: [
         `Thank you. Your payment has been received. We will email confirmation to ${email}.`,
-        "Your confirmation email contains access to the Autumn Parenting the Tech-Savvy Child recordings.",
-        "Parenting in the Age of AI is delivered live online across four evenings. Zoom registration or joining information will be sent separately.",
-        "Spring recording information will be supplied when available. Relevant access continues until 30 June 2027.",
+        "Your confirmation email contains the Autumn Parenting the Tech-Savvy Child recordings.",
+        "It contains the Zoom registration link for the four live evenings.",
+        "It contains information about Spring recordings when available, and access information through 30 June 2027.",
       ].join("\n\n"),
     }
   }

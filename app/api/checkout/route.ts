@@ -6,6 +6,7 @@ import {
   checkoutRequestSchema,
   toStripeMetadata,
 } from "@/lib/registration"
+import { JanuaryZoomRegistrationError, readJanuaryZoomRegistrationUrl } from "@/lib/january-zoom-registration"
 import { OFFERING_AGE_OF_AI } from "@/lib/programme-id"
 import {
   JanuaryParticipantPriceError,
@@ -36,6 +37,12 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data
+    if (
+      data.offering === OFFERING_AGE_OF_AI &&
+      (data.journey === "parent" || data.journey === "schoolParent")
+    ) {
+      readJanuaryZoomRegistrationUrl(data.journey)
+    }
     const siteUrl = getSiteUrl()
     const stripe = getStripe()
     let metadata = toStripeMetadata(data)
@@ -108,6 +115,14 @@ export async function POST(request: Request) {
     if (error instanceof JanuaryParticipantPriceError) {
       console.error("January participant price validation failed.")
       return NextResponse.json({ error: error.message }, { status: 503 })
+    }
+
+    if (error instanceof JanuaryZoomRegistrationError) {
+      console.error("January Zoom registration is not configured.")
+      return NextResponse.json(
+        { error: "Payment for Parenting in the Age of AI is not available yet. Please contact PATI." },
+        { status: 503 }
+      )
     }
 
     if (error instanceof MidYearSchoolPriceError) {

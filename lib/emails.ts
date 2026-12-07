@@ -8,6 +8,7 @@ import {
   readRegistrationOffering,
 } from "./programme-id.ts"
 import { aiProgramme } from "./programmes.ts"
+import { readJanuaryZoomRegistrationUrl } from "./january-zoom-registration.ts"
 import { validateZoomRegistrationUrl } from "./organisation-user-link.ts"
 import {
   JANUARY_SCHOOL_INVOICE_ACKNOWLEDGEMENT,
@@ -63,7 +64,7 @@ function aiProgrammePageUrl() {
 }
 
 export const JANUARY_ACCESS_NOTICE =
-  "Thank you for registering for Parenting in the Age of AI, beginning Tuesday, 19 January 2027. The programme will be delivered live online over four Tuesday evenings. Your Zoom registration and access information will be sent separately before the programme begins."
+  "Thank you for registering for Parenting in the Age of AI, beginning Tuesday, 19 January 2027. The programme will be delivered live online over four Tuesday evenings."
 
 export type AccessDecision =
   | {
@@ -606,8 +607,19 @@ function januaryParticipantEmail(
     "",
     "Your registration includes the Autumn Parenting the Tech-Savvy Child recordings, available now, four live Parenting in the Age of AI evenings, and the Spring programme recordings, which will be supplied when available. Relevant access continues until 30 June 2027.",
     "",
-    "Zoom registration or joining information will be sent separately before the programme begins.",
+    "Parenting in the Age of AI is four live Tuesday evenings.",
   ]
+
+  if (journey === "parent" || journey === "schoolParent") {
+    const zoomRegistrationUrl = readJanuaryZoomRegistrationUrl(journey)
+    lines.push(
+      "",
+      "Register with Zoom for the four live evenings:",
+      zoomRegistrationUrl,
+      "",
+      "Complete Zoom registration once. Zoom will email your personal joining link for all four evenings. Do not forward your personal Zoom joining link."
+    )
+  }
 
   if (journey === "schoolParent") {
     const county = details.schoolCounty
@@ -738,6 +750,7 @@ export function formatJanuaryTeacherAccessEmail(data: {
   firstName: string
   schoolName: string
 }) {
+  const zoomRegistrationUrl = readJanuaryZoomRegistrationUrl("teacher")
   return {
     subject: "Your Parenting in the Age of AI registration",
     text: [
@@ -745,7 +758,12 @@ export function formatJanuaryTeacherAccessEmail(data: {
       "",
       `You are registered through ${data.schoolName}.`,
       "",
-      "This registration is free for teachers and school staff. PATI will confirm that your school is participating before sending Zoom access.",
+      "This registration is free for teachers and school staff.",
+      "",
+      "Register with Zoom for the four live evenings:",
+      zoomRegistrationUrl,
+      "",
+      "Complete Zoom registration once. Zoom will email your personal joining link for all four evenings. Do not forward your personal Zoom joining link.",
       "",
       "Kind regards,",
       "The PATI Team",
@@ -768,7 +786,7 @@ export function formatJanuaryTeacherOpsEmail(data: {
   return {
     subject: `Free teacher registration (${OFFERING_AGE_OF_AI}): ${name}`,
     text: [
-      "A free Parenting in the Age of AI teacher registration was submitted. Check that the school is participating before sending Zoom access.",
+      "A free Parenting in the Age of AI teacher registration was submitted. The confirmation email includes the Zoom registration link.",
       "",
       `Offering: ${OFFERING_AGE_OF_AI}`,
       "Journey: teacher",

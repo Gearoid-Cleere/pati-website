@@ -432,7 +432,7 @@ The January school-parent form requires an acknowledgement that the school is pa
 
 When `VERCEL_ENV` is `preview`, purchaser and operations registration emails are sent only to `REGISTRATION_EMAIL_OVERRIDE_TO`. If that override is absent, the email is not sent. Production recipient behaviour is unchanged.
 
-Workplace Zoom registration remains automated through the signed invitation. Independent-parent and school-parent Zoom registration remains a separate Stage 2 decision. Those confirmation emails still say that Zoom information will be sent separately.
+Independent, participating-school, and teacher or staff journeys use separate server-only Zoom source-tracking registration URLs. Those links are delivered only through the relevant PATI confirmation journey. Zoom supplies the personal join link after Zoom registration. The links must not be published. Workplace participants continue to use organisation-specific signed invitations. Forwarding a registration URL remains operationally possible, and this is not individual identity authentication.
 
 ## 27. Age of AI programme page
 
@@ -442,7 +442,7 @@ The three parent routes on this page are the same as on `/parents`: €79.95 at 
 
 School and organisation purchasing stay on `/schools` and `/organisations`. This programme page does not show the €499.95 or €199.95 school prices, and it does not link to `/register/school` or `/register/ai/school`.
 
-The January purchaser emails for the three parent routes now include the existing Autumn recording links. Independent and school-parent Zoom delivery remains a separate Stage 2 decision.
+The January purchaser emails for the three parent routes now include the existing Autumn recording links. Independent, participating-school, and teacher or staff confirmation emails also include their own server-only Zoom registration link. Workplace participants continue to use the organisation-specific signed invitation.
 
 ## 28. Tech-Savvy programme page
 
@@ -450,4 +450,4 @@ The January purchaser emails for the three parent routes now include the existin
 
 The page does not offer parent, school or organisation checkout. It does not show institutional prices. Autumn recordings are explained as part of the current Parenting in the Age of AI participant bundle, together with the four live Age of AI evenings and the Spring recordings, with relevant access until 30 June 2027. The price and route are chosen on the current programme page, not here.
 
-Parenting in the Age of AI is the current live programme. The January parent confirmation emails now include the existing Autumn recording links. Independent and school-parent Zoom delivery remains a separate Stage 2 decision.
+Parenting in the Age of AI is the current live programme. The January parent confirmation emails now include the existing Autumn recording links. Independent and participating-school confirmation emails also include their own server-only Zoom registration link.

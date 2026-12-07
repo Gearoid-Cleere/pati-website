@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --test lib/paid-registration-emails.test.ts lib/home-invitations.test.ts lib/organisation-invitation.test.ts"
+    "test": "node --experimental-strip-types --test lib/paid-registration-emails.test.ts lib/home-invitations.test.ts lib/organisation-invitation.test.ts lib/january-zoom-registration.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
