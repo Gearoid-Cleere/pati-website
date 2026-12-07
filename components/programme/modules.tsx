@@ -70,7 +70,7 @@ const modules = [
 
 export function ProgrammeModules() {
   return (
-    <section className="bg-secondary/20 py-20 lg:py-24">
+    <section id="modules" className="scroll-mt-24 bg-secondary/20 py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="mx-auto mb-16 max-w-3xl text-center lg:mb-20">
           <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">

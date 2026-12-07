@@ -435,3 +435,11 @@ The three parent routes on this page are the same as on `/parents`: €79.95 at 
 School and organisation purchasing stay on `/schools` and `/organisations`. This programme page does not show the €499.95 or €199.95 school prices, and it does not link to `/register/school` or `/register/ai/school`.
 
 The January confirmation-email recording-link gap remains unresolved. Stating the Autumn recordings in the public entitlement is not a change to those emails.
+
+## 28. Tech-Savvy programme page
+
+`/programme` is the evergreen product-detail and recording-information page for Parenting the Tech-Savvy Child. The Autumn 2026 live delivery has concluded. The four confirmed live dates are Tuesday, 29 September 2026; Tuesday, 13 October 2026; Tuesday, 20 October 2026; and Tuesday, 3 November 2026. The postponed 6 October session is not part of that schedule.
+
+The page does not offer parent, school or organisation checkout. It does not show institutional prices. Autumn recordings are explained as part of the current Parenting in the Age of AI participant bundle, together with the four live Age of AI evenings and the Spring recordings, with relevant access until 30 June 2027. The price and route are chosen on the current programme page, not here.
+
+Parenting in the Age of AI is the current live programme. The January confirmation-email recording-link gap remains unresolved and is not changed by this page.

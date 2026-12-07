@@ -1,70 +1,59 @@
-const weeks = [
+const sessions = [
   {
-    week: "Week 1",
-    modules: [
-      { number: "01", title: "The Age of Technology" },
-      { number: "02", title: "Boundaries" },
-    ],
+    date: "Tuesday, 29 September 2026",
+    modules: ["The Age of Technology", "Boundaries"],
   },
   {
-    week: "Week 2",
-    modules: [
-      { number: "03", title: "Gaming" },
-      { number: "04", title: "Pornography" },
-    ],
+    date: "Tuesday, 13 October 2026",
+    modules: ["Gaming", "Pornography"],
   },
   {
-    week: "Week 3",
-    modules: [
-      { number: "05", title: "Bullying" },
-      { number: "06", title: "Social Media & Anxiety" },
-    ],
+    date: "Tuesday, 20 October 2026",
+    modules: ["Bullying", "Social Media & Anxiety"],
   },
   {
-    week: "Week 4",
-    modules: [
-      { number: "07", title: "Technology & Devices" },
-      { number: "08", title: "Thriving as a Family" },
-    ],
+    date: "Tuesday, 3 November 2026",
+    modules: ["Technology & Devices", "Thriving as a Family"],
   },
 ]
 
 export function ProgrammeStructure() {
   return (
-    <section className="bg-background py-16 lg:py-24">
+    <section aria-labelledby="tech-savvy-schedule-heading" className="bg-background py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-            Four Weeks. Four Live Sessions.
+        <div className="max-w-3xl">
+          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+            AUTUMN 2026 DELIVERY
+          </p>
+          <h2
+            id="tech-savvy-schedule-heading"
+            className="mt-3 font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+          >
+            Four live online sessions
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Each live online session covers two modules. The programme builds across four weeks,
-            from the wider digital context through to practical family life.
+          <p className="mt-3 text-sm font-medium tracking-[0.14em] text-foreground">Completed</p>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            These four live online sessions were delivered in Autumn 2026. Each session covered two
+            modules.
           </p>
         </div>
-
-        <div className="mx-auto mt-14 grid max-w-5xl gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
-          {weeks.map((week) => (
-            <div key={week.week} className="border-t border-primary/20 pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                {week.week}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                One live online session
-              </p>
-              <ul className="mt-5 space-y-4">
-                {week.modules.map((module) => (
-                  <li key={module.number}>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                      {module.number}
-                    </p>
-                    <p className="mt-1 font-medium tracking-tight text-foreground">{module.title}</p>
+        <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {sessions.map((session, index) => (
+            <li key={session.date} className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+              <p className="text-sm font-medium tracking-[0.14em] text-accent">Session {index + 1}</p>
+              <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+                {session.date}
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {session.modules.map((module) => (
+                  <li key={module} className="text-[15px] leading-relaxed text-muted-foreground">
+                    {module}
                   </li>
                 ))}
               </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

@@ -2,12 +2,10 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ProgrammeHero } from "@/components/programme/hero"
 import { ProgrammeOverview } from "@/components/programme/overview"
-import { ProgrammeStructure } from "@/components/programme/structure"
 import { ProgrammeModules } from "@/components/programme/modules"
-import { ProgrammeOutcomes } from "@/components/programme/outcomes"
-import { ProgrammeDelivery } from "@/components/programme/delivery"
+import { ProgrammeStructure } from "@/components/programme/structure"
 import { ProgrammeAccess } from "@/components/programme/access"
-import { ProgrammeTestimonials } from "@/components/programme/testimonials"
+import { ProgrammeDelivery } from "@/components/programme/delivery"
 import { ProgrammeFaq } from "@/components/programme/faq"
 import { ProgrammeFinalCta } from "@/components/programme/final-cta"
 
@@ -18,12 +16,10 @@ export default function ProgrammePage() {
       <main className="flex-1">
         <ProgrammeHero />
         <ProgrammeOverview />
-        <ProgrammeStructure />
         <ProgrammeModules />
-        <ProgrammeOutcomes />
-        <ProgrammeDelivery />
+        <ProgrammeStructure />
         <ProgrammeAccess />
-        <ProgrammeTestimonials />
+        <ProgrammeDelivery />
         <ProgrammeFaq />
         <ProgrammeFinalCta />
       </main>
