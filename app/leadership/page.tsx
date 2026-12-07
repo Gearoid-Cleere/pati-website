@@ -35,7 +35,7 @@ export default function LeadershipPage() {
               <div className="mx-auto lg:mx-0">
                 <Image
                   src="/richard-hogan.jpg"
-                  alt="Dr. Richard Hogan"
+                  alt="Dr Richard Hogan"
                   width={256}
                   height={256}
                   className="h-64 w-64 rounded-2xl object-cover shadow-sm"
@@ -50,16 +50,16 @@ export default function LeadershipPage() {
                 </p>
 
                 <h2 className="mb-3 font-serif text-3xl font-medium text-primary">
-                  Dr. Richard Hogan
+                  Dr Richard Hogan
                 </h2>
 
                 <p className="mb-6 text-lg text-muted-foreground">
-                  Family Psychotherapist, Author, and Lead Expert
+                  Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).
                 </p>
 
                 <div className="space-y-4 leading-relaxed text-muted-foreground">
                   <p>
-                    Dr. Richard Hogan is a widely recognised voice in the areas of adolescent wellbeing, family dynamics, and the realities facing parents in a fast-changing digital world.
+                    Dr Richard Hogan is a widely recognised voice in the areas of adolescent wellbeing, family dynamics, and the realities facing parents in a fast-changing digital world.
                   </p>
 
                   <p>

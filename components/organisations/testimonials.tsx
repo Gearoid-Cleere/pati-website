@@ -15,7 +15,7 @@ export function OrganisationsCredibility() {
           </h2>
           <p className="mt-4 font-serif text-xl font-medium text-foreground">Dr Richard Hogan</p>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-            Family Psychotherapist and author of Parenting the Screenager
+            Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
             PATI programmes combine professional expertise with structured parent education.

@@ -55,7 +55,7 @@ export default function Home() {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-secondary">
                   <Image
                     src="/richard-hogan.jpg"
-                    alt="Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute"
+                    alt="Dr Richard Hogan"
                     fill
                     className="object-cover"
                     sizes="(min-width: 1024px) 480px, 90vw"
@@ -76,7 +76,7 @@ export default function Home() {
                   Dr Richard Hogan
                 </p>
                 <p className="mt-2 text-[15px] text-muted-foreground">
-                  Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI)
+                  Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).
                 </p>
 
                 <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">

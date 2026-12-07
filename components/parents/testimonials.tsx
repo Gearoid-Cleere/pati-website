@@ -15,8 +15,7 @@ export function ParentsCredibility() {
           </h2>
           <p className="mt-4 font-serif text-xl font-medium text-foreground">Dr Richard Hogan</p>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-            Family Psychotherapist, author of Parenting the Screenager and Co-Founder of the
-            Parenting and Technology Institute.
+            Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).
           </p>
         </div>
         {featured ? (

@@ -29,8 +29,8 @@ export function AiProgrammeHero() {
             Four Tuesday evenings · 19 January–9 February 2027 · 7:00pm Ireland time
           </p>
           <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-            Led by Dr Richard Hogan, Family Psychotherapist, author of Parenting the Screenager and
-            Co-Founder of the Parenting and Technology Institute.
+            Led by Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and
+            Technology Institute (PATI).
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button asChild variant="outline" className={actionClass}>

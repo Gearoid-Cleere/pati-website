@@ -214,6 +214,8 @@ The January purchaser emails for an independent parent, a participating-school p
 
 **Current Tech-Savvy programme page.** `/programme` is the evergreen record of Parenting the Tech-Savvy Child. The Autumn 2026 live delivery is completed. The confirmed dates are Tuesday, 29 September 2026; Tuesday, 13 October 2026; Tuesday, 20 October 2026; and Tuesday, 3 November 2026. The page no longer offers parent, school or organisation checkout, and it does not show institutional prices. Recordings are described as part of the current Parenting in the Age of AI participant bundle, with relevant access until 30 June 2027. Parenting in the Age of AI is identified as the current live programme. The January parent confirmation emails now include the existing Autumn recording links. Independent and participating-school confirmation emails also include their own server-only Zoom registration link. Workplace participants continue to use the organisation-specific signed invitation.
 
+**Presenter title.** The canonical public title is Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI). “Author of Parenting the Screenager” is not used as his routine PATI programme credential, so PATI programmes stay distinct from his separate talks relating to the book. A factual book reference may remain in an extended Leadership or About biography where it is contextually appropriate.
+
 A parent can choose the wrong programme because both independent routes use the same price and the audience page does not explain the AI programme. The school-parent form asks for a school name. The review did not show a public check that the school is participating.
 
 **Agreed PATI decision.** The website should ultimately say:
@@ -317,7 +319,7 @@ Connecting a verified finding to a module is appropriate. Inventing a causal imp
 
 ## 18. Leadership and contributor assessment
 
-**Objective observation.** The leadership page presents Dr Richard Hogan, Family Psychotherapist, Author, and Lead Expert, and Garry Cleere, Programme Manager. It says further leadership capacity will be added. The advisory page is titled as an International Advisory Council in formation. It names Dr Richard Hogan, Garry Cleere as Programme Director and Co-Founder, and Dr James Trimble, Education Leader and principal of a community college in Wexford. Other roles, including clinical psychology, psychiatry, education leadership, digital wellbeing, parent voice, academic research, and technology ethics, are marked as appointments in development. The council is not in the main navigation. Spelling of “Dr” is inconsistent.
+**Objective observation.** The leadership page presents Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI), and Garry Cleere, Programme Manager. The previous short credential was replaced by this canonical PATI title. It says further leadership capacity will be added. The advisory page is titled as an International Advisory Council in formation. It names Dr Richard Hogan, Garry Cleere as Programme Director and Co-Founder, and Dr James Trimble, Education Leader and principal of a community college in Wexford. Other roles, including clinical psychology, psychiatry, education leadership, digital wellbeing, parent voice, academic research, and technology ethics, are marked as appointments in development. The council is not in the main navigation.
 
 **Agreed PATI decision.** Public presentation should:
 

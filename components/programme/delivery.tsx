@@ -7,7 +7,7 @@ export function ProgrammeDelivery() {
         <div className="relative mx-auto aspect-[4/5] w-full max-w-[12rem] overflow-hidden rounded-2xl bg-secondary lg:mx-0">
           <Image
             src="/richard-hogan.jpg"
-            alt="Dr Richard Hogan, Family Psychotherapist and Co-Founder of the Parenting and Technology Institute"
+            alt="Dr Richard Hogan"
             fill
             className="object-cover"
             sizes="192px"
@@ -21,8 +21,7 @@ export function ProgrammeDelivery() {
             Dr Richard Hogan
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-            Family Psychotherapist, author of Parenting the Screenager and Co-Founder of the
-            Parenting and Technology Institute.
+            Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-foreground">
             He led Parenting the Tech-Savvy Child.
