@@ -1,97 +1,108 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { AI_PROGRAMME_ACCESS_PATH } from "@/lib/programmes"
 
-const included = [
-  "4 live online sessions",
-  "Structured 8-module programme",
-  "Programme recordings included with your registration remain available until 30 June 2027",
-  "Programme resources and materials",
-  "Expert-led delivery",
-  "Programme and joining information sent after registration",
-]
+const buttonClass =
+  "h-auto min-h-12 w-full whitespace-normal px-4 py-3 text-center text-[15px] leading-snug"
 
 export function ParentsAccess() {
   return (
-    <section className="bg-background py-20 lg:py-24">
+    <section
+      id="parent-access"
+      aria-labelledby="parents-access-heading"
+      className="scroll-mt-24 bg-background py-12 lg:py-16"
+    >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-            Choose How You Join
+        <div className="max-w-3xl">
+          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+            CHOOSE YOUR ROUTE
+          </p>
+          <h2
+            id="parents-access-heading"
+            className="mt-3 font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+          >
+            How would you like to join?
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Independent access is open to all parents. The school price is available only where
-            your school is already registered with PATI.
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            The programme is the same. Your registration route depends on whether you are joining
+            independently, through a participating school or through your workplace.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border border-border/60 bg-card p-8 shadow-sm lg:p-10">
-            <p className="text-sm font-medium uppercase tracking-[0.22em] text-accent">
-              Independent Access
+        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-3">
+          <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+            <p className="text-sm font-medium tracking-[0.16em] text-accent">JOIN INDEPENDENTLY</p>
+            <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+              Independent parent
+            </h3>
+            <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
+              <span className="whitespace-nowrap">€79.95</span>
             </p>
-            <p className="mt-5 font-serif text-5xl font-normal tracking-tight text-foreground">
-              €79.95
+            <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+              For parents registering directly with PATI.
             </p>
-            <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-              Independent parent registration is €79.95. It includes the Autumn Parenting the
-              Tech-Savvy Child recordings, the live Parenting in the Age of AI programme, its
-              recordings, and access until 30 June 2027.
+            <div className="mt-6 lg:mt-auto lg:pt-6">
+              <Button asChild className={buttonClass}>
+                <Link href="/register/ai/parent">
+                  Register independently <span className="whitespace-nowrap">· €79.95</span>
+                </Link>
+              </Button>
+            </div>
+          </article>
+
+          <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+            <p className="text-sm font-medium tracking-[0.16em] text-accent">
+              JOIN THROUGH MY SCHOOL
             </p>
-            <Button
-              size="lg"
-              asChild
-              className="mt-8 h-auto min-h-14 w-full min-w-0 whitespace-normal px-5 py-3 text-center text-[15px] font-medium leading-snug"
-            >
-              <Link href={AI_PROGRAMME_ACCESS_PATH}>
-                View parent access options
+            <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+              Participating-school parent
+            </h3>
+            <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
+              <span className="whitespace-nowrap">€14.95</span>
+            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+              For parents whose school is participating in the 2026/27 PATI programme.
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+              If you already registered and paid €14.95 through an Annual Partner school for the
+              Autumn programme, you do not need to register or pay again for Spring access.
+            </p>
+            <p className="mt-3 text-[15px]">
+              <Link href="/schools" className="font-medium text-foreground underline-offset-4 hover:underline">
+                My school is not yet participating
               </Link>
-            </Button>
-          </div>
-
-          <div className="rounded-2xl border border-border/40 bg-secondary/20 p-8 lg:p-10">
-            <p className="text-sm font-medium uppercase tracking-[0.22em] text-accent">
-              School Access
             </p>
-            <p className="mt-5 font-serif text-5xl font-normal tracking-tight text-foreground">
-              €14.95
-            </p>
-            <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-              For parents at an Annual Partner school. €14.95 is paid once and covers both
-              programme series during the relevant school year.
-            </p>
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="mt-8 h-auto min-h-14 w-full min-w-0 whitespace-normal border-primary/40 bg-primary/10 px-5 py-3 text-center text-[15px] font-medium leading-snug text-foreground shadow-none hover:bg-primary/15 hover:text-foreground"
-            >
-              <Link href="/register/school-parent">
-                Access Through Your School <span className="whitespace-nowrap">· €14.95</span>
-              </Link>
-            </Button>
-          </div>
-        </div>
+            <div className="mt-6 lg:mt-auto lg:pt-6">
+              <Button asChild className={buttonClass}>
+                <Link href="/register/ai/school-parent">
+                  Register through my school <span className="whitespace-nowrap">· €14.95</span>
+                </Link>
+              </Button>
+            </div>
+          </article>
 
-        <p className="mx-auto mt-8 max-w-4xl text-center text-[15px] text-muted-foreground">
-          Would you like your school to join PATI?{" "}
-          <Link href="/schools" className="font-medium text-foreground underline-offset-4 hover:underline">
-            Find out how PATI works with schools
-          </Link>
-        </p>
-
-        <div className="mx-auto mt-12 max-w-3xl">
-          <p className="text-sm font-medium uppercase tracking-[0.22em] text-accent">
-            What&apos;s Included
-          </p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {included.map((item) => (
-              <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-muted-foreground">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+            <p className="text-sm font-medium tracking-[0.16em] text-accent">
+              JOIN THROUGH MY WORKPLACE
+            </p>
+            <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+              Workplace participant
+            </h3>
+            <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
+              <span className="whitespace-nowrap">€24.95</span>
+            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+              For parents whose employer or organisation has provided a private PATI invitation.
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-foreground">
+              Use the organisation-specific invitation supplied by your workplace to register and
+              pay. There is no public workplace checkout.
+            </p>
+            <div className="mt-6 lg:mt-auto lg:pt-6">
+              <Button asChild className={buttonClass}>
+                <Link href="/register/ai/organisation-user">How workplace access works</Link>
+              </Button>
+            </div>
+          </article>
         </div>
       </div>
     </section>

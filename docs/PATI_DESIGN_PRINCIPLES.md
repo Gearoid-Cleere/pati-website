@@ -409,3 +409,19 @@ The employer shares one invitation. PATI manages participant registration, payme
 General parent feedback must not be presented as workplace-specific evidence or as proof of an employee or employer outcome. The proposed €499.95 organisation price remains unpublished and unimplemented.
 
 The public partnership items are the intended pack. They are not confirmation that every communications template is ready for Production. Status is kept in `docs/PATI_ORGANISATION_PARTNERSHIP_RESOURCE_MATRIX.md`. Do not promise an unprepared resource on Production.
+
+## 26. Parents-page decision journey
+
+The public Parents page helps an individual parent choose the correct route into the current Parenting in the Age of AI programme. It is not a second homepage and not a programme prospectus. Programme modules and the evening-by-evening schedule stay on `/programme/parenting-in-the-age-of-ai`. Institutional purchasing stays on `/schools` and `/organisations`.
+
+The three current parent routes are:
+
+- Independent parent, €79.95, at `/register/ai/parent`.
+- Participating-school parent, €14.95, at `/register/ai/school-parent`. A parent who already registered and paid €14.95 through an Annual Partner school for the Autumn programme does not register or pay again for Spring access.
+- Workplace participant, €24.95, only through the organisation-specific signed invitation. The public page `/register/ai/organisation-user` explains that invitation. It does not open a public checkout.
+
+The shared January entitlement presented to parents is the Autumn Parenting the Tech-Savvy Child recordings, four live Parenting in the Age of AI evenings, the Spring programme recordings, and relevant access until 30 June 2027. The price and registration method depend on the route. The Parents page no longer presents the eight-module Parenting the Tech-Savvy Child prospectus or the Autumn registration routes as the current January actions.
+
+General parent feedback must be labelled as feedback from a PATI programme. It must not be presented as evidence specific to Parenting in the Age of AI.
+
+Unresolved operational follow-up, outside the page: the public entitlement includes the Autumn recordings, while the January confirmation email for an independent parent or a participating-school parent does not include the Autumn recording links. The organisation-participant confirmation does include that bundle. Do not treat the page wording as a change to those emails.

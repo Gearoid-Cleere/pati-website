@@ -1,31 +1,34 @@
 import { parentTestimonials } from "@/lib/parent-testimonials"
 
-export function ParentsTestimonials() {
-  return (
-    <section className="bg-secondary/20 py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto mb-16 max-w-3xl text-center lg:mb-20">
-          <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-            What Parents Say
-          </h2>
-        </div>
+const featured = parentTestimonials.find((testimonial) => testimonial.name === "Fionnuala")
 
-        <div className="grid gap-8 md:grid-cols-3 lg:gap-10">
-          {parentTestimonials.map((testimonial) => (
-            <div
-              key={testimonial.name}
-              className="flex flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10"
-            >
-              <blockquote className="flex-grow text-[15px] leading-relaxed text-foreground">
-                &ldquo;{testimonial.quote}&rdquo;
-              </blockquote>
-              <div className="mt-8 border-t border-border/60 pt-5">
-                <p className="font-medium text-foreground">{testimonial.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{testimonial.school}</p>
-              </div>
-            </div>
-          ))}
+export function ParentsCredibility() {
+  return (
+    <section aria-labelledby="parents-credibility-heading" className="bg-secondary/20 py-12 lg:py-16">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-8 lg:grid-cols-2 lg:items-start lg:gap-12 lg:px-12">
+        <div className="min-w-0 max-w-xl">
+          <h2
+            id="parents-credibility-heading"
+            className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+          >
+            Who leads the programme
+          </h2>
+          <p className="mt-4 font-serif text-xl font-medium text-foreground">Dr Richard Hogan</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+            Family Psychotherapist, author of Parenting the Screenager and Co-Founder of the
+            Parenting and Technology Institute.
+          </p>
         </div>
+        {featured ? (
+          <figure className="min-w-0 max-w-xl">
+            <blockquote className="text-lg leading-relaxed text-foreground">“{featured.quote}”</blockquote>
+            <figcaption className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+              <span className="block font-medium text-foreground">{featured.name}</span>
+              <span className="mt-1 block">{featured.school}</span>
+              <span className="mt-1 block">Parent feedback from a PATI programme</span>
+            </figcaption>
+          </figure>
+        ) : null}
       </div>
     </section>
   )

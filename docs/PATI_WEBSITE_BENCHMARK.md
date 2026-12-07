@@ -204,7 +204,11 @@ Scores run from 1 to 5. They are subjective judgements informed by what was visi
 
 ## 11. Parent journey assessment
 
-**Objective observation.** `/parents` is written for Parenting the Tech-Savvy Child. Independent registration is €79.95 at `/register/parent`. Access through a school is €14.95 at `/register/school-parent`. The page says the next programme starts 29 September 2026. The January parent route is `/register/ai/parent`, reached from the homepage and the AI programme page, also at €79.95.
+**Objective observation.** At the 4 December review, `/parents` was written for Parenting the Tech-Savvy Child. Independent registration was €79.95 at `/register/parent`. Access through a school was €14.95 at `/register/school-parent`. The page said the next programme started 29 September 2026. The January parent route was `/register/ai/parent`, reached from the homepage and the AI programme page, also at €79.95.
+
+**Current Parents page.** `/parents` is now a short decision journey for Parenting in the Age of AI. It is not a second homepage and not the programme prospectus. The three routes are independent registration at €79.95 (`/register/ai/parent`), participating-school registration at €14.95 (`/register/ai/school-parent`), and workplace access at €24.95 only through the organisation-specific signed invitation. The public workplace page explains that invitation and does not open checkout. The shared entitlement presented on the page is the Autumn recordings, four live Parenting in the Age of AI evenings, the Spring recordings, and access until 30 June 2027. The Tech-Savvy module prospectus has been removed from this page. General parent feedback is labelled as feedback from a PATI programme.
+
+The January confirmation email for an independent parent or a participating-school parent does not include the Autumn recording links, while the public entitlement includes those recordings. The organisation-participant confirmation does include that bundle. This email reconciliation remains unresolved and was not changed with the page.
 
 A parent can choose the wrong programme because both independent routes use the same price and the audience page does not explain the AI programme. The school-parent form asks for a school name. The review did not show a public check that the school is participating.
 
@@ -574,6 +578,7 @@ These questions stay open. They do not prevent adoption of this planning documen
 - The recording delivery mechanism
 - The exact contents of the communications plan and supporting resources
 - How an Autumn parent is carried into the January programme operationally
+- Reconciling the January confirmation emails for independent and participating-school parents with the public Autumn-recording entitlement. Those emails do not include the Autumn recording links. The organisation-participant confirmation does. The public wording was not treated as an email change.
 - Whether the organisations audience covers employers, community organisations or both
 - The detailed structure of the annual organisation offer
 - The future public status and dates of the Autumn programme

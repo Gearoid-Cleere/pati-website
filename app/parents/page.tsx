@@ -1,11 +1,11 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ParentsHero } from "@/components/parents/hero"
-import { ParentsWhy } from "@/components/parents/why"
-import { ParentsOutcomes } from "@/components/parents/outcomes"
 import { ParentsProgramme } from "@/components/parents/programme"
 import { ParentsAccess } from "@/components/parents/access"
-import { ParentsTestimonials } from "@/components/parents/testimonials"
+import { ParentsEntitlement } from "@/components/parents/entitlement"
+import { ParentsSteps } from "@/components/parents/steps"
+import { ParentsCredibility } from "@/components/parents/testimonials"
 import { ParentsFaq } from "@/components/parents/faq"
 import { ParentsFinalCta } from "@/components/parents/final-cta"
 
@@ -15,11 +15,11 @@ export default function ForParentsPage() {
       <Header />
       <main className="flex-1">
         <ParentsHero />
-        <ParentsWhy />
-        <ParentsOutcomes />
         <ParentsProgramme />
         <ParentsAccess />
-        <ParentsTestimonials />
+        <ParentsEntitlement />
+        <ParentsSteps />
+        <ParentsCredibility />
         <ParentsFaq />
         <ParentsFinalCta />
       </main>
