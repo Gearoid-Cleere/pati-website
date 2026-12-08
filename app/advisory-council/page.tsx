@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -63,6 +62,9 @@ export default function AdvisoryCouncilPage() {
               <p>
                 The Council will provide informed challenge, practical perspective and multidisciplinary advice as PATI develops programmes, research and support for parents, schools and organisations.
               </p>
+              <p>
+                The International Advisory Council is being developed progressively. Confirmed members will be published as appointments are completed. Members will advise PATI in their individual professional capacities; membership will not imply endorsement by their employing organisations.
+              </p>
             </div>
           </div>
         </section>
@@ -122,34 +124,6 @@ export default function AdvisoryCouncilPage() {
           </div>
         </section>
 
-        <section className="pb-16 md:pb-20">
-          <div className="mx-auto max-w-3xl px-6">
-            <h2 className="mb-8 text-center font-serif text-3xl font-medium text-primary">
-              Advisory Council members
-            </h2>
-            <article className="grid items-center gap-8 rounded-2xl border border-border bg-white p-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-8">
-              <Image
-                src="/james-trimble.jpg"
-                alt="Dr James Trimble"
-                width={176}
-                height={176}
-                className="mx-auto h-36 w-36 rounded-2xl object-cover"
-              />
-              <div className="min-w-0 text-center sm:text-left">
-                <h3 className="font-serif text-2xl font-medium text-primary">
-                  Dr James Trimble
-                </h3>
-                <p className="mt-2 text-muted-foreground">
-                  Education Leader & Advisory Contributor
-                </p>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-                  James is an experienced education leader and Principal of a community college in Wexford, bringing valuable perspective on school leadership, student wellbeing, and the practical challenges facing school communities in the digital age.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
         <section className="bg-secondary/20 py-12 md:py-16">
           <div className="mx-auto max-w-3xl px-6 text-center">
             <h2 className="mb-4 font-serif text-2xl font-medium text-primary">
@@ -164,14 +138,6 @@ export default function AdvisoryCouncilPage() {
             >
               Meet the PATI leadership
             </Link>
-          </div>
-        </section>
-
-        <section className="py-12 md:py-16">
-          <div className="mx-auto max-w-3xl px-6 text-center">
-            <p className="text-[15px] leading-relaxed text-muted-foreground">
-              The International Advisory Council is being developed progressively. Confirmed members will be published as appointments are completed. Members advise PATI in their individual professional capacities; membership does not imply endorsement by their employing organisations.
-            </p>
           </div>
         </section>
       </main>
