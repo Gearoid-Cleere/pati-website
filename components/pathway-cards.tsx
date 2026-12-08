@@ -69,7 +69,7 @@ export function PathwayCards() {
             How you can join
           </p>
           <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-            Join as a parent
+            Join your way
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
             Join independently, through a participating school, or through your workplace. If your
