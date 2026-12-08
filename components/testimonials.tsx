@@ -2,6 +2,9 @@ import { parentTestimonials } from "@/lib/parent-testimonials"
 
 const [featured, firstSupporting, secondSupporting] = parentTestimonials
 
+const supportingCardClass =
+  "flex h-full min-w-0 flex-col rounded-2xl border border-primary/20 bg-secondary p-8 shadow-sm"
+
 export function Testimonials() {
   return (
     <section aria-labelledby="parent-voices" className="bg-background py-24 lg:py-32">
@@ -35,23 +38,23 @@ export function Testimonials() {
           </figure>
 
           <div className="grid min-w-0 grid-cols-1 gap-6 lg:h-full lg:grid-rows-2">
-            <figure className="flex h-full min-w-0 flex-col rounded-2xl border border-border/60 bg-card p-8">
+            <figure className={supportingCardClass}>
               <blockquote className="flex-1 font-serif text-lg leading-relaxed text-foreground">
                 <p>“{firstSupporting.quote}”</p>
               </blockquote>
-              <footer className="mt-8 border-t border-border/60 pt-5">
+              <footer className="mt-8 border-t border-primary/15 pt-5">
                 <p className="font-medium text-foreground">{firstSupporting.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{firstSupporting.school}</p>
+                <p className="mt-1 text-sm text-foreground/70">{firstSupporting.school}</p>
               </footer>
             </figure>
 
-            <figure className="flex h-full min-w-0 flex-col rounded-2xl border border-border/60 bg-card p-8">
+            <figure className={supportingCardClass}>
               <blockquote className="flex-1 font-serif text-lg leading-relaxed text-foreground">
                 <p>“{secondSupporting.quote}”</p>
               </blockquote>
-              <footer className="mt-8 border-t border-border/60 pt-5">
+              <footer className="mt-8 border-t border-primary/15 pt-5">
                 <p className="font-medium text-foreground">{secondSupporting.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{secondSupporting.school}</p>
+                <p className="mt-1 text-sm text-foreground/70">{secondSupporting.school}</p>
               </footer>
             </figure>
           </div>
