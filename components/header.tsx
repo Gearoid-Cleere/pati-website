@@ -17,6 +17,7 @@ const whoWeHelpLinks = [
 const aboutLinks = [
   { href: "/about", label: "About the Institute" },
   { href: "/leadership", label: "Leadership" },
+  { href: "/advisory-council", label: "Advisory Council" },
   { href: "/research", label: "Research & Insights" },
 ]
 

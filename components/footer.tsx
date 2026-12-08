@@ -56,6 +56,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li><Link href="/about">About the Institute</Link></li>
               <li><Link href="/leadership">Leadership</Link></li>
+              <li><Link href="/advisory-council">Advisory Council</Link></li>
               <li><Link href="/research">Research & Insights</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
