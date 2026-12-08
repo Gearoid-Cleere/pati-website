@@ -4,7 +4,7 @@ const reachStatistics = [
     description: "Delivering structured parent education",
   },
   {
-    value: "Approximately 10,000 parents",
+    value: "More than 10,000 parents",
     description: "Given access through schools, direct registration and information evenings",
   },
   {
