@@ -1,5 +1,6 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { cn } from "@/lib/utils"
 
 export function RegisterShell({
   eyebrow,
@@ -7,6 +8,7 @@ export function RegisterShell({
   year,
   price,
   description,
+  balanceTitle = false,
   children,
 }: {
   eyebrow?: string
@@ -14,6 +16,7 @@ export function RegisterShell({
   year?: string
   price?: string
   description: string
+  balanceTitle?: boolean
   children: React.ReactNode
 }) {
   return (
@@ -27,7 +30,12 @@ export function RegisterShell({
                 {eyebrow}
               </p>
             ) : null}
-            <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+            <h1
+              className={cn(
+                "font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl",
+                balanceTitle && "text-balance",
+              )}
+            >
               {title}
             </h1>
             {year ? (
