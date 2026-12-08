@@ -42,7 +42,7 @@ export function WorkplaceAccessNotice({ guided = false }: { guided?: boolean }) 
           If you cannot find the link, contact the person who shared the PATI programme with you or
           contact PATI.
         </p>
-        <Button asChild variant="outline" className="h-12 px-8 text-[15px]">
+        <Button asChild variant="default" className="h-12 px-8 text-[15px]">
           <Link href="/contact">Contact PATI</Link>
         </Button>
       </div>
