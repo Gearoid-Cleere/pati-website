@@ -13,7 +13,7 @@ export default function RegisterAiTeacherPage() {
     <RegisterShell
       eyebrow="For Teachers and School Staff"
       title="Free teacher access to Parenting in the Age of AI"
-      description="Teachers and school staff in participating PATI schools can register for Parenting in the Age of AI free of charge. Complete the short form below. Zoom registration and access information will be sent separately before the programme begins, after PATI confirms your school is participating."
+      description="Teachers and school staff in participating PATI schools can register for Parenting in the Age of AI free of charge. Complete the short form below. Your confirmation email will contain the Zoom registration link for the four live evenings."
     >
       <TeacherForm offering={OFFERING_AGE_OF_AI} />
     </RegisterShell>
