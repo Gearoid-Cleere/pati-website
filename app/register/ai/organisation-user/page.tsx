@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function RegisterAiOrganisationUserPage() {
-  return <WorkplaceAccessNotice />
+  return <WorkplaceAccessNotice guided />
 }
