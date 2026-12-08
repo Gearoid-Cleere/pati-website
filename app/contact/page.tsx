@@ -36,10 +36,10 @@ export default function ContactPage() {
                   <Button size="lg" asChild className="h-auto min-h-14 px-6 py-3 text-[15px] font-medium">
                     <a href="mailto:info@parentingandtechnologyinstitute.com">Email PATI</a>
                   </Button>
-                  <p className="mt-4 text-sm text-muted-foreground">
+                  <p className="mt-4 min-w-0 text-sm text-muted-foreground">
                     <a
                       href="mailto:info@parentingandtechnologyinstitute.com"
-                      className="text-accent transition-colors hover:text-accent/80"
+                      className="[overflow-wrap:anywhere] text-accent transition-colors hover:text-accent/80"
                     >
                       info@parentingandtechnologyinstitute.com
                     </a>
@@ -62,11 +62,11 @@ export default function ContactPage() {
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                       <Mail className="h-5 w-5 text-primary" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="font-medium text-foreground">Email</h3>
                       <a
                         href="mailto:info@parentingandtechnologyinstitute.com"
-                        className="mt-1 text-accent transition-colors hover:text-accent/80"
+                        className="mt-1 [overflow-wrap:anywhere] text-accent transition-colors hover:text-accent/80"
                       >
                         info@parentingandtechnologyinstitute.com
                       </a>
@@ -181,23 +181,23 @@ export default function ContactPage() {
                 size="lg"
                 variant="secondary"
                 asChild
-                className="w-full sm:w-auto"
+                className="w-full text-primary hover:text-primary sm:w-auto"
               >
                 <Link href="/programme">Explore Programme</Link>
               </Button>
               <Button
                 size="lg"
-                variant="outline"
+                variant="secondary"
                 asChild
-                className="w-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto"
+                className="w-full text-primary hover:text-primary sm:w-auto"
               >
                 <Link href="/programme/parenting-in-the-age-of-ai#access">View parent access options</Link>
               </Button>
               <Button
                 size="lg"
-                variant="outline"
+                variant="secondary"
                 asChild
-                className="w-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto"
+                className="w-full text-primary hover:text-primary sm:w-auto"
               >
                 <Link href="/register/school">Register Your School</Link>
               </Button>
