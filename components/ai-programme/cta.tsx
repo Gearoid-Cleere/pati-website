@@ -86,25 +86,21 @@ export function AiProgrammeCta() {
 
             <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
               <p className="text-sm font-medium tracking-[0.16em] text-accent">
-                JOIN THROUGH MY SCHOOL
+                JOIN THROUGH YOUR SCHOOL
               </p>
               <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
-                Participating-school parent
+                School parent
               </h3>
               <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
                 <span className="whitespace-nowrap">€14.95</span>
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-                For parents whose school is participating in the 2026/27 PATI programme.
-              </p>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                If you already registered and paid €14.95 through an Annual Partner school for the
-                Autumn programme, you do not need to register or pay again for Spring access.
+                For parents registering through a participating school.
               </p>
               <div className="mt-6 lg:mt-auto lg:pt-6">
                 <Button asChild className={buttonClass}>
                   <Link href="/register/ai/school-parent">
-                    Register through my school <span className="whitespace-nowrap">· €14.95</span>
+                    Register through your school <span className="whitespace-nowrap">· €14.95</span>
                   </Link>
                 </Button>
               </div>
@@ -112,27 +108,36 @@ export function AiProgrammeCta() {
 
             <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
               <p className="text-sm font-medium tracking-[0.16em] text-accent">
-                JOIN THROUGH MY WORKPLACE
+                JOIN THROUGH YOUR WORKPLACE
               </p>
               <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
-                Workplace participant
+                Workplace parent
               </h3>
               <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
                 <span className="whitespace-nowrap">€24.95</span>
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-                For parents whose employer or organisation has provided a private PATI invitation.
-              </p>
-              <p className="mt-3 text-[15px] leading-relaxed text-foreground">
-                Use the organisation-specific invitation supplied by your workplace to register and
-                pay. There is no public workplace checkout.
+                For parents registering through a participating workplace or organisation.
               </p>
               <div className="mt-6 lg:mt-auto lg:pt-6">
                 <Button asChild className={buttonClass}>
-                  <Link href="/register/ai/organisation-user">How workplace access works</Link>
+                  <Link href="/register/ai/organisation-user">
+                    Register through your workplace{" "}
+                    <span className="whitespace-nowrap">· €24.95</span>
+                  </Link>
                 </Button>
               </div>
             </article>
+          </div>
+
+          <div className="mt-8 max-w-3xl border-t border-border/70 pt-6">
+            <p className="text-[15px] font-medium text-foreground">
+              Already registered through your school?
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+              If you paid €14.95 through an Annual Partner school for the Autumn programme, you do
+              not need to register or pay again.
+            </p>
           </div>
         </div>
       </section>
