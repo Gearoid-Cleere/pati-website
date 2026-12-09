@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Check } from "lucide-react"
+import { Building2, Check, School } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const benefits = [
@@ -170,40 +170,63 @@ export function AiProgrammeCta() {
         </div>
       </section>
 
-      <section aria-labelledby="ai-institutions-heading" className="bg-secondary/20 py-12 lg:py-14">
+      <section aria-labelledby="ai-institutions-heading" className="bg-secondary py-12">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <h2
-            id="ai-institutions-heading"
-            className="max-w-3xl font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
-          >
-            Offering PATI through your school or organisation?
-          </h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className="min-w-0">
-              <p className="text-[15px] leading-relaxed text-muted-foreground">
-                Schools can review the current partnership options, resources and registration
-                process on the Schools page.
+          <div className="max-w-3xl">
+            <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+              FOR SCHOOLS AND ORGANISATIONS
+            </p>
+            <h2
+              id="ai-institutions-heading"
+              className="mt-3 text-balance font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
+            >
+              Bring PATI to your community
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Give parents access to expert-led support through a PATI school or organisation
+              partnership.
+            </p>
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <article className="flex min-w-0 flex-col rounded-2xl border border-primary/20 bg-card p-5 shadow-sm sm:p-6">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                aria-hidden="true"
+              >
+                <School className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-serif text-xl font-medium tracking-tight text-foreground">
+                School partnerships
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                Explore current partnership options, parent access and resources for your school.
               </p>
-              <p className="mt-3 text-[15px]">
-                <Link href="/schools" className="font-medium text-foreground underline-offset-4 hover:underline">
-                  For Schools
-                </Link>
+              <div className="mt-6 sm:mt-auto sm:pt-6">
+                <Button asChild className={buttonClass}>
+                  <Link href="/schools">Explore school partnerships</Link>
+                </Button>
+              </div>
+            </article>
+            <article className="flex min-w-0 flex-col rounded-2xl border border-primary/20 bg-card p-5 shadow-sm sm:p-6">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                aria-hidden="true"
+              >
+                <Building2 className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-serif text-xl font-medium tracking-tight text-foreground">
+                Organisation partnerships
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                Support parents and employees through the Annual Organisation Partnership and private
+                participant access.
               </p>
-            </div>
-            <div className="min-w-0">
-              <p className="text-[15px] leading-relaxed text-muted-foreground">
-                Employers and organisations can review the Annual Organisation Partnership and
-                private employee-invitation process.
-              </p>
-              <p className="mt-3 text-[15px]">
-                <Link
-                  href="/organisations"
-                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                >
-                  For Organisations
-                </Link>
-              </p>
-            </div>
+              <div className="mt-6 sm:mt-auto sm:pt-6">
+                <Button asChild className={buttonClass}>
+                  <Link href="/organisations">Explore organisation partnerships</Link>
+                </Button>
+              </div>
+            </article>
           </div>
         </div>
       </section>
