@@ -1,6 +1,7 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ParentsHero } from "@/components/parents/hero"
+import { ParentsPresenter } from "@/components/parents/presenter"
 import { ParentsProgramme } from "@/components/parents/programme"
 import { ParentsAccess } from "@/components/parents/access"
 import { ParentsEntitlement } from "@/components/parents/entitlement"
@@ -15,6 +16,7 @@ export default function ForParentsPage() {
       <Header />
       <main className="flex-1">
         <ParentsHero />
+        <ParentsPresenter />
         <ParentsProgramme />
         <ParentsAccess />
         <ParentsEntitlement />
