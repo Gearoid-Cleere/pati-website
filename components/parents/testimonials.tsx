@@ -24,9 +24,6 @@ export function ParentsCredibility() {
           <figcaption className="mt-6 border-t border-border/70 pt-5 text-[15px] leading-relaxed">
             <span className="block font-medium text-foreground">{featured.name}</span>
             <span className="mt-1 block text-muted-foreground">{featured.school}</span>
-            <span className="mt-1 block text-muted-foreground">
-              Parent feedback from a PATI programme
-            </span>
           </figcaption>
         </figure>
       </div>
