@@ -7,7 +7,7 @@ const buttonClass =
 export function ParentsAccess() {
   return (
     <section
-      id="parent-access"
+      id="access"
       aria-labelledby="parents-access-heading"
       className="scroll-mt-24 bg-background py-12 lg:py-16"
     >

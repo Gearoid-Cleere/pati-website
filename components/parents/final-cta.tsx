@@ -19,7 +19,7 @@ export function ParentsFinalCta() {
               variant="secondary"
               className="h-auto min-h-12 w-full whitespace-normal bg-primary-foreground px-5 py-3 text-center text-[15px] leading-snug text-primary hover:bg-primary-foreground/90 sm:w-auto"
             >
-              <Link href="#parent-access">Choose how to join</Link>
+              <Link href="#access">Choose how to join</Link>
             </Button>
             <p className="mt-4 text-[15px]">
               <Link

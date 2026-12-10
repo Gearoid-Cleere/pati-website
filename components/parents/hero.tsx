@@ -27,7 +27,7 @@ export function ParentsHero() {
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button asChild className={actionClass}>
-              <Link href="#parent-access">Choose how to join</Link>
+              <Link href="#access">Choose how to join</Link>
             </Button>
             <Button asChild variant="outline" className={actionClass}>
               <Link href={AI_PROGRAMME_PATH}>Explore the programme</Link>
