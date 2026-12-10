@@ -15,8 +15,8 @@ export function FinalCta() {
             Join Parenting in the Age of AI
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-primary-foreground/90">
-            Choose the route that applies to you—register independently, through a participating
-            school, or through your workplace.
+            Choose the route that applies to you—through a participating school, through your
+            workplace, or independently.
           </p>
         </div>
         <Button

@@ -12,7 +12,7 @@ const faqs = [
   {
     question: "Which registration route should I use?",
     answer:
-      "Register independently for €79.95 if you are joining directly with PATI. Register through a participating school for €14.95. Register through your workplace for €24.95 using the private link supplied by your organisation.",
+      "Register through a participating school for €14.95. Register through your workplace for €24.95 using the private link supplied by your organisation. If neither is participating, you can register independently with PATI for €79.95.",
   },
   {
     question: "What does my registration include?",

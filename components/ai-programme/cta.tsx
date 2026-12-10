@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Building2, Check, School } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { RouteAdvocacy } from "@/components/route-advocacy"
 
 const benefits = [
   {
@@ -93,26 +94,6 @@ export function AiProgrammeCta() {
 
           <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-3">
             <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
-              <p className="text-sm font-medium tracking-[0.16em] text-accent">JOIN INDEPENDENTLY</p>
-              <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
-                Independent parent
-              </h3>
-              <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
-                <span className="whitespace-nowrap">€79.95</span>
-              </p>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-                For parents registering directly with PATI.
-              </p>
-              <div className="mt-6 lg:mt-auto lg:pt-6">
-                <Button asChild className={buttonClass}>
-                  <Link href="/register/ai/parent">
-                    Register independently <span className="whitespace-nowrap">· €79.95</span>
-                  </Link>
-                </Button>
-              </div>
-            </article>
-
-            <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
               <p className="text-sm font-medium tracking-[0.16em] text-accent">
                 JOIN THROUGH YOUR SCHOOL
               </p>
@@ -156,7 +137,30 @@ export function AiProgrammeCta() {
                 </Button>
               </div>
             </article>
+
+            <article className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+              <p className="text-sm font-medium tracking-[0.16em] text-accent">JOIN INDEPENDENTLY</p>
+              <h3 className="mt-3 font-serif text-xl font-medium tracking-tight text-foreground">
+                Independent parent
+              </h3>
+              <p className="mt-3 font-serif text-4xl font-normal tracking-tight text-foreground">
+                <span className="whitespace-nowrap">€79.95</span>
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+                For parents registering directly with PATI, including where their school or workplace
+                is not yet participating.
+              </p>
+              <div className="mt-6 lg:mt-auto lg:pt-6">
+                <Button asChild className={buttonClass}>
+                  <Link href="/register/ai/parent">
+                    Register independently <span className="whitespace-nowrap">· €79.95</span>
+                  </Link>
+                </Button>
+              </div>
+            </article>
           </div>
+
+          <RouteAdvocacy />
 
           <div className="mt-8 max-w-3xl border-t border-border/70 pt-6">
             <p className="text-[15px] font-medium text-foreground">

@@ -45,6 +45,9 @@ export function workplaceInvitationMessage(origin: string): string {
   ].join("\n")
 }
 
-export function invitationMailto(subject: string, body: string): string {
-  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+export const PATI_INVITATION_CC = "info@parentingandtechnologyinstitute.com"
+
+export function invitationMailto(subject: string, body: string, copyPati = false): string {
+  const cc = copyPati ? `&cc=${encodeURIComponent(PATI_INVITATION_CC)}` : ""
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}${cc}`
 }

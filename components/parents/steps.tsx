@@ -2,7 +2,7 @@ const steps = [
   {
     number: "1",
     title: "Choose your route",
-    text: "Join independently, through a participating school, or through your workplace.",
+    text: "Join through a participating school or workplace, or register independently if neither is participating.",
   },
   {
     number: "2",

@@ -31,8 +31,7 @@ export function ProgrammeAccess() {
             ))}
           </ul>
           <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-            The price and registration route depend on whether a parent joins independently, through
-            a participating school or through a workplace invitation.
+            Join through a participating school, through your workplace, or independently.
           </p>
           <div className="mt-6">
             <Button

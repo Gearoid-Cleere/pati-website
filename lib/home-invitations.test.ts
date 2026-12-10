@@ -90,6 +90,8 @@ describe("homepage invitation messages", () => {
     assert.match(schoolHref, /subject=Parenting%20in%20the%20Age%20of%20AI%20for%20our%20school/)
     assert.match(schoolHref, /body=Dear%20Principal/)
     assert.equal(schoolHref.includes("Share%20this%20ready-written"), false)
+    assert.equal(schoolHref.includes("&cc="), false)
+    assert.equal(schoolHref.includes("bcc="), false)
 
     const workplaceHref = invitationMailto(
       WORKPLACE_INVITATION_SUBJECT,
@@ -104,6 +106,21 @@ describe("homepage invitation messages", () => {
     assert.match(workplaceHref, /body=Dear%20Manager/)
     assert.match(workplaceHref, /info%40parentingandtechnologyinstitute.com/)
     assert.equal(workplaceHref.includes("Share%20this%20ready-written"), false)
+    assert.equal(workplaceHref.includes("&cc="), false)
+    assert.equal(workplaceHref.includes("bcc="), false)
+  })
+
+  it("adds a visible CC only when the parent chooses to copy PATI", () => {
+    const message = schoolInvitationMessage(origin)
+    const off = invitationMailto(SCHOOL_INVITATION_SUBJECT, message, false)
+    const on = invitationMailto(SCHOOL_INVITATION_SUBJECT, message, true)
+
+    assert.equal(off.includes("&cc="), false)
+    assert.equal(off.includes("bcc="), false)
+    assert.equal(on.startsWith("mailto:?subject="), true)
+    assert.equal(on.includes("bcc="), false)
+    assert.match(on, /&cc=info%40parentingandtechnologyinstitute.com$/)
+    assert.equal(on.includes(encodeURIComponent(message)), true)
   })
 
   it("uses the viewed origin for the programme information link", () => {
