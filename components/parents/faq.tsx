@@ -12,12 +12,12 @@ const faqs = [
   {
     question: "Which registration route should I use?",
     answer:
-      "Register independently for €79.95 if you are joining directly with PATI. Register through your school for €14.95 if your school is participating in the 2026/27 programme. Use your workplace invitation if your employer or organisation has supplied one.",
+      "Register independently for €79.95 if you are joining directly with PATI. Register through a participating school for €14.95. Register through your workplace for €24.95 using the private link supplied by your organisation.",
   },
   {
     question: "What does my registration include?",
     answer:
-      "It includes the Autumn Parenting the Tech-Savvy Child recordings, four live Parenting in the Age of AI evenings, the Spring programme recordings, and relevant access until 30 June 2027. The price depends on your route. The €24.95 workplace price is not available as a public checkout.",
+      "It includes the Autumn Parenting the Tech-Savvy Child recordings, the four live Parenting in the Age of AI evenings, and the Spring programme recordings. Relevant recordings and programme access remain available until 30 June 2027.",
   },
   {
     question: "What if I already paid €14.95 through my school in Autumn?",
@@ -32,12 +32,12 @@ const faqs = [
   {
     question: "How does workplace registration work?",
     answer:
-      "Use the private organisation-specific invitation supplied internally by your workplace. That link is how you register and pay. There is no public workplace checkout.",
+      "Workplace registration is €24.95 and uses the private link supplied by your participating workplace or organisation. That link is how you register and pay. The public workplace page explains how to join and does not contain a registration form.",
   },
   {
     question: "Are the sessions live and are recordings available?",
     answer:
-      "Yes. Parenting in the Age of AI is delivered live online over four Tuesday evenings, beginning 19 January 2027 at 7:00pm Ireland time. Recordings are included with registration.",
+      "Yes. Parenting in the Age of AI is live online on Tuesday 19 January, Tuesday 26 January, Tuesday 2 February and Tuesday 9 February 2027, at 7:00pm Ireland time. Recordings are included with registration.",
   },
   {
     question: "How long will I have access?",
@@ -67,10 +67,10 @@ export function ParentsFaq() {
               value={`item-${index}`}
               className="rounded-xl border border-border/60 bg-card px-5"
             >
-              <AccordionTrigger className="py-4 text-left text-[15px] font-medium text-foreground hover:no-underline">
+              <AccordionTrigger className="min-h-11 items-center py-3.5 text-left text-[15px] font-medium text-foreground hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="pb-4 text-[15px] leading-relaxed text-muted-foreground">
+              <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">
                 {faq.answer}
                 {faq.schoolLink ? (
                   <>

@@ -3,31 +3,32 @@ import { parentTestimonials } from "@/lib/parent-testimonials"
 const featured = parentTestimonials.find((testimonial) => testimonial.name === "Fionnuala")
 
 export function ParentsCredibility() {
+  if (!featured) return null
+
   return (
-    <section aria-labelledby="parents-credibility-heading" className="bg-secondary/20 py-12 lg:py-16">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-8 lg:grid-cols-2 lg:items-start lg:gap-12 lg:px-12">
-        <div className="min-w-0 max-w-xl">
-          <h2
-            id="parents-credibility-heading"
-            className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
-          >
-            Who leads the programme
-          </h2>
-          <p className="mt-4 font-serif text-xl font-medium text-foreground">Dr Richard Hogan</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-            Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).
+    <section aria-labelledby="parents-testimonial-heading" className="bg-background py-12">
+      <div className="mx-auto max-w-3xl px-6 sm:px-8">
+        <h2
+          id="parents-testimonial-heading"
+          className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]"
+        >
+          FROM PATI PARENTS
+        </h2>
+        <figure className="mt-6 rounded-2xl border border-primary/20 bg-card px-6 py-7 shadow-sm sm:px-10 sm:py-9">
+          <p className="font-serif text-6xl leading-none text-primary/25" aria-hidden="true">
+            “
           </p>
-        </div>
-        {featured ? (
-          <figure className="min-w-0 max-w-xl">
-            <blockquote className="text-lg leading-relaxed text-foreground">“{featured.quote}”</blockquote>
-            <figcaption className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              <span className="block font-medium text-foreground">{featured.name}</span>
-              <span className="mt-1 block">{featured.school}</span>
-              <span className="mt-1 block">Parent feedback from a PATI programme</span>
-            </figcaption>
-          </figure>
-        ) : null}
+          <blockquote className="mt-2 font-serif text-[1.65rem] font-normal leading-snug tracking-tight text-foreground sm:text-[1.85rem]">
+            “{featured.quote}”
+          </blockquote>
+          <figcaption className="mt-6 border-t border-border/70 pt-5 text-[15px] leading-relaxed">
+            <span className="block font-medium text-foreground">{featured.name}</span>
+            <span className="mt-1 block text-muted-foreground">{featured.school}</span>
+            <span className="mt-1 block text-muted-foreground">
+              Parent feedback from a PATI programme
+            </span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
