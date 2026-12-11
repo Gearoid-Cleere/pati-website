@@ -1,27 +1,29 @@
-const pack = [
+import { Check } from "lucide-react"
+
+const groups = [
   {
-    title: "Parent programme",
-    text: "Live expert-led parent education, with relevant recordings available until 30 June 2027.",
+    title: "School launch information",
+    items: [
+      "Programme overview and four-evening schedule",
+      "Parent registration link",
+      "Eligible teacher and staff registration link",
+    ],
   },
   {
-    title: "Principal’s communications pack",
-    text: "Ready-to-use email, newsletter and school-app wording, together with clear registration instructions.",
+    title: "Ready-to-share parent communications",
+    items: [
+      "Ready-written communications for your parent community",
+      "Registration instructions parents can follow",
+      "Materials the school shares through its own channels",
+    ],
   },
   {
-    title: "Family resources",
-    text: "Practical guidance and supporting materials that schools can share with parents.",
-  },
-  {
-    title: "Staff access",
-    text: "Eligible teachers and staff receive programme access at no additional cost within the applicable partnership.",
-  },
-  {
-    title: "Parents’ Association pack",
-    text: "Concise programme information and ready-to-share materials for introducing PATI to the parent community.",
-  },
-  {
-    title: "Board summary",
-    text: "A short overview of the programme, its purpose and how the school is supporting parent education.",
+    title: "Participant joining and access",
+    items: [
+      "Registration confirmation",
+      "Live-session access, sent directly to registered participants",
+      "Relevant programme recordings through 30 June 2027",
+    ],
   },
 ]
 
@@ -31,24 +33,34 @@ export function SchoolsIncluded() {
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
           <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
-            YOUR SCHOOL PARTNERSHIP PACK
+            WHAT YOUR SCHOOL RECEIVES
           </p>
           <h2
             id="school-pack-heading"
             className="mt-3 text-balance font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
           >
-            Everything ready to share
+            Everything ready to launch the programme
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            PATI gives your school the programme access, communications and supporting materials
-            needed to introduce the partnership to its community.
+            PATI provides the practical information and ready-written communications your school
+            needs to introduce the programme and share access with parents and staff.
           </p>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {pack.map((item) => (
-            <article key={item.title} className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
-              <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">{item.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{item.text}</p>
+        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-3">
+          {groups.map((group) => (
+            <article
+              key={group.title}
+              className="flex h-full min-w-0 flex-col rounded-2xl border border-primary/20 bg-card p-5 shadow-sm sm:p-6"
+            >
+              <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">{group.title}</h3>
+              <ul className="mt-4 space-y-3">
+                {group.items.map((item) => (
+                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>

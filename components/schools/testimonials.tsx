@@ -12,7 +12,7 @@ export function SchoolsTestimonials() {
           id="school-testimonials"
           className="text-sm font-medium tracking-[0.16em] text-primary-foreground sm:tracking-[0.18em]"
         >
-          FROM PATI SCHOOLS
+          FROM PATI PARENTS
         </h2>
         <figure className="mt-6">
           <p className="font-serif text-6xl leading-none text-primary-foreground/35" aria-hidden="true">

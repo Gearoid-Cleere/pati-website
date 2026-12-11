@@ -36,7 +36,7 @@ const faqs = [
   {
     question: "What does the school need to do?",
     answer:
-      "Choose the partnership, nominate a contact, and share the materials PATI supplies through the school’s existing channels. The school helps parents find the school-access route and can encourage eligible staff to register. No programme administration or technology expertise is required.",
+      "PATI manages programme delivery, participant registration, joining information and recordings. Your school registers and shares the supplied materials with parents and staff; no specialist programme administration or technology expertise is required.",
   },
   {
     question: "What do the Parents’ Association and Board receive?",

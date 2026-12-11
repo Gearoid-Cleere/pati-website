@@ -13,12 +13,12 @@ export function SchoolsHero() {
             id="schools-hero-heading"
             className="mt-4 text-balance font-serif text-[2rem] font-normal leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-5xl"
           >
-            Bring expert parent education to your school—without adding to staff workload
+            Bring expert parent education to your school
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             The current route for a new school is the January 2027 Parenting in the Age of AI
-            programme. PATI provides the programme, communications and access; your school shares
-            them with its community.
+            programme. PATI provides the programme, communications and administration, so your
+            school can support parents without creating another programme for you to manage.
           </p>
           <div className="mt-6">
             <Button asChild className="h-11 px-6 text-[15px]">
