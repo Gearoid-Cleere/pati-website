@@ -17,7 +17,7 @@ const faqs = [
   {
     question: "Why does each participant also pay €24.95?",
     answer:
-      "The organisation payment establishes the partnership. The €24.95 registration is that parent’s own programme access. They pay PATI directly through the private invitation. The organisation does not collect it.",
+      "The organisation payment establishes the partnership. Participation is optional. Each employee parent who chooses to join pays €24.95 to PATI through the private link. The organisation does not pay or collect those individual registrations.",
   },
   {
     question: "What does the participant receive?",
@@ -27,7 +27,7 @@ const faqs = [
   {
     question: "What does the organisation need to do?",
     answer:
-      "Register, pay by card or request an invoice, and share the invitation and materials PATI supplies. No programme design, speaker sourcing or participant-payment collection is required.",
+      "Register the organisation and pay by card or request an invoice. Once payment or approval is confirmed, share the private participant link PATI provides. PATI manages individual registration, joining information, programme access and recordings.",
   },
   {
     question: "What does PATI manage?",
@@ -93,7 +93,7 @@ export function OrganisationsFaq() {
               value={`item-${index}`}
               className="rounded-xl border border-border/60 bg-card px-6"
             >
-              <AccordionTrigger className="py-5 text-left font-medium text-foreground hover:no-underline">
+              <AccordionTrigger className="min-h-11 items-center py-4 text-left font-medium text-foreground hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">

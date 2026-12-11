@@ -10,8 +10,8 @@ export function OrganisationsFinalCta() {
             Ready to support the parents in your organisation?
           </h2>
           <p className="mt-3 text-base leading-relaxed text-primary-foreground/90 sm:text-lg">
-            Register your organisation once and PATI will guide you through the employee invitation
-            and programme rollout.
+            Register your organisation. PATI prepares your private registration route after payment
+            or approval is confirmed.
           </p>
           <div className="mt-6">
             <Button
@@ -19,9 +19,7 @@ export function OrganisationsFinalCta() {
               variant="secondary"
               className="h-auto min-h-12 w-full whitespace-normal bg-primary-foreground px-5 py-3 text-center text-[15px] leading-snug text-primary hover:bg-primary-foreground/90 sm:w-auto"
             >
-              <Link href="/register/organisation">
-                Register your organisation <span className="whitespace-nowrap">· €999.95</span>
-              </Link>
+              <Link href="/register/organisation">Register your organisation · €999.95</Link>
             </Button>
             <p className="mt-4 text-[15px] text-primary-foreground/90">
               <Link href="/contact" className="font-medium text-primary-foreground underline-offset-4 hover:underline">
