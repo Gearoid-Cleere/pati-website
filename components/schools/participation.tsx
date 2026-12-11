@@ -20,7 +20,7 @@ export function SchoolsParticipation() {
   return (
     <section aria-labelledby="school-steps" className="bg-secondary py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+        <p className="text-sm font-medium tracking-[0.16em] text-primary sm:tracking-[0.18em]">
           HOW IT WORKS
         </p>
         <h2

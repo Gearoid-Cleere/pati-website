@@ -6,7 +6,7 @@ export function SchoolsHero() {
     <section aria-labelledby="schools-hero-heading" className="bg-background">
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-12 sm:px-8 lg:px-12 lg:pb-10 lg:pt-16">
         <div className="max-w-3xl">
-          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+          <p className="text-sm font-medium tracking-[0.16em] text-primary sm:tracking-[0.18em]">
             FOR SCHOOLS · ACADEMIC YEAR 2026/27
           </p>
           <h1

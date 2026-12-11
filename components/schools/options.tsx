@@ -55,7 +55,7 @@ export function SchoolsOptions({ midYearCheckoutReady }: { midYearCheckoutReady:
         </p>
 
         <article className="mt-6 min-w-0 rounded-2xl border border-primary/40 bg-card p-6 shadow-sm sm:p-8 lg:p-10">
-          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+          <p className="text-sm font-medium tracking-[0.16em] text-primary sm:tracking-[0.18em]">
             CURRENT SCHOOL OFFER
           </p>
           <h3 className="mt-4 max-w-3xl text-balance font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">

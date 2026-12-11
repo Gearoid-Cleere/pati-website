@@ -32,7 +32,7 @@ export function SchoolsIncluded() {
     <section id="included" aria-labelledby="school-pack-heading" className="bg-background py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
-          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+          <p className="text-sm font-medium tracking-[0.16em] text-primary sm:tracking-[0.18em]">
             WHAT YOUR SCHOOL RECEIVES
           </p>
           <h2
