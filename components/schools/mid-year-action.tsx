@@ -12,8 +12,10 @@ export function MidYearSchoolAction({
   const noteId = tone === "card" ? "mid-year-registration-note" : "mid-year-registration-note-close"
   const buttonClass =
     tone === "band"
-      ? "h-auto min-h-12 w-full whitespace-normal border-primary-foreground/40 bg-transparent px-5 py-3 text-center text-[15px] leading-snug text-primary-foreground"
-      : "h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-center text-[15px] leading-snug"
+      ? "h-auto min-h-12 w-full whitespace-normal bg-primary-foreground px-5 py-3 text-center text-[15px] leading-snug text-primary hover:bg-primary-foreground/90 focus-visible:ring-primary-foreground"
+      : "h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-center text-[15px] leading-snug sm:w-auto"
+
+  const label = <>Register your school · {MID_YEAR_SCHOOL_PRICE_LABEL}</>
 
   if (!ready) {
     return (
@@ -22,11 +24,10 @@ export function MidYearSchoolAction({
           type="button"
           disabled
           aria-describedby={noteId}
-          variant="outline"
+          variant={tone === "band" ? "secondary" : "default"}
           className={buttonClass}
         >
-          Register your school{" "}
-          <span className="whitespace-nowrap">· {MID_YEAR_SCHOOL_PRICE_LABEL}</span>
+          {label}
         </Button>
         <p
           id={noteId}
@@ -42,27 +43,18 @@ export function MidYearSchoolAction({
     )
   }
 
-  const link = (
-    <Link href="/register/ai/school">
-      Register your school{" "}
-      <span className="whitespace-nowrap">· {MID_YEAR_SCHOOL_PRICE_LABEL}</span>
-    </Link>
-  )
+  const link = <Link href="/register/ai/school">{label}</Link>
 
   if (tone === "band") {
     return (
-      <Button
-        asChild
-        variant="outline"
-        className={`${buttonClass} hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:ring-primary-foreground`}
-      >
+      <Button asChild variant="secondary" className={buttonClass}>
         {link}
       </Button>
     )
   }
 
   return (
-    <Button asChild variant="outline" className={buttonClass}>
+    <Button asChild className={buttonClass}>
       {link}
     </Button>
   )

@@ -2,7 +2,7 @@ const steps = [
   {
     number: "1",
     title: "Choose your partnership",
-    text: "Register for the Spring offer or the complete academic-year partnership.",
+    text: "Join the current January programme, or review the full-year partnership.",
   },
   {
     number: "2",

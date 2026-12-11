@@ -1,30 +1,40 @@
 import Link from "next/link"
 import { Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { MidYearSchoolAction } from "@/components/schools/mid-year-action"
 
-const springIncludes = [
-  "Four live parent-education evenings",
-  "Ready-to-share school communications",
-  "Spring family resources",
-  "Eligible staff access at no additional cost",
-  "Relevant recordings available until 30 June 2027",
+const currentOffer = [
+  "Parenting in the Age of AI",
+  "January 2027 live programme",
+  "Parents register for €14.95",
+  "Eligible teachers and school staff receive free access",
+  "Best route for a new school joining now",
 ]
 
-const fullYearIncludes = [
-  "Autumn and Spring live parent series",
-  "Full-year communications and family resources",
-  "Staff access across both programmes",
-  "Parents’ Association and Board materials",
-  "Feedback and end-of-year review",
+const annualPartnership = [
+  "Both 2026/27 PATI programmes",
+  "Relevant programme recordings",
+  "Wider academic-year partnership access through 30 June 2027",
+  "Existing annual partners retain their full partnership benefits",
 ]
 
-function InclusionList({ items }: { items: string[] }) {
+function ComparisonList({
+  items,
+  muted = false,
+}: {
+  items: string[]
+  muted?: boolean
+}) {
   return (
-    <ul className="mt-6 space-y-3">
+    <ul className="mt-4 space-y-3">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground">
-          <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        <li
+          key={item}
+          className={`flex gap-3 text-[15px] leading-relaxed ${muted ? "text-muted-foreground" : "text-foreground"}`}
+        >
+          <Check
+            className={`mt-0.5 h-4 w-4 shrink-0 ${muted ? "text-muted-foreground" : "text-accent"}`}
+            aria-hidden="true"
+          />
           <span>{item}</span>
         </li>
       ))}
@@ -44,63 +54,57 @@ export function SchoolsOptions({ midYearCheckoutReady }: { midYearCheckoutReady:
           register or pay again.
         </p>
 
-        <div className="mt-6 grid min-w-0 items-stretch gap-5 lg:grid-cols-2">
-          <article className="flex h-full min-w-0 flex-col rounded-2xl border border-primary/40 bg-primary/[0.035] p-7 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
-                JOIN FOR SPRING
-              </p>
-              <span className="inline-flex rounded-full border border-primary/25 bg-background px-2.5 py-1 text-[11px] font-medium tracking-[0.14em] text-primary">
-                CURRENT SPRING OFFER
-              </span>
-            </div>
-            <h3 className="mt-4 text-balance font-serif text-3xl font-medium tracking-tight text-foreground">
-              Mid-Year School Partnership
-            </h3>
-            <p className="mt-4 font-serif text-5xl font-normal tracking-tight text-foreground">€199.95</p>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-              Bring the live Parenting in the Age of AI series to your school community during
-              Spring 2027.
-            </p>
-            <InclusionList items={springIncludes} />
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-foreground">
-              Parents register individually for €14.95 and receive the Autumn recordings together
-              with the live Spring series and its recordings.
-            </p>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-foreground">
-              <span className="font-medium">Best for: </span>
-              Schools looking for an immediate, low-administration way to support parents this
-              Spring.
-            </p>
-            <div className="mt-auto pt-8">
-              <MidYearSchoolAction ready={midYearCheckoutReady} tone="card" />
-            </div>
-          </article>
+        <article className="mt-6 min-w-0 rounded-2xl border border-primary/40 bg-card p-6 shadow-sm sm:p-8 lg:p-10">
+          <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
+            CURRENT SCHOOL OFFER
+          </p>
+          <h3 className="mt-4 max-w-3xl text-balance font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+            Join Parenting in the Age of AI
+          </h3>
+          <p className="mt-4 font-serif text-5xl font-normal tracking-tight text-foreground">€199.95</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground">
+            Give your school community access to the January 2027 Parenting in the Age of AI
+            programme. Parents register individually for €14.95, and eligible teachers and school
+            staff receive free access.
+          </p>
+          <div className="mt-8">
+            <MidYearSchoolAction ready={midYearCheckoutReady} tone="card" />
+          </div>
+        </article>
 
-          <article className="flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card p-7 sm:p-8">
-            <p className="text-sm font-medium tracking-[0.16em] text-accent sm:tracking-[0.18em]">
-              JOIN FROM AUTUMN
-            </p>
-            <h3 className="mt-4 text-balance font-serif text-3xl font-medium tracking-tight text-foreground">
-              Full Academic Year Partnership
+        <aside className="mt-4 min-w-0 rounded-2xl border border-border bg-background px-6 py-6 sm:px-8 sm:py-7">
+          <p className="text-xs font-medium tracking-[0.16em] text-muted-foreground sm:tracking-[0.18em]">
+            FULL ACADEMIC-YEAR PARTNERSHIP
+          </p>
+          <h3 className="mt-3 text-balance font-serif text-2xl font-normal tracking-tight text-foreground">
+            2026/27 Annual School Partnership
+          </h3>
+          <p className="mt-3 font-serif text-3xl font-normal tracking-tight text-foreground">€499.95</p>
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
+            The full-year partnership covers both PATI parent programmes across the 2026/27 academic
+            year, together with the relevant recordings and wider partnership access through 30 June
+            2027.
+          </p>
+          <Link
+            href="/register/school"
+            className="mt-4 inline-flex min-h-11 items-center rounded-md text-[15px] font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            Annual partnership registration
+          </Link>
+        </aside>
+
+        <div className="mt-5 grid min-w-0 gap-4 lg:grid-cols-2">
+          <article className="min-w-0 rounded-2xl border border-primary/25 bg-card p-6">
+            <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">
+              €199.95 current programme access
             </h3>
-            <p className="mt-4 font-serif text-5xl font-normal tracking-tight text-foreground">€499.95</p>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-              The complete PATI partnership for Academic Year 2026/27.
-            </p>
-            <InclusionList items={fullYearIncludes} />
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-foreground">
-              <span className="font-medium">Best for: </span>
-              Schools participating across the complete 2026/27 academic year.
-            </p>
-            <div className="mt-auto pt-8">
-              <Button asChild variant="outline" className="h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-center text-[15px] leading-snug">
-                <Link href="/register/school">
-                  Start the Full Academic Year Partnership{" "}
-                  <span className="whitespace-nowrap">· €499.95</span>
-                </Link>
-              </Button>
-            </div>
+            <ComparisonList items={currentOffer} />
+          </article>
+          <article className="min-w-0 rounded-2xl border border-border bg-background p-6">
+            <h3 className="font-serif text-xl font-normal tracking-tight text-foreground">
+              €499.95 annual partnership
+            </h3>
+            <ComparisonList items={annualPartnership} muted />
           </article>
         </div>
 

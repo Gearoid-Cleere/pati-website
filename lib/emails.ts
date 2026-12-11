@@ -710,7 +710,7 @@ function annualSchoolEmail(session: Stripe.Checkout.Session) {
       "",
       `Your annual school registration payment of ${formatAmount(session)} has been received. Stripe will also send a payment receipt to this email address.`,
       "",
-      "This €499.95 registration is your school's annual registration with PATI. It includes both Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
+      "This €499.95 registration is your school's 2026/27 Annual School Partnership with PATI. It includes both Parenting the Tech-Savvy Child and Parenting in the Age of AI.",
       "",
       "PATI will send your January school-parent registration link and your January teacher access link separately.",
       "",
