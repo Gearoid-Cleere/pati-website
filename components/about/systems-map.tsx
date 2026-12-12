@@ -191,52 +191,72 @@ export function AboutSystemsMap() {
         </figcaption>
       </figure>
 
-      {/* Mobile: stacked layers (outer → centre), not a mini diagram */}
+      {/* Mobile: nested map — outer environment surrounds the inner systems */}
       <figure className="md:hidden">
-        <ol className="mx-auto max-w-md space-y-4 border-l-2 border-border pl-5 text-sm leading-relaxed">
-          <li>
-            <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Outer environment
-            </span>
-            <p className="mt-1 font-medium text-foreground">Technology, social media and AI</p>
-          </li>
-          <li>
-            <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Wider system
-            </span>
-            <p className="mt-1 text-foreground">Society, culture and policy</p>
-          </li>
-          <li>
-            <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Connected systems
-            </span>
-            <ul className="mt-2 space-y-1.5 text-foreground">
-              <li className={patiEmphasis.has("School") ? "font-medium text-primary" : undefined}>
-                School
-              </li>
-              <li
-                className={
-                  patiEmphasis.has("Workplace support for parents")
-                    ? "font-medium text-primary"
-                    : undefined
-                }
-              >
-                Workplace support for parents
-              </li>
-              <li>Community</li>
-            </ul>
-          </li>
-          <li className="border-l-4 border-primary pl-3">
-            <span className="text-xs font-medium uppercase tracking-wide text-primary">
-              First surrounding system
-            </span>
-            <p className="mt-1 text-base font-semibold text-foreground">Parents and family</p>
-          </li>
-          <li className="border-l-4 border-primary pl-3">
-            <span className="text-xs font-medium uppercase tracking-wide text-primary">Centre</span>
-            <p className="mt-1 text-base font-semibold text-foreground">Children and young people</p>
-          </li>
-        </ol>
+        <div className="mx-auto max-w-sm rounded-[1.75rem] border border-dashed border-border bg-background px-3 pb-4 pt-3">
+          <p className="text-center text-xs font-medium leading-snug text-muted-foreground">
+            Technology, social media and AI
+          </p>
+          <div className="mt-2 rounded-[1.35rem] border border-border bg-[oklch(0.97_0.01_195/0.7)] px-3 pb-4 pt-3">
+            <p className="text-center text-xs leading-snug text-foreground">Society, culture and policy</p>
+            <div className="mt-3 grid grid-cols-2">
+              <div className="flex flex-col items-center">
+                <p className="rounded-full border border-primary/40 bg-background px-3 py-1.5 text-center text-xs font-medium text-primary">
+                  School
+                </p>
+                <svg
+                  aria-hidden="true"
+                  className="h-7 w-full text-border"
+                  viewBox="0 0 100 28"
+                  preserveAspectRatio="none"
+                >
+                  <line
+                    x1="50"
+                    y1="0"
+                    x2="100"
+                    y2="28"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
+              <div className="flex flex-col items-center">
+                <p className="rounded-full border border-border bg-background px-3 py-1.5 text-center text-xs text-foreground">
+                  Community
+                </p>
+                <svg
+                  aria-hidden="true"
+                  className="h-7 w-full text-border"
+                  viewBox="0 0 100 28"
+                  preserveAspectRatio="none"
+                >
+                  <line
+                    x1="50"
+                    y1="0"
+                    x2="0"
+                    y2="28"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div className="relative z-10 mx-auto -mt-px flex w-[10.75rem] flex-col items-center rounded-full border-2 border-primary bg-[oklch(0.95_0.025_195/0.96)] px-3 pb-4 pt-3">
+              <p className="text-center text-[13px] font-semibold leading-tight text-primary">
+                Parents and family
+              </p>
+              <p className="mt-2 flex h-[6.75rem] w-[6.75rem] items-center justify-center rounded-full bg-primary px-2.5 text-center text-xs font-medium leading-tight text-primary-foreground">
+                Children and young people
+              </p>
+            </div>
+            <div aria-hidden="true" className="mx-auto h-5 w-px bg-border" />
+            <p className="mx-auto max-w-[15rem] rounded-2xl border border-primary/40 bg-background px-3 py-1.5 text-center text-xs font-medium leading-snug text-primary">
+              Workplace support for parents
+            </p>
+          </div>
+        </div>
         <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
           PATI builds informed, practical support across the systems closest to families.
         </figcaption>

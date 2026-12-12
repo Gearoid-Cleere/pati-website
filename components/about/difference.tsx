@@ -1,21 +1,31 @@
-const principles = [
+import { BookOpenCheck, HouseHeart, RefreshCw, SlidersHorizontal, type LucideIcon } from "lucide-react"
+
+const principles: readonly {
+  title: string
+  text: string
+  icon: LucideIcon
+}[] = [
   {
     title: "Accessible",
     text: "Complex digital issues are explained clearly and in manageable steps.",
+    icon: BookOpenCheck,
   },
   {
     title: "Current",
     text: "PATI’s programmes respond to the technologies, platforms and AI tools shaping family life now.",
+    icon: RefreshCw,
   },
   {
     title: "Practical",
     text: "The work goes into the detail of apps, features, parental controls, boundaries and decisions parents encounter at home.",
+    icon: SlidersHorizontal,
   },
   {
     title: "Grounded in family life",
     text: "PATI is led by parents as well as specialists. Its work reflects the realities, uncertainties and decisions families face every day.",
+    icon: HouseHeart,
   },
-] as const
+]
 
 export function AboutDifference() {
   return (
@@ -43,6 +53,9 @@ export function AboutDifference() {
               key={item.title}
               className="rounded-2xl border border-border bg-card p-6 text-left shadow-sm"
             >
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10">
+                <item.icon className="h-5 w-5 text-primary" strokeWidth={1.5} aria-hidden="true" />
+              </div>
               <h3 className="font-serif text-xl text-foreground">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {item.text}
