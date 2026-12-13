@@ -7,16 +7,14 @@ export function AboutSystemsMap() {
   return (
     <div className="mt-10 overflow-x-hidden">
       <figure className="mx-auto w-full">
-        <div className="rounded-2xl bg-[rgb(253,246,237)] p-2 sm:p-3">
-          <Image
-            src="/images/about/pati-systems-framework.png"
-            alt={frameworkAlt}
-            width={1254}
-            height={1254}
-            sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) calc(100vw - 4rem), min(1184px, calc(100vw - 6rem))"
-            className="mx-auto h-auto w-full"
-          />
-        </div>
+        <Image
+          src="/images/about/pati-systems-framework.png"
+          alt={frameworkAlt}
+          width={1254}
+          height={1254}
+          sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) calc(100vw - 4rem), 920px"
+          className="mx-auto h-auto w-full max-w-[920px]"
+        />
         <div className="mt-1 flex justify-center md:hidden">
           <a
             href="/images/about/pati-systems-framework.png"
