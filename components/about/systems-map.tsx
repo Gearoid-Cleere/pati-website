@@ -1,7 +1,7 @@
 import Image from "next/image"
 
 const frameworkAlt =
-  "Concentric systems framework with children and young people at the centre, surrounded by parents and family; school, workplace and community; society, culture and policy; and technology, social media and AI."
+  "Concentric systems framework with children and teens at the centre, surrounded by parents and family; school, workplace and community; society, culture and policy; and technology, social media and artificial intelligence."
 
 export function AboutSystemsMap() {
   return (
