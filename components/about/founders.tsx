@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
 
 const portraitClass =
   "aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-center shadow-sm"
@@ -67,10 +67,14 @@ export function AboutFounders() {
           </article>
         </div>
 
-        <div className="mt-12 text-center">
-          <Button asChild variant="outline" className="h-11 px-6 text-[15px]">
-            <Link href="/leadership">Meet the leadership</Link>
-          </Button>
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/leadership"
+            className="inline-flex min-h-11 items-center justify-center rounded-md px-3 text-[15px] font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            More about PATI leadership
+            <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
