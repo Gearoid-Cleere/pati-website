@@ -118,8 +118,11 @@ export function SchoolsOptions({ midYearCheckoutReady }: { midYearCheckoutReady:
             parent community.
           </p>
           <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-foreground">
-            The school partnership equips the school and its staff. The €14.95 parent registration
-            provides each parent with individual programme and recording access.
+            The school purchases the partnership. Each parent registers separately with PATI for
+            €14.95, and the school does not collect that payment. A Mid-Year School Partnership
+            covers the live Spring series. A Full Academic Year Partnership covers both 2026/27
+            programmes. Entitled access continues until 30 June 2027. Schools can pay by card or
+            request an invoice.
           </p>
         </div>
       </div>
