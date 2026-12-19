@@ -1,24 +1,24 @@
 const steps = [
   {
     number: "1",
-    title: "Register your organisation",
-    text: "Pay €999.95 by card or request an invoice for the Organisation Partnership.",
+    title: "Establish the partnership",
+    text: "Register your organisation by card or request an invoice.",
   },
   {
     number: "2",
-    title: "Receive your private access route",
-    text: "Once payment or approval is confirmed, PATI prepares your organisation-specific registration link and the information your team needs to introduce it internally.",
+    title: "Receive the private route",
+    text: "PATI prepares the organisation-specific route and the information needed to introduce it internally.",
   },
   {
     number: "3",
     title: "Share it with your people",
-    text: "Participating employee parents register for €24.95, and PATI manages their joining information, programme access and recordings.",
+    text: "Employees choose whether to participate, while PATI manages their registration, communication and programme access.",
   },
 ]
 
 export function OrganisationsHowItWorks() {
   return (
-    <section aria-labelledby="organisation-steps-heading" className="bg-secondary py-12 lg:py-16">
+    <section aria-labelledby="organisation-steps-heading" className="bg-secondary py-10 lg:py-12">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <p className="text-sm font-medium tracking-[0.16em] text-primary sm:tracking-[0.18em]">
           HOW IT WORKS
@@ -29,23 +29,24 @@ export function OrganisationsHowItWorks() {
         >
           Straightforward for your organisation
         </h2>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Establish the partnership, share the private route with your people, and PATI manages the
-          participant journey.
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Establish the partnership, receive the private route, and share it with your people.
         </p>
-        <ol className="mt-8 grid items-stretch gap-4 lg:grid-cols-3">
+        <ol className="mt-6 grid items-stretch gap-4 lg:mt-8 lg:grid-cols-3">
           {steps.map((step) => (
             <li
               key={step.number}
-              className="flex h-full min-w-0 flex-col rounded-2xl border border-primary/20 bg-card p-5 shadow-sm sm:p-6"
+              className="flex h-full min-w-0 gap-4 rounded-2xl border border-primary/20 bg-card p-5 lg:flex-col lg:p-6"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary font-serif text-lg text-primary-foreground">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary font-serif text-lg text-primary-foreground">
                 {step.number}
               </span>
-              <h3 className="mt-4 font-serif text-xl font-medium tracking-tight text-foreground">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{step.text}</p>
+              <div className="min-w-0">
+                <h3 className="font-serif text-xl font-medium tracking-tight text-foreground lg:mt-4">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>

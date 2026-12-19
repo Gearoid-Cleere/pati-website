@@ -1,15 +1,20 @@
+import { BookOpenCheck, ClipboardCheck, HouseHeart } from "lucide-react"
+
 const points = [
   {
-    title: "Relevant family support",
-    text: "Help working parents navigate questions about technology, boundaries, online life and AI with greater confidence.",
+    icon: HouseHeart,
+    title: "Practical family support",
+    text: "Help working parents navigate AI, technology, boundaries and online family life with greater confidence.",
   },
   {
-    title: "An expert-led wellbeing benefit",
-    text: "Add structured parent education to your employee-wellbeing offer, led by an experienced family psychotherapist.",
+    icon: BookOpenCheck,
+    title: "Expert-led guidance",
+    text: "Give employees access to structured parent education led by an experienced family psychotherapist.",
   },
   {
-    title: "Straightforward to introduce",
-    text: "Share one private registration route internally. PATI manages individual registration, joining information, programme access and recordings.",
+    icon: ClipboardCheck,
+    title: "Straightforward for your team",
+    text: "Introduce one private participant route while PATI manages registration, communication, delivery and recordings.",
   },
 ]
 
@@ -24,19 +29,23 @@ export function OrganisationsValue() {
           id="organisation-value-heading"
           className="mt-3 max-w-3xl text-balance font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl"
         >
-          Practical support for working parents
+          A meaningful benefit for employees who are parents
         </h2>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Give employees who are parents access to credible, expert-led guidance on the technology
-          and AI issues affecting family life.
-        </p>
-        <ul className="mt-6 grid gap-x-10 gap-y-5 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-5 lg:grid-cols-3 lg:gap-8">
           {points.map((point) => (
-            <li key={point.title} className="min-w-0">
-              <h3 className="font-serif text-lg font-medium tracking-tight text-foreground">
-                {point.title}
-              </h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{point.text}</p>
+            <li key={point.title} className="flex min-w-0 gap-4 lg:flex-col lg:gap-0">
+              <span
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                aria-hidden="true"
+              >
+                <point.icon className="h-5 w-5" strokeWidth={1.5} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-serif text-xl font-medium tracking-tight text-foreground lg:mt-3">
+                  {point.title}
+                </h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{point.text}</p>
+              </div>
             </li>
           ))}
         </ul>
