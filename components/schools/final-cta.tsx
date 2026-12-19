@@ -10,14 +10,14 @@ export function SchoolsFinalCta({ midYearCheckoutReady }: { midYearCheckoutReady
             Ready to bring PATI to your school?
           </h2>
           <p className="mt-3 text-base leading-relaxed text-primary-foreground/90 sm:text-lg">
-            Join the current school offer. PATI will guide your school through the next steps.
+            PATI will guide your school through the next steps.
           </p>
         </div>
         <div className="flex w-full min-w-0 shrink-0 flex-col items-start gap-1 sm:max-w-sm lg:w-96">
           <MidYearSchoolAction ready={midYearCheckoutReady} tone="band" />
           <Link
             href="/register/school"
-            className="inline-flex min-h-11 items-center rounded-md text-[15px] text-primary-foreground/90 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            className="inline-flex min-h-11 items-center rounded-md text-[15px] text-primary-foreground/80 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
             Annual partnership registration
           </Link>

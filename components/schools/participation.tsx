@@ -2,17 +2,17 @@ const steps = [
   {
     number: "1",
     title: "Register your school",
-    text: "Pay €199.95 by card or request an invoice for the January 2027 programme.",
+    text: "Choose the partnership that applies to your school and pay by card or request an invoice.",
   },
   {
     number: "2",
-    title: "Share access with your community",
-    text: "PATI provides the information your school needs to share. Parents register for €14.95, while eligible teachers and school staff receive free access.",
+    title: "Share the invitation",
+    text: "Use the information provided by PATI to invite parents and eligible staff.",
   },
   {
     number: "3",
     title: "PATI delivers the programme",
-    text: "Families join the four live online evenings and receive access to the relevant recordings through 30 June 2027.",
+    text: "PATI manages participant registration, programme access, delivery and recordings.",
   },
 ]
 
@@ -30,8 +30,7 @@ export function SchoolsParticipation() {
           Joining your school is straightforward
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Register your school, share access with your community, and PATI will provide the
-          programme and joining information.
+          Register your school, share the invitation, and PATI will deliver the programme.
         </p>
         <ol className="mt-8 grid items-stretch gap-4 lg:grid-cols-3">
           {steps.map((step) => (

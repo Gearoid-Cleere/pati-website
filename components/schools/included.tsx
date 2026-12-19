@@ -2,15 +2,11 @@ import { Check } from "lucide-react"
 
 const items = [
   "Programme overview and four-evening schedule",
-  "Parent registration link",
-  "Eligible teacher and staff registration link",
-  "Ready-written communications for your parent community",
-  "Registration instructions parents can follow",
-  "Materials the school shares through its own channels",
-  "Registration confirmation",
-  "Live-session access, sent directly to registered participants",
-  "Direct PATI communication with registered parents",
-  "Relevant programme recordings through 30 June 2027",
+  "Parent and eligible staff registration links",
+  "Ready-written information for the school to share",
+  "Clear joining instructions for parents",
+  "Direct access and communication for registered participants",
+  "Relevant recordings through 30 June 2027",
 ]
 
 export function SchoolsIncluded() {
