@@ -9,28 +9,28 @@ import {
 
 const faqs = [
   {
-    question: "Is Parenting the Tech-Savvy Child still live?",
+    question: "Is Parenting the Tech-Savvy Child still available?",
     answer:
-      "No. The Autumn 2026 live delivery has concluded. The four live online sessions were delivered between 29 September and 3 November 2026.",
+      "Yes. The original Autumn 2026 live series has concluded, and the recordings remain available. Parenting in the Age of AI is PATI’s current live programme.",
   },
   {
-    question: "Can I still access the recordings?",
+    question: "How can I access the recordings?",
     answer:
-      "Yes. The recordings are included within the current Parenting in the Age of AI participant bundle.",
+      "The recordings form part of the current Parenting in the Age of AI participant bundle. Parents can join through a participating school, through a workplace, or independently.",
   },
   {
-    question: "How long is recording access available?",
+    question: "What is included in the current participant bundle?",
+    answer:
+      "The bundle includes the Parenting the Tech-Savvy Child recordings, four live Parenting in the Age of AI evenings, and the Spring programme recordings.",
+  },
+  {
+    question: "How long is access available?",
     answer: "Relevant access continues until 30 June 2027.",
-  },
-  {
-    question: "What is PATI’s current live programme?",
-    answer:
-      "The current live programme is Parenting in the Age of AI. It begins on Tuesday, 19 January 2027.",
   },
   {
     question: "What does Parenting the Tech-Savvy Child cover?",
     answer:
-      "It covers technology and childhood, boundaries, gaming, online content, bullying, social media and anxiety, devices and family life, across eight modules.",
+      "It covers technology and childhood, boundaries, gaming, pornography, bullying, social media and anxiety, devices and family life, across eight modules.",
   },
   {
     question: "Is the programme delivered directly to children?",
@@ -41,7 +41,7 @@ const faqs = [
 
 export function ProgrammeFaq() {
   return (
-    <section aria-labelledby="tech-savvy-faq-heading" className="bg-secondary/20 py-12 lg:py-16">
+    <section aria-labelledby="tech-savvy-faq-heading" className="bg-background py-8 lg:py-14 xl:py-[4.5rem]">
       <div className="mx-auto max-w-3xl px-6 sm:px-8 lg:px-12">
         <h2
           id="tech-savvy-faq-heading"
@@ -56,7 +56,7 @@ export function ProgrammeFaq() {
               value={`item-${index}`}
               className="rounded-xl border border-border/60 bg-card px-5"
             >
-              <AccordionTrigger className="py-4 text-left text-[15px] font-medium text-foreground hover:no-underline">
+              <AccordionTrigger className="min-h-11 items-center py-4 text-left text-[15px] font-medium text-foreground hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="pb-4 text-[15px] leading-relaxed text-muted-foreground">

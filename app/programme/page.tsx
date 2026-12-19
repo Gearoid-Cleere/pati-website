@@ -3,11 +3,11 @@ import { Footer } from "@/components/footer"
 import { ProgrammeHero } from "@/components/programme/hero"
 import { ProgrammeOverview } from "@/components/programme/overview"
 import { ProgrammeModules } from "@/components/programme/modules"
-import { ProgrammeStructure } from "@/components/programme/structure"
 import { ProgrammeAccess } from "@/components/programme/access"
+import { ProgrammeStory } from "@/components/programme/story"
 import { ProgrammeDelivery } from "@/components/programme/delivery"
 import { ProgrammeFaq } from "@/components/programme/faq"
-import { ProgrammeFinalCta } from "@/components/programme/final-cta"
+import { ProgrammeRelationship } from "@/components/programme/relationship"
 
 export default function ProgrammePage() {
   return (
@@ -17,11 +17,11 @@ export default function ProgrammePage() {
         <ProgrammeHero />
         <ProgrammeOverview />
         <ProgrammeModules />
-        <ProgrammeStructure />
         <ProgrammeAccess />
+        <ProgrammeStory />
         <ProgrammeDelivery />
         <ProgrammeFaq />
-        <ProgrammeFinalCta />
+        <ProgrammeRelationship />
       </main>
       <Footer />
     </div>
