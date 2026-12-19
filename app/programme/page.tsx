@@ -1,13 +1,12 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ProgrammeHero } from "@/components/programme/hero"
-import { ProgrammeOverview } from "@/components/programme/overview"
 import { ProgrammeModules } from "@/components/programme/modules"
+import { ProgrammeWeeks } from "@/components/programme/weeks"
 import { ProgrammeAccess } from "@/components/programme/access"
-import { ProgrammeStory } from "@/components/programme/story"
 import { ProgrammeDelivery } from "@/components/programme/delivery"
 import { ProgrammeFaq } from "@/components/programme/faq"
-import { ProgrammeRelationship } from "@/components/programme/relationship"
+import { ProgrammeClosing } from "@/components/programme/closing"
 
 export default function ProgrammePage() {
   return (
@@ -15,13 +14,12 @@ export default function ProgrammePage() {
       <Header />
       <main className="flex-1">
         <ProgrammeHero />
-        <ProgrammeOverview />
         <ProgrammeModules />
+        <ProgrammeWeeks />
         <ProgrammeAccess />
-        <ProgrammeStory />
         <ProgrammeDelivery />
         <ProgrammeFaq />
-        <ProgrammeRelationship />
+        <ProgrammeClosing />
       </main>
       <Footer />
     </div>

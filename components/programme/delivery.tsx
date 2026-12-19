@@ -5,10 +5,10 @@ const featured = parentTestimonials.find((testimonial) => testimonial.name === "
 
 export function ProgrammeDelivery() {
   return (
-    <section aria-labelledby="tech-savvy-presenter-heading" className="bg-secondary/20 py-8 lg:py-14 xl:py-[4.5rem]">
+    <section aria-labelledby="tech-savvy-presenter-heading" className="bg-background py-10">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="grid items-stretch gap-0 overflow-hidden rounded-2xl border border-primary/15 bg-card lg:grid-cols-2">
-          <div className="flex min-w-0 flex-col justify-center gap-5 p-4 sm:flex-row sm:items-center sm:p-6">
+          <div className="flex min-w-0 flex-col justify-center gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-6">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-[10.5rem] overflow-hidden rounded-2xl bg-secondary sm:mx-0">
               <Image
                 src="/richard-hogan.jpg"

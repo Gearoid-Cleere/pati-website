@@ -41,7 +41,7 @@ const faqs = [
 
 export function ProgrammeFaq() {
   return (
-    <section aria-labelledby="tech-savvy-faq-heading" className="bg-background py-8 lg:py-14 xl:py-[4.5rem]">
+    <section aria-labelledby="tech-savvy-faq-heading" className="bg-secondary/20 py-10">
       <div className="mx-auto max-w-3xl px-6 sm:px-8 lg:px-12">
         <h2
           id="tech-savvy-faq-heading"
@@ -49,7 +49,7 @@ export function ProgrammeFaq() {
         >
           Questions about this programme
         </h2>
-        <Accordion type="single" collapsible className="mt-6 space-y-3">
+        <Accordion type="single" collapsible className="mt-5 space-y-3">
           {faqs.map((faq, index) => (
             <AccordionItem
               key={faq.question}
