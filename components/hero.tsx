@@ -1,43 +1,72 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
-import { AI_PROGRAMME_PATH, aiProgramme } from "@/lib/programmes"
+import { AI_PROGRAMME_PATH } from "@/lib/programmes"
+
+const actionClass =
+  "h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-center text-[15px] leading-snug sm:w-auto"
 
 export function Hero() {
   return (
-    <section className="relative bg-background">
-      <div className="mx-auto max-w-7xl px-6 pb-24 pt-16 sm:px-8 lg:px-12 lg:pb-28 lg:pt-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.22em] text-accent">
-            Upcoming Programme
-          </p>
-
-          <h1 className="font-serif text-[2.75rem] font-normal leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-            <span className="text-balance">{aiProgramme.title}</span>
-          </h1>
-
-          <p className="mx-auto mt-6 text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            {aiProgramme.startDate}
-          </p>
-
-          <div className="mx-auto mt-6 max-w-2xl lg:mt-8">
-            <p className="text-lg leading-relaxed text-muted-foreground lg:text-xl">
-              {aiProgramme.description}
+    <section aria-labelledby="home-hero-heading" className="bg-background">
+      <div className="mx-auto max-w-7xl px-6 pb-6 pt-8 sm:px-8 lg:px-12 lg:pb-10 lg:pt-12">
+        <div className="grid items-stretch gap-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-6 lg:gap-8">
+          <div className="flex min-w-0 flex-col justify-center">
+            <p className="text-sm font-medium tracking-[0.16em] text-primary sm:tracking-[0.18em]">
+              PARENTING AND TECHNOLOGY INSTITUTE
             </p>
+            <h1
+              id="home-hero-heading"
+              className="mt-3 text-balance font-serif text-[1.85rem] font-normal leading-[1.15] tracking-tight text-foreground sm:text-5xl lg:mt-4 lg:text-[3.25rem]"
+            >
+              Practical support for parenting in a changing digital world
+            </h1>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mt-4">
+              PATI helps parents, schools and organisations navigate technology, AI and family life
+              through expert-led programmes, research and practical guidance.
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-6">
+              <Button asChild className={actionClass}>
+                <Link href={AI_PROGRAMME_PATH}>Explore the current programme</Link>
+              </Button>
+              <Button asChild variant="outline" className={actionClass}>
+                <Link href="#who-we-help">Find your route</Link>
+              </Button>
+            </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:mt-12">
-            <Button
-              size="lg"
-              asChild
-              className="h-14 px-8 text-[15px] font-medium"
+          <aside
+            aria-labelledby="home-current-programme-heading"
+            className="flex min-w-0 flex-col justify-center rounded-2xl bg-primary px-5 py-5 text-primary-foreground sm:px-8 sm:py-7"
+          >
+            <p className="text-sm font-medium tracking-[0.16em] text-primary-foreground/80 sm:tracking-[0.18em]">
+              CURRENT LIVE PROGRAMME
+            </p>
+            <h2
+              id="home-current-programme-heading"
+              className="mt-2 text-balance font-serif text-[1.65rem] font-normal leading-tight tracking-tight sm:text-3xl lg:mt-3"
             >
-              <Link href={AI_PROGRAMME_PATH}>
-                Explore the programme
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
+              Parenting in the Age of AI
+            </h2>
+            <p className="mt-2 text-sm font-medium tracking-[0.14em] text-primary-foreground/80 lg:mt-3">
+              4 weeks · 8 modules
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-primary-foreground/90 lg:mt-3">
+              Four Tuesday evenings · 19 January–9 February 2027 · 7:00pm Ireland time
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-primary-foreground/90 lg:mt-4">
+              Practical, expert-led guidance helping parents understand AI and prepare children for a
+              changing world.
+            </p>
+            <div className="mt-5 lg:mt-6">
+              <Button
+                asChild
+                variant="secondary"
+                className={`${actionClass} bg-primary-foreground text-primary hover:bg-primary-foreground/90`}
+              >
+                <Link href={AI_PROGRAMME_PATH}>Explore Parenting in the Age of AI</Link>
+              </Button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

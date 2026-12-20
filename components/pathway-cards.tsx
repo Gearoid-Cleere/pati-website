@@ -5,57 +5,52 @@ import { Button } from "@/components/ui/button"
 import { InvitationPanel, useInvitationShare } from "@/components/route-advocacy"
 
 const cardActionClass =
-  "h-auto min-h-11 w-full min-w-0 max-w-full whitespace-normal break-words text-center text-[15px] leading-snug"
+  "h-auto min-h-12 w-full min-w-0 max-w-full whitespace-normal break-words text-center text-[15px] leading-snug"
 
 const inviteActionClass =
-  "inline-flex h-11 w-full min-w-0 items-center justify-center rounded-md bg-transparent px-2 text-center text-[15px] font-medium text-[oklch(0.48_0.12_248)] underline-offset-4 transition-colors hover:text-[oklch(0.40_0.12_252)] hover:underline focus-visible:text-[oklch(0.40_0.12_252)] focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.48_0.12_248)] aria-expanded:underline"
-
-function ParentCardDescription({ participation }: { participation: string }) {
-  return (
-    <p className="mt-5 flex-1 text-[15px] leading-relaxed text-muted-foreground">
-      Register as {participation} for{" "}
-      <span className="font-medium text-foreground">Parenting in the Age of AI</span>. Registration
-      also includes the Autumn Parenting the Tech-Savvy Child recordings.
-    </p>
-  )
-}
+  "inline-flex min-h-11 w-full min-w-0 items-center justify-center rounded-md bg-transparent px-2 text-center text-[15px] font-medium text-primary underline-offset-4 transition-colors hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
 export function PathwayCards() {
   const share = useInvitationShare()
 
   return (
-    <section id="access" className="scroll-mt-24 bg-background py-24 lg:py-32">
+    <section
+      id="access"
+      aria-labelledby="how-to-join-heading"
+      className="scroll-mt-24 bg-secondary/20 py-8 lg:py-12"
+    >
       <div className="mx-auto min-w-0 max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.22em] text-accent">
-            How you can join
+          <p className="text-sm font-medium tracking-[0.16em] text-primary sm:tracking-[0.18em]">
+            HOW TO JOIN
           </p>
-          <h2 className="font-serif text-[2rem] font-normal tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-            Join your way
+          <h2
+            id="how-to-join-heading"
+            className="mt-3 text-balance font-serif text-[1.75rem] font-normal tracking-tight text-foreground sm:text-4xl"
+          >
+            Choose the route that applies to you
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Join through a participating school or workplace, or register independently if neither
-            is currently participating. If your school or workplace has not yet joined, you can
-            send them a ready-written message.
-          </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-            PATI takes a systems-based approach. Working through schools and workplaces helps
-            create a shared understanding and a more consistent way of supporting families around
-            technology.
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg lg:mt-4">
+            The current participant bundle includes Parenting the Tech-Savvy Child recordings, the
+            four Parenting in the Age of AI evenings and relevant recordings through 30 June 2027.
           </p>
         </div>
 
-        <div className="mt-14 grid min-w-0 grid-cols-1 items-stretch gap-8 lg:mt-16 lg:grid-cols-3 lg:gap-10">
-          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground">School parent</h3>
-            <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
-              €14.95
+        <div className="mt-6 grid min-w-0 grid-cols-1 items-stretch gap-3 lg:mt-8 lg:grid-cols-3 lg:gap-6">
+          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/70 bg-card p-5">
+            <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">
+              School parent
+            </h3>
+            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-foreground">
+              <span className="whitespace-nowrap">€14.95</span>
             </p>
-            <ParentCardDescription participation="a school parent" />
-            <Button asChild className={`mt-8 ${cardActionClass}`}>
+            <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">
+              For parents registering through a participating school.
+            </p>
+            <Button asChild className={`mt-5 ${cardActionClass}`}>
               <Link href="/register/ai/school-parent">Register through my school</Link>
             </Button>
-            <div className="mt-1 flex h-11 min-w-0 items-center">
+            <div className="mt-1 flex min-h-11 min-w-0 items-center">
               <button
                 ref={share.schoolButtonRef}
                 type="button"
@@ -69,18 +64,20 @@ export function PathwayCards() {
             </div>
           </article>
 
-          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground">
+          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/70 bg-card p-5">
+            <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">
               Workplace parent
             </h3>
-            <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
-              €24.95
+            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-foreground">
+              <span className="whitespace-nowrap">€24.95</span>
             </p>
-            <ParentCardDescription participation="a workplace parent" />
-            <Button asChild className={`mt-8 ${cardActionClass}`}>
+            <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">
+              For parents registering through a participating workplace or organisation.
+            </p>
+            <Button asChild className={`mt-5 ${cardActionClass}`}>
               <Link href="/register/ai/organisation-user">Register through my work</Link>
             </Button>
-            <div className="mt-1 flex h-11 min-w-0 items-center">
+            <div className="mt-1 flex min-h-11 min-w-0 items-center">
               <button
                 ref={share.workplaceButtonRef}
                 type="button"
@@ -94,23 +91,26 @@ export function PathwayCards() {
             </div>
           </article>
 
-          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/60 bg-card p-8 lg:p-10">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground">
+          <article className="flex min-w-0 max-w-full flex-col rounded-2xl border border-border/70 bg-card p-5">
+            <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">
               Independent parent
             </h3>
-            <p className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground">
-              €79.95
+            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-foreground">
+              <span className="whitespace-nowrap">€79.95</span>
             </p>
-            <ParentCardDescription participation="an independent parent" />
-            <Button asChild className={`mt-8 ${cardActionClass}`}>
+            <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">
+              For parents registering directly with PATI, including where their school or workplace
+              is not yet participating.
+            </p>
+            <Button asChild className={`mt-5 ${cardActionClass}`}>
               <Link href="/register/ai/parent">Register independently</Link>
             </Button>
-            <div className="mt-1 hidden h-11 lg:block" aria-hidden="true" />
+            <div className="mt-1 hidden min-h-11 lg:block" aria-hidden="true" />
           </article>
         </div>
 
         {share.panel ? (
-          <div className="mx-auto mt-8 w-full min-w-0 max-w-3xl lg:mt-10">
+          <div className="mx-auto mt-6 w-full min-w-0 max-w-3xl">
             <InvitationPanel
               panelId={share.panelId}
               openPanel={share.openPanel}
