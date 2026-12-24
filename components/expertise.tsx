@@ -31,16 +31,14 @@ export function Expertise() {
               Practical guidance grounded in family life
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg lg:mt-4">
-              PATI combines family psychotherapy, learning design and practical parent education to
-              help families respond to technology with greater understanding and confidence.
+              PATI combines family psychotherapy, computer science, learning design and practical
+              parent education to help families respond to technology with greater understanding
+              and confidence.
             </p>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg lg:mt-4">
-              Founded by Dr Richard Hogan and Garry Cleere, PATI works directly with parents and
-              through schools and organisations.
-            </p>
-            <p className="mt-4 font-medium text-foreground">Dr Richard Hogan</p>
-            <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
-              Family Psychotherapist and Co-Founder of the Parenting and Technology Institute (PATI).
+              Founded by Dr Richard Hogan and Garry Cleere, PATI brings complementary expertise in
+              family life and in technology, learning design and programme delivery—working
+              directly with parents and through schools and organisations.
             </p>
             <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Button asChild variant="outline" className="h-12 px-6 text-[15px]">

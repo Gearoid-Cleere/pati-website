@@ -21,9 +21,9 @@ const founders = [
   {
     ...GARRY_CLEERE,
     paragraphs: [
-      "Garry Cleere is a specialist in end-user computing and learning design, with extensive experience developing and scaling education and professional-development programmes.",
-      "At PATI he leads programme development and delivery, working with schools, organisations and partners to make parent education accessible, practical and capable of being used at scale.",
-      "He also supports the Institute’s longer-term development, including partnerships, research initiatives and the continued growth of PATI’s work with families, schools and organisations.",
+      "Garry studied computer science at Trinity College Dublin and holds a Bachelor of Science. That technical foundation informs his work across learning design, programme architecture and the digital systems through which PATI supports parents, schools and organisations.",
+      "At PATI he leads programme development and delivery, helping translate complex technology issues and research into structured, accessible education for parents. He works with schools, organisations and partners to make that guidance practical and capable of being used at scale.",
+      "He also supports institutional development, partnerships and research activity as PATI grows its work with families, schools and organisations.",
     ],
   },
 ] as const
@@ -39,12 +39,12 @@ const perspectives = [
     ],
   },
   {
-    title: "Programme and institutional perspective",
+    title: "Technology, learning design and programme systems",
     items: [
-      "Education and learning design",
-      "Programme operations and accessibility",
-      "School, organisation and partner relationships",
-      "Research, growth and sustainable delivery",
+      "Computer science, learning design and programme architecture",
+      "Translating technology and research into accessible education",
+      "Delivery systems, digital access and programme operations",
+      "Institutional development, partnerships and sustainable growth",
     ],
   },
 ] as const
@@ -88,13 +88,14 @@ export function LeadershipPageContent() {
               Leadership grounded in family life, education and practical delivery
             </h1>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              PATI brings together family-psychotherapy expertise, education and programme
-              development to create practical support for parents, schools and organisations
-              navigating technology and changing childhood.
+              PATI brings together family psychotherapy, computer science, learning design and
+              practical programme development to create support for parents, schools and
+              organisations navigating technology and changing childhood.
             </p>
             <p className="mt-3 text-base leading-relaxed text-foreground">
-              The Institute was founded by Dr Richard Hogan and Garry Cleere, combining clinical
-              understanding with programme, partnership and institutional development.
+              The Institute was founded by Dr Richard Hogan and Garry Cleere, combining an
+              understanding of family life with technology, learning design and educational
+              delivery.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
               <Link
@@ -188,9 +189,9 @@ export function LeadershipPageContent() {
               Complementary leadership, shared responsibility
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Richard and Garry bring different strengths to PATI. The distinction below describes
-              emphasis, not a rigid division of duties. Both co-founders contribute to the
-              Institute’s direction, programmes and public work.
+              Richard and Garry bring complementary expertise to PATI’s work with families and
+              technology. Both co-founders help shape the Institute’s direction, programmes and
+              research.
             </p>
           </div>
 

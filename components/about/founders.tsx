@@ -58,11 +58,14 @@ export function AboutFounders() {
               />
             </div>
             <h3 className="mt-6 font-serif text-2xl text-foreground">Garry Cleere</h3>
+            <p className="mt-2 text-base text-muted-foreground">
+              Programme Manager and Co-Founder of the Parenting and Technology Institute (PATI).
+            </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Garry Cleere is a specialist in end-user computing and learning design, with extensive
-              experience developing and scaling education and professional-development programmes for
-              international audiences. His work focuses on making technical subjects understandable,
-              practical and capable of being adopted at scale.
+              Garry studied computer science at Trinity College Dublin and holds a Bachelor of
+              Science. That technical foundation informs his work in learning design, programme
+              architecture and digital delivery—making complex technology issues and research
+              understandable, practical and capable of being adopted at scale.
             </p>
           </article>
         </div>
